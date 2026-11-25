@@ -1,0 +1,46 @@
+import type { Metadata, Viewport } from 'next';
+import { notFound } from 'next/navigation';
+import { LOCALES, type Locale } from '@promtis/core';
+import { ActiveTabBar } from '../../components/shell/ActiveTabBar';
+import { TopBar } from '../../components/shell/TopBar';
+import '../globals.css';
+
+export const metadata: Metadata = {
+  title: 'Promtis',
+  description: 'One prompt, many results.',
+};
+
+export const viewport: Viewport = {
+  themeColor: '#0A0A12',
+  viewportFit: 'cover',
+};
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+export const dynamicParams = false;
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!(LOCALES as readonly string[]).includes(locale)) notFound();
+  const typed = locale as Locale;
+
+  return (
+    <html lang={typed}>
+      <body className="min-h-dvh bg-bg text-fg">
+        <TopBar locale={typed} />
+        <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 md:px-8 md:pb-12">
+          {children}
+        </main>
+        <ActiveTabBar locale={typed} />
+      </body>
+    </html>
+  );
+}
