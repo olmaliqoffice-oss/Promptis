@@ -35,11 +35,12 @@ export default async function LocaleLayout({
   return (
     <html lang={typed}>
       <body className="min-h-dvh bg-bg text-fg">
-        <TopBar locale={typed} />
+        <TopBar locale={typed}>
+          <ActiveTabBar locale={typed} />
+        </TopBar>
         <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 md:px-8 md:pb-12">
           {children}
         </main>
-        <ActiveTabBar locale={typed} />
       </body>
     </html>
   );

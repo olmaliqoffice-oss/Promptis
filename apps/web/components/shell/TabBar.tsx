@@ -61,9 +61,9 @@ export function TabBar({ locale, active }: { locale: Locale; active: TabId }) {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:inset-x-auto md:bottom-auto md:left-1/2 md:top-0 md:-translate-x-1/2 md:border-0 md:bg-transparent md:pb-0 md:backdrop-blur-none"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:static md:z-auto md:border-0 md:bg-transparent md:pb-0 md:backdrop-blur-none"
     >
-      <ul className="mx-auto flex max-w-lg items-end justify-around px-2 md:h-16 md:max-w-none md:items-center md:gap-1 md:px-0">
+      <ul className="mx-auto flex max-w-lg items-end justify-around px-2 md:h-16 md:max-w-none md:items-center md:gap-0.5 md:px-0 lg:gap-1">
         {TABS.map((tab) => {
           const isActive = tab.id === active;
           const isCreate = tab.id === 'create';
@@ -73,7 +73,7 @@ export function TabBar({ locale, active }: { locale: Locale; active: TabId }) {
               <Link
                 href={`/${locale}${tab.path}`}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-2 text-[11px] font-medium transition-colors md:min-h-11 md:flex-row md:gap-2 md:px-4 md:text-sm ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-2 text-[11px] font-medium transition-colors md:min-h-11 md:flex-row md:gap-2 md:px-3 md:text-sm lg:px-4 ${
                   isCreate ? '' : color
                 } ${isActive && !isCreate ? 'md:bg-white/10' : ''}`}
               >
@@ -88,7 +88,7 @@ export function TabBar({ locale, active }: { locale: Locale; active: TabId }) {
                 ) : (
                   <Icon id={tab.id} />
                 )}
-                <span className={isCreate ? 'text-yellow' : ''}>{t(locale, tab.labelKey)}</span>
+                <span className={`md:sr-only lg:not-sr-only ${isCreate ? 'text-yellow' : ''}`}>{t(locale, tab.labelKey)}</span>
               </Link>
             </li>
           );
