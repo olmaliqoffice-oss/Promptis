@@ -81,6 +81,11 @@ export class WalletService {
 
   private async finalize<S extends 'settled' | 'released'>(holdId: string, target: S): Promise<S> {
     return this.db.transaction(async (tx) => {
+      // Same lock order as reserve (user row, then hold row) so settle/release
+      // cannot commit in the middle of a concurrent reserve's balance read.
+      const [owner] = await tx.select({ userId: creditHolds.userId }).from(creditHolds).where(eq(creditHolds.id, holdId));
+      if (!owner) throw new HoldNotFoundError(holdId);
+      await tx.select({ id: users.id }).from(users).where(eq(users.id, owner.userId)).for('update');
       const [hold] = await tx.select().from(creditHolds).where(eq(creditHolds.id, holdId)).for('update');
       if (!hold) throw new HoldNotFoundError(holdId);
       if (hold.status === target) return target;
@@ -110,26 +115,16 @@ export class WalletService {
     });
   }
 
+  /** One statement => one snapshot, so ledger sums and held sums are always consistent. */
   private async readBalances(ex: Executor, userId: string) {
-    const [ledger] = await ex
+    const [r] = await ex
       .select({
-        cash: sql<number>`coalesce(sum(${ledgerEntries.amount}) filter (where ${ledgerEntries.pot} = 'cash'), 0)::int`,
-        bonus: sql<number>`coalesce(sum(${ledgerEntries.amount}) filter (where ${ledgerEntries.pot} = 'bonus'), 0)::int`,
+        cash: sql<number>`coalesce((select sum(${ledgerEntries.amount}) from ${ledgerEntries} where ${ledgerEntries.userId} = ${userId} and ${ledgerEntries.pot} = 'cash'), 0)::int`,
+        bonus: sql<number>`coalesce((select sum(${ledgerEntries.amount}) from ${ledgerEntries} where ${ledgerEntries.userId} = ${userId} and ${ledgerEntries.pot} = 'bonus'), 0)::int`,
+        reservedCash: sql<number>`coalesce((select sum(${creditHolds.cash}) from ${creditHolds} where ${creditHolds.userId} = ${userId} and ${creditHolds.status} = 'held'), 0)::int`,
+        reservedBonus: sql<number>`coalesce((select sum(${creditHolds.bonus}) from ${creditHolds} where ${creditHolds.userId} = ${userId} and ${creditHolds.status} = 'held'), 0)::int`,
       })
-      .from(ledgerEntries)
-      .where(eq(ledgerEntries.userId, userId));
-    const [held] = await ex
-      .select({
-        cash: sql<number>`coalesce(sum(${creditHolds.cash}), 0)::int`,
-        bonus: sql<number>`coalesce(sum(${creditHolds.bonus}), 0)::int`,
-      })
-      .from(creditHolds)
-      .where(and(eq(creditHolds.userId, userId), eq(creditHolds.status, 'held')));
-    return {
-      cash: ledger!.cash,
-      bonus: ledger!.bonus,
-      reservedCash: held!.cash,
-      reservedBonus: held!.bonus,
-    };
+      .from(sql`(select 1) as one`);
+    return r!;
   }
 }
