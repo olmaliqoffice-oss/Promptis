@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm';
-import { check, index, integer, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
-import { createdAt, inList } from './_helpers';
-import { CREATOR_STATUSES, EARNING_STATUSES, PAYOUT_METHODS, PAYOUT_STATUSES } from './enums';
+import { check, index, integer, jsonb, numeric, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { createdAt, inList, updatedAt } from './_helpers';
+import { CREATOR_STATUSES, EARNING_STATUSES, PAYOUT_METHODS, PAYOUT_STATUSES, PROMPT_STATUSES } from './enums';
 import { prompts, promptPurchases } from './prompts';
 import { users } from './users';
 
@@ -54,6 +54,8 @@ export const payouts = pgTable(
     check('payouts_method_chk', inList(t.method, PAYOUT_METHODS)),
     check('payouts_amount_chk', sql`${t.amount} > 0`),
     index('payouts_creator_idx').on(t.creatorId, t.status),
+    // at most one open (requested) payout per creator — DB-level guard behind the service check
+    uniqueIndex('payouts_one_open_uq').on(t.creatorId).where(sql`status = 'requested'`),
   ],
 );
 
@@ -85,4 +87,64 @@ export const creatorEarnings = pgTable(
     check('creator_earnings_source_chk', sql`${t.purchaseId} is not null or ${t.refId} is not null`),
     index('creator_earnings_creator_idx').on(t.creatorId, t.status),
   ],
+);
+
+// ---------------------------------------------------------------------------------------------
+// Profile / settings / support / creator review (wave 2: profile+creator agent)
+
+export const SUPPORT_STATUSES = ['open', 'closed'] as const;
+export const NOTIFY_CATEGORIES = ['video', 'sales', 'comments', 'plan', 'news'] as const;
+export const NOTIFY_CHANNELS = ['inApp', 'telegram'] as const;
+export type NotifyCategory = (typeof NOTIFY_CATEGORIES)[number];
+export type NotifyChannel = (typeof NOTIFY_CHANNELS)[number];
+export type NotifyPrefs = Partial<Record<NotifyCategory, Partial<Record<NotifyChannel, boolean>>>>;
+
+/** Per-user settings; a missing row means defaults. `deleted_at` marks a soft-deleted account. */
+export const userSettings = pgTable('user_settings', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id),
+  /** overrides only; defaults live in code (creator/settings.ts) */
+  notifyPrefs: jsonb('notify_prefs').$type<NotifyPrefs>().notNull().default(sql`'{}'::jsonb`),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+  updatedAt: updatedAt(),
+});
+
+export const supportRequests = pgTable(
+  'support_requests',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id),
+    topic: text('topic').notNull(),
+    message: text('message').notNull(),
+    status: text('status', { enum: SUPPORT_STATUSES }).notNull().default('open'),
+    createdAt: createdAt(),
+  },
+  (t) => [check('support_requests_status_chk', inList(t.status, SUPPORT_STATUSES)), index('support_requests_status_idx').on(t.status)],
+);
+
+/** One row per automatic review of a creator prompt (submit or edit) — audit + admin queue context. */
+export const promptReviews = pgTable(
+  'prompt_reviews',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    promptId: uuid('prompt_id')
+      .notNull()
+      .references(() => prompts.id, { onDelete: 'cascade' }),
+    creatorId: uuid('creator_id')
+      .notNull()
+      .references(() => users.id),
+    aiScore: integer('ai_score').notNull(),
+    labels: text('labels').array().notNull().default(sql`'{}'::text[]`),
+    /** most similar existing prompt and its 5-word-shingle Jaccard similarity */
+    duplicateOfId: uuid('duplicate_of_id').references(() => prompts.id, { onDelete: 'set null' }),
+    similarity: numeric('similarity', { precision: 4, scale: 3, mode: 'number' }),
+    decision: text('decision', { enum: PROMPT_STATUSES }).notNull(),
+    /** machine codes, e.g. first_prompts, duplicate, low_score, rules */
+    reasons: text('reasons').array().notNull().default(sql`'{}'::text[]`),
+    createdAt: createdAt(),
+  },
+  (t) => [index('prompt_reviews_prompt_idx').on(t.promptId, t.createdAt)],
 );
