@@ -32,6 +32,13 @@
 
 ## Yozuvlar
 
+### 2026-11-26 — Google Stitch uchun dizayn promptlari
+- **Nima qilindi:** Google Stitch'da dizayn yaratish uchun to'liq promptlar to'plami yozildi: A) Telegram Mini App (18 ekran: onboarding, bosh sahifa, promptlar, prompt sahifasi, izoh oynasi, studiyaning 6 qadami, AI yordamchi, kalendar, hamyon, profil, prompt sotish), B) admin panel (10 ekran), C) analitika dashboard (4 ekran), D) veb-sayt (5 sahifa). Oxirida "AI izlarini tozalash" tuzatish iboralari va har ekrandan keyingi tekshiruv ro'yxati bor.
+- **O'zgargan fayllar:** `docs/design/stitch-prompts.md` (yangi), `docs/WORKLOG.md`.
+- **Skillar:** `design-taste-frontend` (taste-skill: haqiqiy mahsulotni ko'rsatish, rasm ostida izoh yo'q, bitta tizim, o'ylab topilgan raqam/sharh yo'q, binafsharangdan qochish), AI matn belgilarini tozalash tamoyillari (UI matnlaridan uzun tirelar olib tashlandi).
+- **Qarorlar:** promptlar inglizcha, ekran matnlari o'zbekcha va aynan beriladi; shrift Onest + JetBrains Mono (prompt matni monospace qutida, Promtis'ning o'ziga xos belgisi); Mini App va sayt qorong'i (#0A0A12), admin va dashboard och "qog'oz" fon (#F6F5F1) va zich jadvallar; sariq faqat asosiy tugma va kreditlar uchun; logodagi binafsha faqat AI yordamchi ikonkasida (brendning o'z rangi, fon sifatida ishlatilmaydi).
+- **Keyingi qadam:** asoschi Stitch'da A0 dan boshlab ekranlarni yaratadi; natijalarni ko'rib, kerak bo'lsa promptlarni moslaymiz, keyin dizaynni kodga o'tkazamiz.
+
 ### 2026-11-26 — Ish jurnali ochildi
 - **Nima qilindi:** loyiha papkasi to'liq o'qib chiqildi: CLAUDE.md, master prompt, dizayn, brend, slice 1 rejasi, backlog, bozor hisoboti, API, veb va core kodlari. Shu jurnal ochildi. CLAUDE.md ga "har ishni jurnalga yozish" qoidasi qo'shildi.
 - **O'zgargan fayllar:** `docs/WORKLOG.md` (yangi), `CLAUDE.md`.
