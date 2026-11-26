@@ -9,7 +9,7 @@ Promtis: AI prompt platform + video studio (free prompts with proof results, pro
 1. `docs/specs/2026-11-25-promtis-design.md` — full system design (screens, buttons, logic, roadmap). Binding.
 2. `brand/BRAND.md` — brand colors from `brand/logo.png`.
 3. `docs/superpowers/plans/` — implementation plans; current: `2026-11-25-promtis-foundation-slice-1.md`.
-4. `.superpowers/sdd/<plan>/progress.md` — work ledger: which tasks are done, rulings, deferred issues. Trust it plus `git log` over memory.
+4. `docs/backlog.md` — rulings and deferred issues from finished slices; carry them into new plans. Trust `git log` for what is done.
 5. `reports/Promptis bozor va raqobat tahlili.md` — market research (Uzbek). `00_MASTER_SYSTEM_PROMPT.md` — project charter.
 
 ## Code layout (pnpm + Turborepo, TypeScript strict, Node 20.19)
