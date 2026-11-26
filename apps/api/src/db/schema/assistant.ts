@@ -1,9 +1,10 @@
 import { sql } from 'drizzle-orm';
-import { check, date, index, integer, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, check, date, index, integer, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core';
 import { createdAt, inList, updatedAt } from './_helpers';
 import { ASSISTANT_ROLES, PLAN_FORMATS, PLAN_ITEM_STATUSES } from './enums';
 import { videoProjects } from './studio';
 import { users } from './users';
+import { creditHolds } from './wallet';
 
 export const brandProfiles = pgTable(
   'brand_profiles',
@@ -37,11 +38,18 @@ export const assistantMessages = pgTable(
     content: text('content').notNull().default(''),
     /** structured card (JSON per action) */
     card: jsonb('card').$type<Record<string, unknown>>(),
+    /** assistant reply -> the user message it answers (regenerate re-runs that request) */
+    replyToId: uuid('reply_to_id').references((): AnyPgColumn => assistantMessages.id),
+    /** credits charged for this reply (0 = within the free daily quota) */
+    creditsCharged: integer('credits_charged').notNull().default(0),
+    /** wallet hold for a paid reply (settled on success, released on AI failure) */
+    holdId: uuid('hold_id').references(() => creditHolds.id),
     createdAt: createdAt(),
   },
   (t) => [
     check('assistant_messages_role_chk', inList(t.role, ASSISTANT_ROLES)),
     index('assistant_messages_user_idx').on(t.userId, t.createdAt),
+    index('assistant_messages_profile_idx').on(t.profileId, t.createdAt),
   ],
 );
 
@@ -60,6 +68,8 @@ export const contentPlanItems = pgTable(
     goal: text('goal'),
     status: text('status', { enum: PLAN_ITEM_STATUSES }).notNull().default('idea'),
     projectId: uuid('project_id').references(() => videoProjects.id),
+    /** assistant reply that produced this item (plan30 / "Rejaga qo'shish") */
+    messageId: uuid('message_id').references(() => assistantMessages.id),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
