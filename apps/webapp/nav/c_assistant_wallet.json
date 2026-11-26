@@ -1,0 +1,55 @@
+{
+  "$doc": "AI assistant + content calendar + wallet/credits/plans. Owner: assistant+wallet agent. Pure in-screen toggles (package select, billing toggle, history filters, copy, quick-reply audience chips) intentionally have no rule. Buy CTAs ('★ 210 to'lash', 'Tanlash') keep their built-in modal/toast; the modal's 'Davom etish' returns to the wallet.",
+  "promtis_yordamchi_asosiy": [
+    { "icon": "person", "within": "header", "to": "promtis_profil" },
+    { "text": "Lazzat kafe", "within": "main", "to": "promtis_yordamchi" },
+    { "text": "30 kunlik reja", "within": "main", "to": "promtis_kontent_reja" },
+    { "text": "10 ta hook", "within": "main", "to": "promtis_yordamchi" },
+    { "text": "Reels ssenariy", "within": "main", "to": "promtis_yordamchi" },
+    { "text": "Post matni", "within": "main", "to": "promtis_yordamchi" },
+    { "text": "Karusel", "exact": true, "within": "main", "to": "promtis_yordamchi" },
+    { "text": "Stories", "exact": true, "within": "main", "to": "promtis_yordamchi" },
+    { "text": "Hashtaglar", "exact": true, "within": "main", "to": "promtis_yordamchi" },
+    { "text": "Bio", "exact": true, "within": "main", "to": "promtis_yordamchi" },
+    { "text": "Rejaga qo'shish", "within": "main", "to": "promtis_kontent_reja" },
+    { "text": "Videoga aylantirish", "within": "main", "to": "promtis_ssenariy_2_6" },
+    { "icon": "send", "within": "footer", "to": "promtis_yordamchi" }
+  ],
+  "promtis_yordamchi": [
+    { "icon": "person", "within": "header", "to": "promtis_profil" },
+    { "text": "Samimiy", "within": "main", "to": "promtis_yordamchi_asosiy" },
+    { "text": "Rasmiy", "within": "main", "to": "promtis_yordamchi_asosiy" },
+    { "text": "Hazil bilan", "within": "main", "to": "promtis_yordamchi_asosiy" },
+    { "icon": "send", "within": "footer", "to": "promtis_yordamchi_asosiy" }
+  ],
+  "promtis_kontent_reja": [
+    { "selector": "header img", "to": "promtis_profil" },
+    { "text": "Video yaratish", "within": "main", "to": "promtis_ssenariy_2_6" },
+    { "text": "Yangi shohona kaboblar", "within": "main", "closest": ".bg-surface-container-lowest", "to": "promtis_ssenariy_2_6" },
+    { "text": "Kechkiaksiya", "within": "main", "closest": ".bg-surface-container-lowest", "to": "promtis_yordamchi_asosiy" },
+    { "text": "Oilaviy kechki ovqat taklifi", "within": "main", "closest": ".bg-surface-container-lowest", "to": "promtis_natija_va_instagram_materiallari" },
+    { "text": "Dam olish kuni", "within": "main", "closest": ".bg-surface-container-lowest", "to": "promtis_videolarim" },
+    { "icon": "add", "within": "main", "to": "promtis_yordamchi_asosiy" },
+    { "text": "Home", "within": "nav", "to": "promtis_asosiy_bosh_sahifa_1" },
+    { "text": "Prompts", "within": "nav", "to": "promtis_promptlar_1" },
+    { "text": "Profile", "within": "nav", "to": "promtis_profil" }
+  ],
+  "promtis_hamyon": [
+    { "selector": "header img", "to": "promtis_profil" },
+    { "text": "Kredit olish", "within": "main", "to": "promtis_kredit_olish" },
+    { "text": "Tariflar", "within": "main", "to": "promtis_tariflar" },
+    { "text": "Video: Lazzat kafe", "within": "main", "closest": ".rounded-xl", "to": "promtis_videolarim" },
+    { "text": "Video tayyorlanmoqda", "within": "main", "closest": ".rounded-xl", "to": "promtis_videongiz_tayyorlanmoqda" },
+    { "text": "Kredit paketi", "within": "main", "closest": ".rounded-xl", "to": "promtis_kredit_olish" },
+    { "text": "Prompt sotib olindi", "within": "main", "closest": ".rounded-xl", "to": "promtis_prompt_tafsilotlari_asal_reklamasi" }
+  ],
+  "promtis_kredit_olish": [
+    { "selector": "header img", "to": "promtis_profil" },
+    { "text": "Yordam olish", "within": "main", "to": "yordam" },
+    { "text": "Davom etish", "within": "#success-modal", "to": "promtis_hamyon" }
+  ],
+  "promtis_tariflar": [
+    { "selector": "header img", "to": "promtis_profil" },
+    { "text": "Qo'llab-quvvatlash xizmati", "within": "main", "to": "yordam" }
+  ]
+}

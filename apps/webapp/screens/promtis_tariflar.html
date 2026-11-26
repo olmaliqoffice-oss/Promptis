@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-highest": "#e6e2db", "on-secondary-fixed-variant": "#4b4640", "secondary-container": "#eae1d8", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "surface-dim": "#dddad3", "outline": "#7f775f", "secondary-fixed": "#eae1d8", "on-primary-fixed-variant": "#554500", "tertiary-fixed-dim": "#a9c7ff", "on-background": "#1c1c18", "secondary-fixed-dim": "#cec5bd", "tertiary-fixed": "#d6e3ff", "surface": "#fdf9f2", "surface-container-high": "#ebe8e1", "primary-container": "#ffd50a", "on-tertiary": "#ffffff", "primary-fixed": "#ffe174", "on-surface": "#1c1c18", "on-secondary-container": "#6a635d", "outline-variant": "#d0c6ab", "on-primary-container": "#705c00", "inverse-on-surface": "#f4f0e9", "surface-container": "#f1ede6", "on-error": "#ffffff", "tertiary-container": "#c6d9ff", "on-error-container": "#93000a", "surface-bright": "#fdf9f2", "surface-container-low": "#f7f3ec", "error-container": "#ffdad6", "on-tertiary-fixed": "#001b3d", "on-primary-fixed": "#221b00", "on-tertiary-container": "#005db5", "on-surface-variant": "#4d4632", "tertiary": "#005db6", "primary": "#705d00", "error": "#ba1a1a", "secondary": "#635d57", "surface-tint": "#705d00", "inverse-surface": "#31302c", "on-tertiary-fixed-variant": "#00468b", "inverse-primary": "#eac300", "background": "#fdf9f2", "surface-variant": "#e6e2db", "on-secondary-fixed": "#1f1b16", "primary-fixed-dim": "#eac300", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.25rem", "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "1.5rem", "margin-mobile": "1.25rem", "margin": "1.25rem", "space-sm": "0.5rem", "gutter-sm": "0.5rem", "gutter": "0.75rem" }, "fontFamily": { "small-bold": ["Plus Jakarta Sans"], "small": ["Plus Jakarta Sans"], "body-medium": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "caption": ["Plus Jakarta Sans"], "section-heading": ["Plus Jakarta Sans"], "code-label": ["JetBrains Mono"], "body-default": ["Plus Jakarta Sans"], "code-preview": ["JetBrains Mono"], "title-lg": ["Plus Jakarta Sans"] }, "fontSize": { "small-bold": ["13px", { "lineHeight": "18px", "fontWeight": "600" }], "small": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "body-medium": ["15px", { "lineHeight": "22px", "fontWeight": "500" }], "title-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "caption": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "section-heading": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "code-label": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-default": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "code-preview": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "title-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { min-height: 100%; margin: 0; padding: 0; background-color: #fdf9f2; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-default text-body-default text-on-surface flex flex-col min-h-screen selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-14 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-md text-title-md text-on-surface tracking-tight truncate max-w-[170px]">Prompt Detail View</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Bookmark prompt" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">bookmark</span></button><button aria-label="Share prompt" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">share</span></button><button aria-label="More options" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">more_horiz</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_2px_rgba(31,27,22,0.06)] ml-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCx921Qz9KRYrD1wnm-gyXW9NkS3eolroMwuKary-ltudv7FWl6y9JxkkCNkOBM3uXAPsc6KyJkhocVqYocU0lxnQBD9dQTSyQ94WHTTGXPNEgBm55v_TIxRaMVFWQSztiyUDEtP1d5cNmp-ZBYzPNftjLv5KvHn73TdEsvDxHgjb1cJ101n4Pw8a2dyWCKYVvGr233kv5EFfiuCpG-wY9mNAOb7wcFLX39p-5bJLmad4l9nyCJKQDFVQ"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 pb-24 bg-surface"><div class="flex flex-col w-full px-5 pb-16 pt-2">
+<!-- Header Title context sub-banner / Hero moment -->
+<div class="mb-6 text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-caption text-caption mb-3">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+      Tarifingizni tanlang
+    </span>
+<h2 class="font-title-lg text-title-lg text-on-surface tracking-tight mb-1">
+      Biznesingiz uchun eng yaxshi imkoniyat
+    </h2>
+<p class="font-body-default text-small text-on-surface-variant max-w-[280px] mx-auto">
+      Istalgan vaqtda tarifni o'zgartirishingiz yoki bekor qilishingiz mumkin.
+    </p>
+</div>
+<!-- Monthly / Yearly Toggle Switch -->
+<div class="flex justify-center mb-8">
+<div class="bg-surface-container p-1 rounded-2xl flex items-center shadow-[0_1px_2px_rgba(31,27,22,0.06)] relative">
+<button class="px-6 py-2.5 rounded-xl font-small-bold text-small-bold transition-all duration-200 bg-primary-container text-on-primary-container shadow-sm z-10" id="monthly-btn" onclick="toggleBilling('monthly')" type="button">
+        Oylik
+      </button>
+<button class="px-5 py-2.5 rounded-xl font-small-bold text-small-bold transition-all duration-200 text-on-surface-variant hover:text-on-surface z-10 flex items-center gap-1.5" id="yearly-btn" onclick="toggleBilling('yearly')" type="button">
+<span>Yillik</span>
+<span class="px-1.5 py-0.5 rounded-md bg-error-container text-on-error-container font-caption text-[10px] uppercase font-bold tracking-wider">-20%</span>
+</button>
+</div>
+</div>
+<!-- Pricing Cards Horizontal / Vertical Scroll Layout -->
+<div class="flex flex-col gap-5">
+<!-- 1. Bepul Card -->
+<div class="bg-surface-container-lowest rounded-[20px] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.06)] relative flex flex-col justify-between transition-transform duration-200 hover:scale-[1.01]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-bold">Boshlang'ich</span>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5">Bepul</h3>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface font-small-bold text-small">Hozirgi tarif</span>
+</div>
+<div class="mb-5">
+<div class="flex items-baseline gap-1">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">0 so'm</span>
+<span class="font-small text-small text-on-surface-variant">/oy</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Kuniga 10 ta AI xabar</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Videoda promtis belgisi</span>
+</div>
+</div>
+<button class="w-full h-[52px] rounded-2xl bg-surface-container text-on-surface-variant font-small-bold text-small-bold cursor-not-allowed" disabled="" type="button">
+        Aktiv
+      </button>
+</div>
+<!-- 2. Start Card -->
+<div class="bg-surface-container-lowest rounded-[20px] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.06)] relative flex flex-col justify-between transition-transform duration-200 hover:scale-[1.01]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-caption text-caption text-primary font-bold uppercase tracking-wider">Oddiy do'konlar uchun</span>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5">Start</h3>
+</div>
+</div>
+<div class="mb-5">
+<div class="flex items-baseline gap-1">
+<span class="font-title-lg text-title-lg text-on-surface font-bold price-start">49,000 so'm</span>
+<span class="font-small text-small text-on-surface-variant">/oy</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary-container/30 flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Oyiga 300 kredit</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary-container/30 flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Belgisiz video generatsiya</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary-container/30 flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Kuniga 50 ta AI xabar</span>
+</div>
+</div>
+<button class="w-full h-[52px] rounded-2xl bg-surface-container-lowest text-on-surface border border-outline-variant font-small-bold text-small-bold hover:bg-surface-container active:scale-[0.98] transition-all" onclick="selectPlan('Start')" type="button">
+        Tanlash
+      </button>
+</div>
+<!-- 3. Pro Card (Featured / Highlighted) -->
+<div class="bg-surface-container-lowest rounded-[20px] p-6 shadow-[0_8px_24px_rgba(31,27,22,0.08)] ring-2 ring-primary relative flex flex-col justify-between transition-transform duration-200 hover:scale-[1.01]">
+<div class="absolute -top-3.5 right-6 bg-primary text-on-primary px-3 py-1 rounded-full font-caption text-caption shadow-sm flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>Eng ommabop</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-caption text-caption text-primary font-bold uppercase tracking-wider">Professional SMM</span>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5">Pro</h3>
+</div>
+</div>
+<div class="mb-5">
+<div class="flex items-baseline gap-1">
+<span class="font-title-lg text-title-lg text-on-surface font-bold price-pro">149,000 so'm</span>
+<span class="font-small text-small text-on-surface-variant">/oy</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Oyiga 1,000 kredit</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Barcha premium uslublar</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Ustuvor generatsiya navbati</span>
+</div>
+</div>
+<button class="w-full h-[52px] rounded-2xl bg-primary text-on-primary font-small-bold text-small-bold hover:brightness-95 active:scale-[0.98] transition-all shadow-sm" onclick="selectPlan('Pro')" type="button">
+        Tanlash
+      </button>
+</div>
+<!-- 4. Jamoa Card -->
+<div class="bg-surface-container-lowest rounded-[20px] p-6 shadow-[0_1px_2px_rgba(31,27,22,0.06)] relative flex flex-col justify-between transition-transform duration-200 hover:scale-[1.01]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-bold">Agentlik va Jamoalar</span>
+<h3 class="font-title-md text-title-md text-on-surface mt-0.5">Jamoa</h3>
+</div>
+</div>
+<div class="mb-5">
+<div class="flex items-baseline gap-1">
+<span class="font-title-lg text-title-lg text-on-surface font-bold price-team">390,000 so'm</span>
+<span class="font-small text-small text-on-surface-variant">/oy</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">Oyiga 3,000 kredit</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">3 ta brend profil</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-body-default text-body-default text-on-surface">3 tagacha foydalanuvchi</span>
+</div>
+</div>
+<button class="w-full h-[52px] rounded-2xl bg-surface-container-lowest text-on-surface border border-outline-variant font-small-bold text-small-bold hover:bg-surface-container active:scale-[0.98] transition-all" onclick="selectPlan('Jamoa')" type="button">
+        Tanlash
+      </button>
+</div>
+</div>
+<!-- Bottom Helper Note -->
+<div class="mt-8 text-center px-4">
+<p class="font-caption text-caption text-on-surface-variant">
+      Savollaringiz bormi? <a class="text-primary underline font-medium" href="#">Qo'llab-quvvatlash xizmati</a> bilan bog'laning.
+    </p>
+</div>
+<script>
+    function toggleBilling(type) {
+      const monthlyBtn = document.getElementById('monthly-btn');
+      const yearlyBtn = document.getElementById('yearly-btn');
+      const startPrice = document.querySelector('.price-start');
+      const proPrice = document.querySelector('.price-pro');
+      const teamPrice = document.querySelector('.price-team');
+
+      if (type === 'monthly') {
+        monthlyBtn.className = "px-6 py-2.5 rounded-xl font-small-bold text-small-bold transition-all duration-200 bg-primary-container text-on-primary-container shadow-sm z-10";
+        yearlyBtn.className = "px-5 py-2.5 rounded-xl font-small-bold text-small-bold transition-all duration-200 text-on-surface-variant hover:text-on-surface z-10 flex items-center gap-1.5";
+        
+        startPrice.textContent = "49,000 so'm";
+        proPrice.textContent = "149,000 so'm";
+        teamPrice.textContent = "390,000 so'm";
+      } else {
+        yearlyBtn.className = "px-5 py-2.5 rounded-xl font-small-bold text-small-bold transition-all duration-200 bg-primary-container text-on-primary-container shadow-sm z-10 flex items-center gap-1.5";
+        monthlyBtn.className = "px-6 py-2.5 rounded-xl font-small-bold text-small-bold transition-all duration-200 text-on-surface-variant hover:text-on-surface z-10";
+        
+        startPrice.textContent = "39,000 so'm";
+        proPrice.textContent = "119,000 so'm";
+        teamPrice.textContent = "310,000 so'm";
+      }
+    }
+
+    function selectPlan(planName) {
+      // Tactile active feedback simulation
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+      }
+      
+      // Temporary simple toast/alert or action routing
+      const notif = document.createElement('div');
+      notif.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-2xl shadow-lg z-50 font-small text-small flex items-center gap-2 animate-bounce';
+      notif.innerHTML = `<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span> "${planName}" tarifi tanlandi!`;
+      document.body.appendChild(notif);
+      
+      setTimeout(() => {
+        notif.remove();
+      }, 2500);
+    }
+  </script>
+</div></main></body></html>

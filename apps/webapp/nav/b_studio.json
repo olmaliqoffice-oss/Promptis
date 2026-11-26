@@ -1,0 +1,97 @@
+{
+  "$doc": "Studio (video creation) flow: create hub -> 1/6 idea -> 2/6 script -> 3/6 style -> 4/6 voice (+ all voices) -> 5/6 music & subtitles -> 6/6 review -> preparing (auto) -> result. Failure screen is reached by tapping the in-progress step on the preparing screen (demo trigger).",
+
+  "promtis_yaratish_markazi": [
+    { "text": "G'oyadan", "within": "main", "to": "promtis_yangi_video_1_6" },
+    { "text": "Shablondan", "within": "main", "to": "promtis_uslub_3_6" },
+    { "text": "Promptdan", "within": "main", "to": "promtis_promptlar_1" },
+    { "text": "Barchasi", "exact": true, "within": "main", "to": "promtis_videolarim" },
+    { "text": "Kofe va Kayfiyat", "closest": ".rounded-2xl", "to": "promtis_natija_va_instagram_materiallari" },
+    { "text": "Kulolchilik sirlari", "closest": ".rounded-2xl", "to": "promtis_natija_va_instagram_materiallari" },
+    { "selector": "header img", "to": "promtis_profil" },
+    { "text": "Home", "exact": true, "within": "nav", "to": "promtis_asosiy_bosh_sahifa_1" },
+    { "text": "Prompts", "exact": true, "within": "nav", "to": "promtis_promptlar_1" },
+    { "text": "Profile", "exact": true, "within": "nav", "to": "promtis_profil" }
+  ],
+
+  "promtis_yangi_video_1_6": [
+    { "text": "Ssenariy yozish", "within": "main", "to": "promtis_ssenariy_2_6" },
+    { "icon": "close", "within": "header", "to": "promtis_yaratish_markazi" },
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+
+  "promtis_ssenariy_2_6": [
+    { "text": "Uslubni tanlash", "within": "main", "to": "promtis_uslub_3_6" },
+    { "icon": "close", "within": "header", "to": "promtis_yaratish_markazi" },
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+
+  "promtis_uslub_3_6": [
+    { "text": "Ovoz tanlash", "within": "main", "to": "promtis_ovoz_4_6" },
+    { "icon": "close", "within": "header", "to": "promtis_yaratish_markazi" },
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+
+  "promtis_ovoz_4_6": [
+    { "text": "Barcha ovozlar", "within": "main", "to": "promtis_barcha_ovozlar" },
+    { "text": "Musiqa va subtitr", "within": "main", "to": "promtis_musiqa_va_subtitr_5_6" },
+    { "icon": "close", "within": "header", "to": "promtis_yaratish_markazi" },
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+
+  "promtis_ovoz_4_6_dark": [
+    { "text": "Barcha ovozlar", "within": "main", "to": "promtis_barcha_ovozlar" },
+    { "text": "Musiqa va subtitr", "within": "main", "to": "promtis_musiqa_va_subtitr_5_6" },
+    { "icon": "close", "within": "header", "to": "promtis_yaratish_markazi" },
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+
+  "promtis_barcha_ovozlar": [
+    { "selector": "main div.flex.items-center.gap-space-md.min-w-0", "to": "back" },
+    { "selector": "main div.shrink-0.rounded-2xl h4", "to": "back" },
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+
+  "promtis_musiqa_va_subtitr_5_6": [
+    { "text": "Davom etish", "within": "footer", "to": "promtis_ko_rib_chiqish_6_6" },
+    { "icon": "close", "within": "header", "to": "promtis_yaratish_markazi" }
+  ],
+
+  "promtis_ko_rib_chiqish_6_6": [
+    { "text": "Videoni yaratish", "within": "main", "to": "promtis_videongiz_tayyorlanmoqda" },
+    { "text": "Davom etish", "within": "footer", "to": "promtis_videongiz_tayyorlanmoqda" },
+    { "icon": "edit", "nth": 0, "to": "promtis_uslub_3_6" },
+    { "icon": "edit", "nth": 1, "to": "promtis_ovoz_4_6" },
+    { "icon": "edit", "nth": 2, "to": "promtis_musiqa_va_subtitr_5_6" },
+    { "icon": "edit", "nth": 3, "to": "promtis_musiqa_va_subtitr_5_6" },
+    { "icon": "edit", "nth": 4, "to": "promtis_ssenariy_2_6" },
+    { "text": "Balansingiz", "within": "main", "to": "promtis_kredit_olish" },
+    { "icon": "close", "within": "header", "to": "promtis_yaratish_markazi" }
+  ],
+
+  "promtis_videongiz_tayyorlanmoqda": {
+    "rules": [
+      { "text": "Asosiy sahifaga qaytish", "to": "promtis_asosiy_bosh_sahifa_1" },
+      { "text": "Davom etish", "within": "footer", "to": "promtis_natija_va_instagram_materiallari" },
+      { "text": "Ovoz (Madina)", "exact": true, "closest": "div.justify-between", "to": "promtis_video_chiqmadi" },
+      { "icon": "close", "within": "header", "to": "promtis_asosiy_bosh_sahifa_1" }
+    ],
+    "auto": { "after": 4000, "to": "promtis_natija_va_instagram_materiallari" }
+  },
+
+  "promtis_natija_va_instagram_materiallari": [
+    { "text": "Yangidan", "within": "main", "to": "promtis_yangi_video_1_6" },
+    { "text": "Natijani prompt sahifasiga qo'shish", "to": "promtis_natijangizni_qo_shish_va_shikoyat_qilish" },
+    { "text": "Davom etish", "within": "footer", "to": "promtis_videolarim" },
+    { "icon": "arrow_back", "within": "header", "to": "promtis_yaratish_markazi" },
+    { "icon": "close", "within": "header", "to": "promtis_videolarim" }
+  ],
+
+  "promtis_video_chiqmadi": [
+    { "text": "Qayta urinish", "to": "promtis_videongiz_tayyorlanmoqda" },
+    { "text": "Yordamga yozish", "to": "yordam" },
+    { "text": "Davom etish", "within": "footer", "to": "promtis_asosiy_bosh_sahifa_1" },
+    { "icon": "arrow_back", "within": "header", "to": "promtis_ko_rib_chiqish_6_6" },
+    { "icon": "close", "within": "header", "to": "promtis_asosiy_bosh_sahifa_1" }
+  ]
+}

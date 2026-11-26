@@ -1,0 +1,56 @@
+{
+  "$doc": "Rules for every screen. Screen-specific files (nav/<area>.json) are applied first and win. Rule fields: text|icon|selector, to (screen id or 'back'), optional exact, within (CSS), closest (CSS), nth, except (screen ids), from (only after these screens).",
+  "*": [
+    {
+      "text": "Asosiy",
+      "within": "nav",
+      "to": "promtis_asosiy_bosh_sahifa_1"
+    },
+    {
+      "text": "Promptlar",
+      "within": "nav",
+      "to": "promtis_promptlar_1"
+    },
+    {
+      "text": "Yaratish",
+      "within": "nav",
+      "to": "promtis_yaratish_markazi"
+    },
+    {
+      "icon": "add",
+      "within": "nav",
+      "to": "promtis_yaratish_markazi"
+    },
+    {
+      "text": "Yordamchi",
+      "within": "nav",
+      "to": "promtis_yordamchi_asosiy"
+    },
+    {
+      "text": "Profil",
+      "within": "nav",
+      "to": "promtis_profil"
+    },
+    {
+      "icon": "arrow_back",
+      "to": "back"
+    },
+    {
+      "icon": "arrow_back_ios_new",
+      "to": "back"
+    },
+    {
+      "icon": "close",
+      "within": "header",
+      "to": "back"
+    },
+    {
+      "icon": "notifications",
+      "within": "header",
+      "to": "promtis_bildirishnomalar",
+      "except": [
+        "promtis_bildirishnomalar"
+      ]
+    }
+  ]
+}

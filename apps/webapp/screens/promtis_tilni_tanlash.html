@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Promtis</title>
+<!-- Google Fonts: Onest -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FBF7F0',
+            ink: '#1F1B16',
+            secondary: '#6F675C',
+            accent: '#FFD50A',
+            track: '#ECE6DB',
+          },
+          fontFamily: {
+            sans: ['Onest', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom styles for progress pulse and layout specifics -->
+<style data-purpose="splash-animations">
+    @keyframes subtle-shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      50% {
+        transform: translateX(60%);
+      }
+      100% {
+        transform: translateX(250%);
+      }
+    }
+    .animate-progress-shimmer {
+      animation: subtle-shimmer 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  </style>
+<meta content="web_standard" name="shell-type"/></head>
+<body class="bg-paper text-ink font-sans antialiased m-0 p-0 h-full w-full select-none overflow-hidden touch-none flex flex-col justify-between items-center">
+<!-- Top spacer to achieve balanced vertical centering -->
+<div aria-hidden="true" class="h-10 w-full"></div>
+<!-- BEGIN: SplashScreenMain -->
+<main class="flex flex-col items-center justify-center text-center px-6" data-purpose="splash-brand-container"><div class="flex flex-col w-full justify-between items-center px-margin select-none pb-8" style="min-height: calc(100vh - 40px);">
+<!-- Top & Content Group -->
+<div class="flex flex-col w-full items-center">
+<!-- Brand Logo Mark -->
+<div class="mt-4 mb-6 flex items-center justify-center">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-center p-2.5">
+<img alt="Promtis" class="w-full h-full object-contain" onerror="this.onerror=null; this.parentElement.innerHTML='&lt;svg viewBox=\'0 0 64 64\' class=\'w-full h-full\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'&gt;&lt;path d=\'M32 50V30M32 30C26 30 18 24 16 16M32 30C28 22 24 14 24 14M32 30V12M32 30C36 22 40 14 40 14M32 30C38 30 46 24 48 16\' stroke=\'#1F1B16\' stroke-width=\'3.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/&gt;&lt;circle cx=\'16\' cy=\'16\' r=\'4.5\' fill=\'#FE5A35\'/&gt;&lt;circle cx=\'24\' cy=\'14\' r=\'4.5\' fill=\'#7C5CFF\'/&gt;&lt;circle cx=\'32\' cy=\'12\' r=\'4.5\' fill=\'#FFD50A\'/&gt;&lt;circle cx=\'40\' cy=\'14\' r=\'4.5\' fill=\'#2E8CFE\'/&gt;&lt;circle cx=\'48\' cy=\'16\' r=\'4.5\' fill=\'#1FBF95\'/&gt;&lt;/svg&gt;';" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcxkNpezGC7_2NaohUkBmqYweEcaULAhD_-Y5C680o1Lc9V-oFbzoD58ukKhwSeck42w0XbYYtt-rv4C1DOmonpaox4Vx4xJfNUXHrgx2bccjLnRZ_SSCp3-CSnqIVdTEteekQlGB7eNJ3Zku6vmJ1g6-OHtBYYU3uGvtZYP0eQQKSFWyoO7DQGE5bq7cTaPWH2DYLwSrXAinfgq1iXWJSreLy716k8MNSZN_F0Qcsjtda7W9M1EA"/>
+</div>
+</div>
+<!-- Screen Headings -->
+<div class="flex flex-col items-center text-center mb-8">
+<h1 class="font-title-lg text-title-lg text-on-secondary-fixed mb-1.5 tracking-tight">
+        Tilni tanlang
+      </h1>
+<p class="font-body-medium text-body-medium text-secondary">
+        Keyin sozlamalardan o'zgartirish mumkin
+      </p>
+</div>
+<!-- Language Selector Cards Stack -->
+<div aria-label="Tilni tanlash" class="flex flex-col w-full gap-3" id="lang-options" role="radiogroup">
+<!-- Option 1: O'zbekcha (Default Selected) -->
+<button aria-checked="true" class="lang-btn group w-full h-16 px-5 rounded-[20px] bg-surface-container-lowest shadow-sm flex items-center justify-between transition-all duration-150 active:scale-[0.98] outline-none" data-lang="uz-lat" role="radio" style="box-shadow: inset 0 0 0 1.5px #1F1B16, 0 1px 2px rgba(31, 27, 22, 0.06);" type="button">
+<span class="font-section-heading text-section-heading text-on-secondary-fixed font-semibold">
+          O'zbekcha
+        </span>
+<div class="radio-indicator w-[22px] h-[22px] rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<div class="w-2.5 h-2.5 rounded-full bg-on-secondary-fixed"></div>
+</div>
+</button>
+<!-- Option 2: Ўзбекча -->
+<button aria-checked="false" class="lang-btn group w-full h-16 px-5 rounded-[20px] bg-surface-container-lowest shadow-sm flex items-center justify-between transition-all duration-150 active:scale-[0.98] outline-none" data-lang="uz-cyr" role="radio" style="box-shadow: inset 0 0 0 1px #ECE6DB, 0 1px 2px rgba(31, 27, 22, 0.06);" type="button">
+<span class="font-section-heading text-section-heading text-on-secondary-fixed font-medium">
+          Ўзбекча
+        </span>
+<div class="radio-indicator w-[22px] h-[22px] rounded-full shrink-0 flex items-center justify-center" style="box-shadow: inset 0 0 0 1.5px #D8D2C6;">
+<div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+</div>
+</button>
+<!-- Option 3: Русский -->
+<button aria-checked="false" class="lang-btn group w-full h-16 px-5 rounded-[20px] bg-surface-container-lowest shadow-sm flex items-center justify-between transition-all duration-150 active:scale-[0.98] outline-none" data-lang="ru" role="radio" style="box-shadow: inset 0 0 0 1px #ECE6DB, 0 1px 2px rgba(31, 27, 22, 0.06);" type="button">
+<span class="font-section-heading text-section-heading text-on-secondary-fixed font-medium">
+          Русский
+        </span>
+<div class="radio-indicator w-[22px] h-[22px] rounded-full shrink-0 flex items-center justify-center" style="box-shadow: inset 0 0 0 1.5px #D8D2C6;">
+<div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+</div>
+</button>
+<!-- Option 4: English -->
+<button aria-checked="false" class="lang-btn group w-full h-16 px-5 rounded-[20px] bg-surface-container-lowest shadow-sm flex items-center justify-between transition-all duration-150 active:scale-[0.98] outline-none" data-lang="en" role="radio" style="box-shadow: inset 0 0 0 1px #ECE6DB, 0 1px 2px rgba(31, 27, 22, 0.06);" type="button">
+<span class="font-section-heading text-section-heading text-on-secondary-fixed font-medium">
+          English
+        </span>
+<div class="radio-indicator w-[22px] h-[22px] rounded-full shrink-0 flex items-center justify-center" style="box-shadow: inset 0 0 0 1.5px #D8D2C6;">
+<div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+</div>
+</button>
+</div>
+</div>
+<!-- Bottom Persistent Primary Action -->
+<div class="w-full pt-6">
+<button class="w-full h-[52px] rounded-[16px] bg-primary-container text-on-secondary-fixed font-section-heading text-section-heading font-semibold flex items-center justify-center transition-transform active:scale-[0.98] shadow-sm select-none" id="submit-language" type="button">
+      Davom etish
+    </button>
+</div>
+</div>
+<script>
+  (function initLanguageSelection() {
+    const buttons = document.querySelectorAll('.lang-btn');
+    const submitBtn = document.getElementById('submit-language');
+
+    const buttonLabels = {
+      'uz-lat': 'Davom etish',
+      'uz-cyr': 'Давом этиш',
+      'ru': 'Продолжить',
+      'en': 'Continue'
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Reset all buttons to unselected state
+        buttons.forEach((b) => {
+          b.setAttribute('aria-checked', 'false');
+          b.style.boxShadow = 'inset 0 0 0 1px #ECE6DB, 0 1px 2px rgba(31, 27, 22, 0.06)';
+          
+          const label = b.querySelector('span');
+          if (label) {
+            label.classList.remove('font-semibold');
+            label.classList.add('font-medium');
+          }
+
+          const indicator = b.querySelector('.radio-indicator');
+          if (indicator) {
+            indicator.className = 'radio-indicator w-[22px] h-[22px] rounded-full shrink-0 flex items-center justify-center';
+            indicator.style.boxShadow = 'inset 0 0 0 1.5px #D8D2C6';
+            indicator.style.backgroundColor = 'transparent';
+            const dot = indicator.querySelector('div');
+            if (dot) {
+              dot.className = 'w-2.5 h-2.5 rounded-full bg-transparent';
+            }
+          }
+        });
+
+        // Activate clicked button
+        btn.setAttribute('aria-checked', 'true');
+        btn.style.boxShadow = 'inset 0 0 0 1.5px #1F1B16, 0 1px 2px rgba(31, 27, 22, 0.06)';
+        
+        const activeLabel = btn.querySelector('span');
+        if (activeLabel) {
+          activeLabel.classList.remove('font-medium');
+          activeLabel.classList.add('font-semibold');
+        }
+
+        const activeIndicator = btn.querySelector('.radio-indicator');
+        if (activeIndicator) {
+          activeIndicator.className = 'radio-indicator w-[22px] h-[22px] rounded-full bg-primary-container flex items-center justify-center shrink-0';
+          activeIndicator.style.boxShadow = 'none';
+          const activeDot = activeIndicator.querySelector('div');
+          if (activeDot) {
+            activeDot.className = 'w-2.5 h-2.5 rounded-full bg-on-secondary-fixed';
+          }
+        }
+
+        // Dynamically update CTA text based on chosen dialect/language
+        const langKey = btn.getAttribute('data-lang');
+        if (submitBtn && buttonLabels[langKey]) {
+          submitBtn.textContent = buttonLabels[langKey];
+        }
+      });
+    });
+  })();
+</script></main>
+<!-- END: SplashScreenMain -->
+<!-- BEGIN: SplashScreenFooter -->
+<footer class="w-full pb-12 px-12 flex justify-center items-center" data-purpose="splash-footer-loader">
+<!-- Minimalist Progress Bar Container -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="45" class="w-40 h-[3.5px] bg-track rounded-full overflow-hidden relative" role="progressbar">
+<!-- Active yellow progress line with gentle fluid width -->
+<div class="absolute left-0 top-0 bottom-0 bg-accent rounded-full w-[46%]"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent w-20 animate-progress-shimmer"></div>
+</div>
+</footer>
+<!-- END: SplashScreenFooter -->
+</body></html>

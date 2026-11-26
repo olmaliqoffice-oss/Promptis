@@ -16,6 +16,7 @@
 | Tadqiqot (bozor, raqobat, API narxlari) | ✅ Tayyor: [hisobot](../reports/Promptis%20bozor%20va%20raqobat%20tahlili.md) |
 | To'liq tizim dizayni | ✅ Yozilgan, asoschi tasdig'ini kutmoqda (§14 da 7 ta ochiq savol bor) |
 | 1. Poydevor, slice 1 | ✅ Tayyor (12 commit) |
+| Web app dizayni (Stitch, 42 ekran) | ✅ Bosiladigan prototip: `apps/webapp` (`pnpm webapp` → http://localhost:3100) |
 | 1. Poydevor, keyingi slicelar | ⏳ Boshlanmagan |
 | 2. Promptlar · 3. Studiya + AI yordamchi · 4. Bozor · 5. Mobil · 6. Global | ⏳ |
 
@@ -31,6 +32,32 @@
 ---
 
 ## Yozuvlar
+
+### 2026-11-26 — Stitch dizaynidan ishlaydigan web app (42 ekran)
+- **Nima qilindi:** asoschi `Web app/` papkasiga Google Stitch eksportini joyladi: 42 ta ekran, ularning HTML kodi va rasmlari, `DESIGN.md` hamda 4 ta rasm-asset. Talab: kodni o'zgartirmasdan, aynan bir xil, telefonga mos web app. Yangi `apps/webapp` ilovasi quyidagicha ishlaydi:
+  - 42 ta `code.html` baytma-bayt nusxalangan; bunga test qo'yilgan.
+  - Server Stitch rasmlarini lokal nusxaga almashtiradi (53 ta rasm yuklab olindi) va har ekranga navigatsiya skriptini qo'shadi.
+  - `nav.js` tugmalarni `nav/*.json` qoidalari bo'yicha kerakli ekranlarga ulaydi. Jami 218 ta qoida bor (11 tasi umumiy): pastki menyu, orqaga, kartochkalar, studiyaning 6 qadami, avtomatik o'tishlar (splash 2.2 s, video tayyorlanishi 4 s).
+  - Kompyuterda telefon ramkasi va ekranlar ro'yxati ko'rinadi. Telefonda (bir xil Wi-Fi) `http://<kompyuter IP>:3100/app` to'liq ekranda splash'dan boshlanadi.
+  - `check-nav.mjs` har ekranni haqiqiy 390 px kenglikda Chrome'da render qilib, har qoida tugmani topganini va sahifa telefonga sig'ishini tekshiradi.
+- **Jamoa (agentlar):** 4 ta frontend agent (onboarding+bosh sahifa+promptlar · studiya · yordamchi+hamyon · profil+muallif) parallel ravishda o'tish xaritalarini yozdi. QA agent 42 ekranni Stitch rasmlari bilan solishtirdi va 3 ta o'tishni tuzatdi. Men arxitektura, server, nav qatlami va integratsiyani qildim.
+- **Natija:** 42/42 ekranda barcha qoidalar ishlaydi. Test 4/4. QA: bizning qatlam vizual buzilish qo'shmagan.
+- **O'zgargan fayllar:** `apps/webapp/**` (yangi), root `package.json` (`pnpm webapp` buyrug'i), `docs/WORKLOG.md`. `Web app/` papkasi o'zgarmadi va git'ga qo'shilmadi (manba, 15 MB rasm).
+- **Skillar/usullar:** `dispatching-parallel-agents` (mustaqil bo'limlarga parallel agentlar), `verification-before-completion` (check-nav + testlar + QA solishtiruvi), `systematic-debugging` (headless Chrome 500 px chegarasi aniqlanib, o'lchov iframe orqali 390 px ga o'tkazildi).
+- **Qarorlar:**
+  - Stitch kodi tahrirlanmaydi, hamma narsa ustki qatlamda qilinadi.
+  - 18 ekrandagi profil rasmi Stitch'da Google login talab qiladigan havola edi va buzuq chiqardi. U Profil ekranidagi Dilnoza portreti bilan almashtirildi (`assets/images.json`).
+  - 5 ta ekran telefondan 6–36 px keng chiqadi. Sahifa yonga surilmasligi uchun `overflow-x: clip` qo'yildi.
+  - Til tanlash ekraniga Profil yoki Sozlamalardan kirilsa, "Davom etish" orqaga qaytaradi (`from` qoidasi).
+- **Stitch'ning o'zidagi nuqsonlar (kod o'zgarmagani uchun saqlangan, asoschi qaror qiladi):**
+  - Ko'p ekranda noto'g'ri sarlavha: "Prompt Detail View" (hamyon, profil, muallif ekranlari), "Izohlar Va Natijalar" (studiya 1–4, yordamchi), "Musiqa va subtitr" (6/6, tayyorlanmoqda, natija, xato).
+  - Studiya qadamlarida ortiqcha chat yozish qatori bor.
+  - `kontent_reja` va `yaratish_markazi` deyarli bezaksiz chiqqan; inglizcha 3 tabli menyu bor (Profil ham shunday).
+  - `promptlar_2` aslida qorong'i nusxa: "Bozor" ro'yxati ekrani yo'q.
+  - Raqamlar mos emas: balans 50/120/240, bir prompt 5 va 40 kredit; pul yechishda minimal summa balansdan katta.
+  - `video_chiqmadi` ekranida tugmalar siqilgan.
+  - `prompt_joylash` ekranida `type="radio5"` xatosi bor.
+- **Keyingi qadam:** asoschi telefonda tekshiradi. Keyin: (a) nuqsonli ekranlarni Stitch'da qayta yaratish yoki qo'lda tuzatishga ruxsat, (b) dizaynni haqiqiy `apps/web` (Next.js) ga ko'chirib, API, kirish va balansga ulash.
 
 ### 2026-11-26 — Stitch promptlari v2: iliq dizayn, raqobatchi tahlili
 - **Nima qilindi:** asoschi birinchi variantni "AI qilgandek, ranglari yoqimsiz" deb topdi. Capuz (capuz.uz) sayti ko'rib chiqildi: o'zbekcha subtitr, AI video, 4 ta o'zbek diktori, ovoz klon, so'mdagi tariflar (39 000–399 000), Click to'lovi; dizayni qora fon + laym rang. Shunga ko'ra Mini App uchun yangi, iliq yo'nalishda 41 ta ketma-ket prompt yozildi (A0–A40): splash, onboarding, bosh sahifa, qidiruv, bildirishnomalar, promptlar, filtr, bepul/pullik prompt, xarid, izohlar, natija/shikoyat, studiyaning 6 qadami, ovozlar kutubxonasi (ElevenLabs uslubida), musiqa va karaoke subtitr, tayyorlanish, natija, xato, AI yordamchi, kalendar, hamyon, Stars paketlari, tariflar, profil, videolarim, promptlarim, muallif bo'lish, prompt joylash, muallif paneli, pul yechish, referal, sozlamalar/yordam, qorong'i variant. Logoni qo'yish joylari va tuzatish iboralari qo'shildi.

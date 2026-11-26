@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Promtis — web app</title>
+<script>
+  // Phones and Telegram open the app full-screen; the frame view is for computers.
+  if (window.innerWidth < 700 || /[?&]app\b/.test(location.search)) location.replace('/app');
+</script>
+<style>
+  :root { --paper:#FBF7F0; --ink:#1F1B16; --muted:#6F675C; --line:#ECE6DB; --sun:#FFD50A; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--paper); color:var(--ink); display:flex; height:100vh; }
+  aside { width:320px; border-right:1px solid var(--line); overflow:auto; padding:20px 16px; background:#fff; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .hint { color:var(--muted); font-size:13px; line-height:1.45; margin:0 0 16px; }
+  .hint code { background:var(--paper); padding:1px 5px; border-radius:6px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:18px 0 6px; }
+  a.s { display:block; padding:7px 10px; border-radius:10px; color:var(--ink); text-decoration:none; font-size:14px; }
+  a.s:hover { background:var(--paper); }
+  a.s.on { background:var(--sun); font-weight:600; }
+  main { flex:1; display:flex; align-items:center; justify-content:center; gap:28px; overflow:auto; }
+  .phone { width:390px; height:844px; max-height:calc(100vh - 40px); border-radius:44px; border:10px solid var(--ink); overflow:hidden; background:#fff; box-shadow:0 30px 60px rgba(31,27,22,.18); flex:none; }
+  .phone iframe { width:100%; height:100%; border:0; display:block; }
+  .side { display:flex; flex-direction:column; gap:10px; width:220px; font-size:13px; color:var(--muted); }
+  .side button { border:1px solid var(--line); background:#fff; border-radius:12px; padding:10px 12px; font-size:14px; cursor:pointer; text-align:left; }
+  .side button.primary { background:var(--sun); border-color:var(--sun); color:var(--ink); font-weight:600; }
+  .side b { color:var(--ink); }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Promtis web app</h1>
+  <p class="hint">Stitch dizayni, o'zgarishsiz. Ekran ichidagi tugmalarni bosib yuring yoki ro'yxatdan tanlang.</p>
+  <p class="hint" id="lan"></p>
+  <div id="list"></div>
+</aside>
+<main>
+  <div class="phone"><iframe id="frame" title="Promtis"></iframe></div>
+  <div class="side">
+    <button class="primary" id="restart">▶ Boshidan boshlash</button>
+    <button id="back">← Orqaga</button>
+    <button id="open">↗ Alohida oynada ochish</button>
+    <div>Hozirgi ekran:<br /><b id="cur">—</b></div>
+  </div>
+</main>
+<script>
+  var LAN = __LAN_URLS__;
+  var GROUPS = [
+    ['Kirish va onboarding', ['promtis_splash_ekran','promtis_tilni_tanlash','promtis_maqsad_va_yo_nalish_2_3','promtis_sovg_a_ekrani_3_3']],
+    ['Asosiy', ['promtis_asosiy_bosh_sahifa_1','promtis_asosiy_bosh_sahifa_2','promtis_qidiruv_natijalari_tort','promtis_bildirishnomalar']],
+    ['Promptlar', ['promtis_promptlar_1','promtis_promptlar_2','promtis_filtrlar','promtis_prompt_tafsilotlari_asal_reklamasi','promtis_pullik_prompt_tafsilotlari','promtis_xaridni_tasdiqlash_va_muvaffaqiyat','promtis_natijangizni_qo_shish_va_shikoyat_qilish']],
+    ['Studiya (video yaratish)', ['promtis_yaratish_markazi','promtis_yangi_video_1_6','promtis_ssenariy_2_6','promtis_uslub_3_6','promtis_ovoz_4_6','promtis_ovoz_4_6_dark','promtis_barcha_ovozlar','promtis_musiqa_va_subtitr_5_6','promtis_ko_rib_chiqish_6_6','promtis_videongiz_tayyorlanmoqda','promtis_natija_va_instagram_materiallari','promtis_video_chiqmadi']],
+    ['AI yordamchi', ['promtis_yordamchi_asosiy','promtis_yordamchi','promtis_kontent_reja']],
+    ['Hamyon', ['promtis_hamyon','promtis_kredit_olish','promtis_tariflar']],
+    ['Profil', ['promtis_profil','promtis_videolarim','promtis_do_stlarni_taklif_qilish','sozlamalar','yordam']],
+    ['Muallif (prompt sotish)', ['promtis_muallif_bo_lish','promtis_prompt_joylash','promtis_muallif_paneli','promtis_pul_yechish']]
+  ];
+  var NAMES = {
+    promtis_splash_ekran: 'Splash ekran', promtis_tilni_tanlash: 'Tilni tanlash', promtis_maqsad_va_yo_nalish_2_3: "Maqsad va yo'nalish 2/3",
+    promtis_sovg_a_ekrani_3_3: "Sovg'a ekrani 3/3", promtis_asosiy_bosh_sahifa_1: 'Bosh sahifa', promtis_asosiy_bosh_sahifa_2: 'Bosh sahifa (qorong\'i)',
+    promtis_qidiruv_natijalari_tort: 'Qidiruv natijalari', promtis_bildirishnomalar: 'Bildirishnomalar', promtis_promptlar_1: 'Promptlar',
+    promtis_promptlar_2: "Promptlar (qorong'i)", promtis_filtrlar: 'Filtrlar', promtis_prompt_tafsilotlari_asal_reklamasi: 'Bepul prompt sahifasi',
+    promtis_pullik_prompt_tafsilotlari: 'Pullik prompt sahifasi', promtis_xaridni_tasdiqlash_va_muvaffaqiyat: 'Xaridni tasdiqlash',
+    promtis_natijangizni_qo_shish_va_shikoyat_qilish: "Natija qo'shish va shikoyat", promtis_yaratish_markazi: 'Yaratish markazi',
+    promtis_yangi_video_1_6: "1/6 G'oya", promtis_ssenariy_2_6: '2/6 Ssenariy', promtis_uslub_3_6: '3/6 Uslub', promtis_ovoz_4_6: '4/6 Ovoz',
+    promtis_ovoz_4_6_dark: "4/6 Ovoz (qorong'i)", promtis_barcha_ovozlar: 'Barcha ovozlar', promtis_musiqa_va_subtitr_5_6: '5/6 Musiqa va subtitr',
+    promtis_ko_rib_chiqish_6_6: "6/6 Ko'rib chiqish", promtis_videongiz_tayyorlanmoqda: 'Video tayyorlanmoqda',
+    promtis_natija_va_instagram_materiallari: 'Natija va Instagram to\'plami', promtis_video_chiqmadi: 'Video chiqmadi (xato)',
+    promtis_yordamchi_asosiy: 'AI yordamchi', promtis_yordamchi: 'Yordamchi suhbati', promtis_kontent_reja: 'Kontent reja',
+    promtis_hamyon: 'Hamyon', promtis_kredit_olish: 'Kredit olish', promtis_tariflar: 'Tariflar', promtis_profil: 'Profil',
+    promtis_videolarim: 'Videolarim', promtis_do_stlarni_taklif_qilish: "Do'stlarni taklif qilish", sozlamalar: 'Sozlamalar', yordam: 'Yordam',
+    promtis_muallif_bo_lish: "Muallif bo'lish", promtis_prompt_joylash: 'Prompt joylash', promtis_muallif_paneli: 'Muallif paneli', promtis_pul_yechish: 'Pul yechish'
+  };
+  function label(id) {
+    if (NAMES[id]) return NAMES[id];
+    return id.replace(/^promtis_/, '').replace(/_(\d)_(\d)$/, ' $1/$2').replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+  var frame = document.getElementById('frame'), list = document.getElementById('list');
+  fetch('/screens.json').then(function (r) { return r.json(); }).then(function (all) {
+    var seen = {};
+    GROUPS.forEach(function (g) { g[1].forEach(function (id) { seen[id] = 1; }); });
+    var rest = all.filter(function (id) { return !seen[id]; });
+    if (rest.length) GROUPS.push(['Boshqa', rest]);
+    var n = 0;
+    GROUPS.forEach(function (g) {
+      var h = document.createElement('h2'); h.textContent = g[0]; list.appendChild(h);
+      g[1].forEach(function (id) {
+        if (all.indexOf(id) === -1) return;
+        n++;
+        var a = document.createElement('a'); a.className = 's'; a.href = '#' + id; a.dataset.id = id; a.textContent = label(id);
+        a.onclick = function (e) { e.preventDefault(); show(id); };
+        list.appendChild(a);
+      });
+    });
+    document.querySelector('.hint').textContent += ' Jami ' + n + ' ta ekran.';
+    show(location.hash.slice(1) || 'promtis_splash_ekran');
+  });
+  function show(id) { frame.src = '/s/' + id; }
+  window.addEventListener('message', function (e) {
+    var id = e.data && e.data.promtisScreen; if (!id) return;
+    document.getElementById('cur').textContent = label(id);
+    history.replaceState(null, '', '#' + id);
+    document.querySelectorAll('a.s').forEach(function (a) { a.classList.toggle('on', a.dataset.id === id); });
+  });
+  document.getElementById('restart').onclick = function () { show('promtis_splash_ekran'); };
+  document.getElementById('back').onclick = function () { frame.contentWindow.history.back(); };
+  document.getElementById('open').onclick = function () { window.open(frame.contentWindow.location.href, '_blank'); };
+  if (LAN.length) document.getElementById('lan').innerHTML = 'Telefonda ochish (shu Wi-Fi tarmog\'ida):<br><code>' + LAN[0] + '/app</code>';
+</script>
+</body>
+</html>

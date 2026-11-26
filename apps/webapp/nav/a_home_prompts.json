@@ -1,0 +1,406 @@
+{
+  "$doc": "Onboarding + Home + Prompts navigation. Cards use closest to make the whole card tappable; paid (credit price) cards go to promtis_pullik_prompt_tafsilotlari, free ones to promtis_prompt_tafsilotlari_asal_reklamasi.",
+  "promtis_splash_ekran": {
+    "rules": [],
+    "auto": {
+      "after": 2200,
+      "to": "promtis_tilni_tanlash"
+    }
+  },
+  "promtis_tilni_tanlash": [
+    {
+      "selector": "#submit-language",
+      "from": [
+        "promtis_profil",
+        "sozlamalar"
+      ],
+      "to": "back"
+    },
+    {
+      "selector": "#submit-language",
+      "to": "promtis_maqsad_va_yo_nalish_2_3"
+    }
+  ],
+  "promtis_maqsad_va_yo_nalish_2_3": [
+    {
+      "text": "Keyingisi",
+      "exact": true,
+      "to": "promtis_sovg_a_ekrani_3_3"
+    },
+    {
+      "text": "O'tkazib yuborish",
+      "exact": true,
+      "to": "promtis_sovg_a_ekrani_3_3"
+    }
+  ],
+  "promtis_sovg_a_ekrani_3_3": [
+    {
+      "text": "Birinchi videoni yaratish",
+      "to": "promtis_yangi_video_1_6"
+    },
+    {
+      "text": "Avval promptlarni ko'raman",
+      "to": "promtis_promptlar_1"
+    }
+  ],
+  "promtis_asosiy_bosh_sahifa_1": [
+    {
+      "text": "50",
+      "exact": true,
+      "within": "header",
+      "closest": "div.rounded-full",
+      "to": "promtis_hamyon"
+    },
+    {
+      "selector": "header img",
+      "to": "promtis_profil"
+    },
+    {
+      "icon": "search",
+      "within": "main",
+      "closest": "section",
+      "to": "promtis_qidiruv_natijalari_tort"
+    },
+    {
+      "text": "G'oyadan video",
+      "to": "promtis_yangi_video_1_6"
+    },
+    {
+      "text": "Promptni kuchaytirish",
+      "to": "promtis_yordamchi_asosiy"
+    },
+    {
+      "text": "Blog rejasi",
+      "to": "promtis_kontent_reja"
+    },
+    {
+      "text": "Hammasi",
+      "within": "main",
+      "to": "promtis_promptlar_1"
+    },
+    {
+      "text": "Kafe uchun Reels",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "Do'kon ochilishi",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    },
+    {
+      "text": "Asal reklamasi",
+      "exact": true,
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "O'zbekona restoranning maxsus taomi",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "Milliy liboslar do'koni",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    },
+    {
+      "text": "Tabiiy mahsulotlar uchun",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "To'plamni ochish",
+      "to": "promtis_promptlar_1"
+    }
+  ],
+  "promtis_asosiy_bosh_sahifa_2": [
+    {
+      "text": "50",
+      "exact": true,
+      "within": "header",
+      "closest": "div.rounded-full",
+      "to": "promtis_hamyon"
+    },
+    {
+      "selector": "header img",
+      "to": "promtis_profil"
+    },
+    {
+      "icon": "search",
+      "within": "main",
+      "closest": "section",
+      "to": "promtis_qidiruv_natijalari_tort"
+    },
+    {
+      "text": "G'oyadan video",
+      "to": "promtis_yangi_video_1_6"
+    },
+    {
+      "text": "Promptni kuchaytirish",
+      "to": "promtis_yordamchi_asosiy"
+    },
+    {
+      "text": "Blog rejasi",
+      "to": "promtis_kontent_reja"
+    },
+    {
+      "text": "Hammasi",
+      "within": "main",
+      "to": "promtis_promptlar_1"
+    },
+    {
+      "text": "Kafe uchun Reels",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "Do'kon ochilishi",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    },
+    {
+      "text": "Asal reklamasi",
+      "exact": true,
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "O'zbekona restoranning maxsus taomi",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "Milliy liboslar do'koni",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    },
+    {
+      "text": "Tabiiy mahsulotlar uchun",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "To'plamni ochish",
+      "to": "promtis_promptlar_1"
+    }
+  ],
+  "promtis_qidiruv_natijalari_tort": [
+    {
+      "text": "50",
+      "exact": true,
+      "within": "header",
+      "closest": "div.rounded-full",
+      "to": "promtis_hamyon"
+    },
+    {
+      "selector": "header img",
+      "to": "promtis_profil"
+    },
+    {
+      "text": "Bekor qilish",
+      "exact": true,
+      "to": "back"
+    },
+    {
+      "text": "Barchasi",
+      "nth": 0,
+      "to": "promtis_promptlar_1"
+    },
+    {
+      "text": "Barchasi",
+      "nth": 1,
+      "to": "promtis_promptlar_1"
+    },
+    {
+      "text": "Tort reklamasi 15 soniya",
+      "closest": "article",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "Tug'ilgan kun tabrigi",
+      "closest": "article",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    },
+    {
+      "text": "Shirinliklar menyusi",
+      "closest": "article",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "Qandolat tayyorlash",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "text": "Tort kesish reels",
+      "closest": "[class*='active:scale']",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    }
+  ],
+  "promtis_bildirishnomalar": [
+    {
+      "text": "50",
+      "exact": true,
+      "within": "header",
+      "closest": "div.rounded-full",
+      "to": "promtis_hamyon"
+    },
+    {
+      "selector": "header img",
+      "to": "promtis_profil"
+    },
+    {
+      "text": "Ko'rish",
+      "exact": true,
+      "to": "promtis_natija_va_instagram_materiallari"
+    },
+    {
+      "text": "Promptingiz sotildi",
+      "closest": ".notification-card",
+      "to": "promtis_muallif_paneli"
+    },
+    {
+      "text": "Prompt tekshiruvdan o'tdi",
+      "closest": ".notification-card",
+      "to": "promtis_muallif_paneli"
+    },
+    {
+      "text": "To'ldirish",
+      "exact": true,
+      "to": "promtis_kredit_olish"
+    }
+  ],
+  "promtis_promptlar_1": [
+    {
+      "text": "50",
+      "exact": true,
+      "within": "header",
+      "closest": "div.rounded-full",
+      "to": "promtis_hamyon"
+    },
+    {
+      "icon": "person",
+      "within": "header",
+      "to": "promtis_profil"
+    },
+    {
+      "selector": "#filterBtn",
+      "to": "promtis_filtrlar"
+    },
+    {
+      "text": "Instagram bio 3 xil",
+      "closest": "article",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "selector": "main article",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    }
+  ],
+  "promtis_promptlar_2": [
+    {
+      "text": "50",
+      "exact": true,
+      "within": "header",
+      "closest": "div.rounded-full",
+      "to": "promtis_hamyon"
+    },
+    {
+      "icon": "person",
+      "within": "header",
+      "to": "promtis_profil"
+    },
+    {
+      "selector": "#filterBtn",
+      "to": "promtis_filtrlar"
+    },
+    {
+      "text": "Instagram bio 3 xil",
+      "closest": "article",
+      "to": "promtis_pullik_prompt_tafsilotlari"
+    },
+    {
+      "selector": "main article",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    }
+  ],
+  "promtis_filtrlar": [
+    {
+      "selector": "#apply-filter-cta",
+      "to": "back"
+    },
+    {
+      "selector": "#filter-backdrop",
+      "to": "back"
+    },
+    {
+      "selector": "[role=dialog] .cursor-grab",
+      "to": "back"
+    }
+  ],
+  "promtis_prompt_tafsilotlari_asal_reklamasi": [
+    {
+      "text": "Promtis'da ishlatish",
+      "to": "promtis_yangi_video_1_6"
+    },
+    {
+      "icon": "more_horiz",
+      "within": "header",
+      "to": "promtis_natijangizni_qo_shish_va_shikoyat_qilish"
+    }
+  ],
+  "promtis_pullik_prompt_tafsilotlari": [
+    {
+      "text": "Sotib olish",
+      "exact": true,
+      "to": "promtis_xaridni_tasdiqlash_va_muvaffaqiyat"
+    },
+    {
+      "text": "Sinash",
+      "exact": true,
+      "to": "promtis_yangi_video_1_6"
+    },
+    {
+      "icon": "more_horiz",
+      "within": "header",
+      "to": "promtis_natijangizni_qo_shish_va_shikoyat_qilish"
+    }
+  ],
+  "promtis_xaridni_tasdiqlash_va_muvaffaqiyat": [
+    {
+      "selector": "#open-prompt-btn",
+      "to": "promtis_prompt_tafsilotlari_asal_reklamasi"
+    },
+    {
+      "selector": "#cancel-btn",
+      "to": "back"
+    },
+    {
+      "selector": "#close-modal-btn",
+      "to": "back"
+    },
+    {
+      "text": "120 kredit",
+      "exact": true,
+      "nth": 0,
+      "to": "promtis_hamyon"
+    }
+  ],
+  "promtis_natijangizni_qo_shish_va_shikoyat_qilish": [
+    {
+      "icon": "close",
+      "to": "back"
+    },
+    {
+      "text": "Yuborish",
+      "exact": true,
+      "to": "back"
+    },
+    {
+      "text": "Bekor qilish",
+      "exact": true,
+      "to": "back"
+    }
+  ]
+}

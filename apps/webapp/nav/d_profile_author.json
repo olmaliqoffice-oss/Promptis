@@ -1,0 +1,58 @@
+{
+  "$doc": "Profile, settings, help, referral, videos and creator (marketplace seller) screens.",
+  "promtis_profil": [
+    { "text": "Home", "within": "nav", "exact": true, "to": "promtis_asosiy_bosh_sahifa_1" },
+    { "text": "Prompts", "within": "nav", "exact": true, "to": "promtis_promptlar_1" },
+    { "icon": "settings", "within": "main", "to": "sozlamalar" },
+    { "text": "120", "exact": true, "within": "main", "nth": 0, "closest": "div.rounded-full", "to": "promtis_hamyon" },
+    { "text": "Muallif", "exact": true, "to": "promtis_muallif_bo_lish" },
+    { "text": "Videolarim", "within": "main", "to": "promtis_videolarim" },
+    { "text": "Promptlarim", "within": "main", "to": "promtis_promptlar_1" },
+    { "text": "Kontent reja", "within": "main", "to": "promtis_kontent_reja" },
+    { "text": "Muallif paneli", "within": "main", "to": "promtis_muallif_paneli" },
+    { "text": "Hamyon", "within": "main", "to": "promtis_hamyon" },
+    { "text": "Tariflar", "within": "main", "to": "promtis_tariflar" },
+    { "text": "taklif qilish", "within": "main", "to": "promtis_do_stlarni_taklif_qilish" },
+    { "text": "Bildirishnomalar", "within": "main", "to": "promtis_bildirishnomalar" },
+    { "text": "Til:", "within": "main", "to": "promtis_tilni_tanlash" },
+    { "text": "Sozlamalar", "within": "main", "to": "sozlamalar" },
+    { "text": "Yordam", "within": "main", "to": "yordam" },
+    { "text": "Brend profillar", "within": "main", "to": "promtis_yordamchi" }
+  ],
+  "promtis_videolarim": [
+    { "selector": "main .group img", "nth": 0, "to": "promtis_natija_va_instagram_materiallari" },
+    { "text": "Mahsulot taqdimoti #1", "to": "promtis_natija_va_instagram_materiallari" },
+    { "selector": "main .group img", "nth": 1, "to": "promtis_videongiz_tayyorlanmoqda" },
+    { "text": "Instagram Reels Promo", "to": "promtis_videongiz_tayyorlanmoqda" },
+    { "selector": "main .group img", "nth": 2, "to": "promtis_video_chiqmadi" },
+    { "text": "Aksiya e'loni", "to": "promtis_video_chiqmadi" },
+    { "selector": "main .group img", "nth": 3, "to": "promtis_natija_va_instagram_materiallari" },
+    { "text": "Zargarlik buyumlari", "to": "promtis_natija_va_instagram_materiallari" },
+    { "text": "Qayta yaratish", "within": "main", "to": "promtis_yangi_video_1_6" }
+  ],
+  "promtis_do_stlarni_taklif_qilish": [],
+  "sozlamalar": [
+    { "selector": "main > div > div:first-child", "to": "promtis_tilni_tanlash" },
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+  "yordam": [
+    { "icon": "person", "within": "header", "to": "promtis_profil" }
+  ],
+  "promtis_muallif_bo_lish": [
+    { "text": "Davom etish", "within": "main", "to": "promtis_muallif_paneli" }
+  ],
+  "promtis_prompt_joylash": [
+    { "text": "Tekshiruvga yuborish", "within": "main", "to": "promtis_muallif_paneli" }
+  ],
+  "promtis_muallif_paneli": [
+    { "text": "Pul yechish", "within": "main", "to": "promtis_pul_yechish" },
+    { "text": "Prompt joylash", "within": "main", "to": "promtis_prompt_joylash" },
+    { "text": "Golden Acres - Asal reklamasi", "closest": "main div.rounded-xl", "to": "promtis_prompt_tafsilotlari_asal_reklamasi" },
+    { "text": "Minimalist Portret Prompt", "closest": "main div.rounded-xl", "to": "promtis_pullik_prompt_tafsilotlari" },
+    { "text": "Coffee Shop Promo Script", "closest": "main div.rounded-xl", "to": "promtis_prompt_joylash" },
+    { "text": "Daromad", "exact": true, "closest": "main div.rounded-xl", "to": "promtis_pul_yechish" }
+  ],
+  "promtis_pul_yechish": [
+    { "text": "So'rov yuborish", "within": "main", "to": "promtis_muallif_paneli" }
+  ]
+}
