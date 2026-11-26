@@ -10,6 +10,7 @@ import {
   text,
   timestamp,
   unique,
+  uniqueIndex,
   uuid,
   type AnyPgColumn,
 } from 'drizzle-orm/pg-core';
@@ -68,6 +69,12 @@ export const prompts = pgTable(
     /** displayed (Bayesian) rating, recomputed on each rating */
     ratingAvg: numeric('rating_avg', { precision: 3, scale: 2, mode: 'number' }).notNull().default(0),
     ratingCount: integer('rating_count').notNull().default(0),
+    /**
+     * Aggregate with no rating rows behind it (seeded demo prompts), captured on the first real
+     * rating: `count` ratings with star sum `sum`, weight 1 each. null = not captured yet.
+     */
+    ratingBaseCount: integer('rating_base_count'),
+    ratingBaseSum: numeric('rating_base_sum', { precision: 12, scale: 2, mode: 'number' }),
     featured: boolean('featured').notNull().default(false),
     publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: createdAt(),
@@ -171,6 +178,9 @@ export const comments = pgTable(
     check('comments_status_chk', inList(t.status, COMMENT_STATUSES)),
     check('comments_stars_chk', sql`${t.stars} is null or (${t.stars} between 1 and 5)`),
     index('comments_prompt_idx').on(t.promptId, t.status),
+    index('comments_parent_idx').on(t.parentId),
+    /** one rating per user per prompt */
+    uniqueIndex('comments_rating_user_uq').on(t.promptId, t.userId).where(sql`${t.kind} = 'rating'`),
   ],
 );
 
