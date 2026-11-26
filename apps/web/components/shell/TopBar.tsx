@@ -2,15 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Locale } from '@promtis/core';
-import { BalanceBadge } from './BalanceBadge';
+import { SessionBalanceBadge } from './SessionBalanceBadge';
 
 export function TopBar({
   locale,
-  credits = null,
   children,
 }: {
   locale: Locale;
-  credits?: number | null;
   children?: ReactNode;
 }) {
   return (
@@ -21,7 +19,7 @@ export function TopBar({
       </Link>
       {/* Nav slot: fixed bottom bar on mobile, in-flow centered nav from md. Header has no backdrop-filter so the fixed bar is not trapped. */}
       {children}
-      <BalanceBadge locale={locale} credits={credits} />
+      <SessionBalanceBadge locale={locale} />
     </header>
   );
 }

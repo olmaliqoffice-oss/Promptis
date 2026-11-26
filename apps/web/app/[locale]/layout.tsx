@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
+import Script from 'next/script';
 import { LOCALES, type Locale } from '@promtis/core';
 import { ActiveTabBar } from '../../components/shell/ActiveTabBar';
 import { TopBar } from '../../components/shell/TopBar';
+import { SessionProvider } from '../../lib/session';
 import '../globals.css';
 
 export const metadata: Metadata = {
@@ -35,12 +37,15 @@ export default async function LocaleLayout({
   return (
     <html lang={typed}>
       <body className="min-h-dvh bg-bg text-fg">
-        <TopBar locale={typed}>
-          <ActiveTabBar locale={typed} />
-        </TopBar>
-        <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 md:px-8 md:pb-12">
-          {children}
-        </main>
+        <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
+        <SessionProvider>
+          <TopBar locale={typed}>
+            <ActiveTabBar locale={typed} />
+          </TopBar>
+          <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6 md:px-8 md:pb-12">
+            {children}
+          </main>
+        </SessionProvider>
       </body>
     </html>
   );
