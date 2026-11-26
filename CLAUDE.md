@@ -24,6 +24,11 @@ Promtis: AI prompt platform + video studio (free prompts with proof results, pro
 - Single app: `pnpm --filter @promtis/api dev` / `pnpm --filter @promtis/web dev`
 - Wallet tests run on in-memory PGlite by default; set `TEST_DATABASE_URL=postgres://...` to run them against real Postgres.
 
+## Work log (founder's standing order)
+- At the start of every session read `docs/WORKLOG.md` (state + latest entries) before doing anything.
+- After every piece of work (code, docs, research, decisions) add an entry at the top of "Yozuvlar" in `docs/WORKLOG.md`, in Uzbek: date · what was done · files changed · skills used · decisions · next step. Update the "hozirgi holati" table when a stage changes. Commit it locally together with the work.
+- All work happens inside this project folder. Use the skills that fit the task (brainstorming/writing-plans before building, TDD/debugging/verification while building, design/marketing/remotion skills for their areas) and record which ones were used.
+
 ## Rules
 - Work on a feature branch; commit locally; never push without approval.
 - Secrets only in env, never in code or chat.
