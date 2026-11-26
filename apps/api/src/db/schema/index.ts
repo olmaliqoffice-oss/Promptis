@@ -11,3 +11,4 @@ export * from './notifications';
 export * from './jobs';
 export * from './ai';
 export * from './admin';
+export * from './search';

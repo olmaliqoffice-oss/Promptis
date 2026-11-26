@@ -11,6 +11,7 @@ export const ALL_TABLES = [
   'system_prompts',
   'jobs',
   'notifications',
+  'search_queries',
   'creator_earnings',
   'payouts',
   'creator_profiles',
