@@ -1,26 +1,54 @@
 import { Module, type DynamicModule } from '@nestjs/common';
-import { AuthController } from './auth/auth.controller';
-import { AuthGuard } from './auth/auth.guard';
-import { AuthService } from './auth/auth.service';
-import { CONFIG, type Config } from './config';
+import { APP_FILTER } from '@nestjs/core';
+import { AdminModule } from './admin/admin.module';
+import { AiModule } from './ai/ai.module';
+import { AssistantModule } from './assistant/assistant.module';
+import { AuthModule } from './auth/auth.module';
+import { AllExceptionsFilter } from './common/errors';
+import type { Config } from './config';
+import type { AppOptions } from './core/app-options';
+import { CoreModule } from './core/core.module';
+import { CreatorModule } from './creator/creator.module';
 import type { Db } from './db/client';
-import { DB } from './db/db.token';
-import { MeController } from './me/me.controller';
-import { WalletService } from './wallet/wallet.service';
+import { JobsModule } from './jobs/jobs.module';
+import { MeModule } from './me/me.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { PaymentsModule } from './payments/payments.module';
+import { PromptsModule } from './prompts/prompts.module';
+import { SearchModule } from './search/search.module';
+import { StorageModule } from './storage/storage.module';
+import { StudioModule } from './studio/studio.module';
+import { WalletModule } from './wallet/wallet.module';
 
+export type { AppOptions } from './core/app-options';
+
+/**
+ * Root module. Shared file owned by the backend foundation — domain agents only edit inside
+ * their own `src/<domain>/` folder (all domain modules are already registered here).
+ */
 @Module({})
 export class AppModule {
-  static forRoot(config: Config, db: Db): DynamicModule {
+  static forRoot(config: Config, db: Db, opts: AppOptions = {}): DynamicModule {
     return {
       module: AppModule,
-      controllers: [AuthController, MeController],
-      providers: [
-        { provide: CONFIG, useValue: config },
-        { provide: DB, useValue: db },
-        { provide: WalletService, useFactory: (d: Db) => new WalletService(d), inject: [DB] },
-        AuthService,
-        AuthGuard,
+      imports: [
+        CoreModule.forRoot(config, db, opts),
+        JobsModule,
+        StorageModule,
+        AiModule,
+        AuthModule,
+        NotificationsModule,
+        MeModule,
+        SearchModule,
+        PromptsModule,
+        StudioModule,
+        AssistantModule,
+        WalletModule,
+        PaymentsModule,
+        CreatorModule,
+        AdminModule,
       ],
+      providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],
     };
   }
 }

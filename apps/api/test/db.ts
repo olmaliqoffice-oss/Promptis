@@ -4,6 +4,42 @@ import { runMigrations } from '../src/db/migrate';
 
 let pgDb: Db | undefined;
 
+/** Every table, for per-test truncation on a shared real Postgres. Add new tables here. */
+export const ALL_TABLES = [
+  'ai_calls',
+  'audit_log',
+  'system_prompts',
+  'jobs',
+  'notifications',
+  'creator_earnings',
+  'payouts',
+  'creator_profiles',
+  'content_plan_items',
+  'assistant_messages',
+  'brand_profiles',
+  'video_projects',
+  'music_tracks',
+  'voices',
+  'templates',
+  'reports',
+  'comments',
+  'prompt_saves',
+  'prompt_purchases',
+  'prompt_copies',
+  'prompt_proofs',
+  'prompts',
+  'promo_redemptions',
+  'promo_codes',
+  'subscriptions',
+  'payments',
+  'plans',
+  'credit_packages',
+  'credit_holds',
+  'ledger_entries',
+  'auth_identities',
+  'users',
+];
+
 /**
  * Default: fresh in-memory PGlite with migrations applied.
  * With TEST_DATABASE_URL set: a shared real-Postgres connection, migrated once and truncated per call.
@@ -19,6 +55,6 @@ export async function createTestDb(): Promise<Db> {
     pgDb = createDb(url);
     await runMigrations(pgDb);
   }
-  await pgDb.execute(sql`truncate table credit_holds, ledger_entries, auth_identities, users cascade`);
+  await pgDb.execute(sql.raw(`truncate table ${ALL_TABLES.join(', ')} cascade`));
   return pgDb;
 }

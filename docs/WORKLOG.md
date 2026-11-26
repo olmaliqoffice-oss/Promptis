@@ -33,6 +33,22 @@
 
 ## Yozuvlar
 
+### 2026-11-26 — Backend poydevori (to'liq qurilish, 1-to'lqin)
+- **Nima qilindi:** `apps/api` keyingi 6 ta domen agenti uchun tayyorlandi:
+  - Barcha domenlar uchun ma'lumotlar bazasi sxemasi (`src/db/schema/` ichida domen bo'yicha fayllar, 30 ta jadval) va bitta yangi migratsiya `0001_full_build_schema`. Hamyon jadvallari o'zgarmadi, faqat CHECK cheklovlari va indekslar qo'shildi.
+  - Har domen uchun Nest modul skeleti (`me`, `notifications`, `search`, `prompts`, `studio`, `assistant`, `wallet`, `payments`, `creator`, `admin`). Hammasi `app.module.ts` da ro'yxatdan o'tgan. Global CoreModule (DB, config, hamyon, AI, navbat, fayl ombori). Umumiy yordamchilar: `OptionalAuthGuard`, `RolesGuard` + `@Roles`, `@CurrentUser`, `ZodPipe`, yagona xato shakli `{statusCode, code, message}`.
+  - `POST /auth/dev` dev-kirish (faqat `DEV_LOGIN=1` va production emas). Seed "Admin" nomli admin yaratadi.
+  - AI shlyuzi: matn, JSON, rasm, ovoz (TTS), video va moderatsiya. Haqiqiy provayderlar: Anthropic, Gemini (matn, rasm, TTS, moderatsiya), ElevenLabs va fal. Kalit bo'lmasa mock ishlaydi va haqiqiy fayl beradi: PNG rasm, WAV ovoz, o'zbekcha matn. Har chaqiruv `ai_calls` jadvaliga yoziladi. Jonli tekshiruv: `ai:smoke`.
+  - Ma'lumotlar bazasidagi vazifalar navbati (qayta urinish, backoff, `runOnce`) va API ichidagi worker.
+  - Fayl ombori: `/files/*` (nisbiy URL), `POST /uploads` (rasm, 10 MB gacha).
+  - Seed Stitch ekranlaridan olindi: 22 prompt, 4 muallif, 12 shablon, 12 ovoz, 6 musiqa, paketlar, tariflar va `PROMTIS50` promo-kodi. Bo'sh bazada birinchi ishga tushirishda o'zi yuklanadi.
+  - `apps/api/README.md`: domen agentlari uchun shartnoma.
+- **Fayllar:** `apps/api/**`, `.env.example` (izohlangan yangi o'zgaruvchilar), `pnpm-lock.yaml` (`@anthropic-ai/sdk`).
+- **Skillar:** claude-api (Anthropic SDK, modellar), TDD/verification.
+- **Qarorlar:** Anthropic SDK orqali ulanadi (skill talabi). Video mock MP4 o'rniga PNG kadr qaytaradi, renderer buni animatsiya qiladi. Moderatsiya balli: 100 = toza. Fayl URL'lari nisbiy, chunki web `/api` orqali proksi qiladi.
+- **Testlar:** 71/71 o'tdi, tsc toza. Jonli API tekshiruvi (dev-kirish, `/me`, fayllar, yuklash, admin) muvaffaqiyatli. Gemini matn va TTS ishladi. Gemini rasm HTTP 429 qaytardi: kalitda rasm kvotasi bor-yo'qligini tekshirish kerak.
+- **Keyingi qadam:** 2-to'lqin domen agentlari (`README.md` bo'yicha).
+
 ### 2026-11-26 — Stitch dizaynidan ishlaydigan web app (42 ekran)
 - **Nima qilindi:** asoschi `Web app/` papkasiga Google Stitch eksportini joyladi: 42 ta ekran, ularning HTML kodi va rasmlari, `DESIGN.md` hamda 4 ta rasm-asset. Talab: kodni o'zgartirmasdan, aynan bir xil, telefonga mos web app. Yangi `apps/webapp` ilovasi quyidagicha ishlaydi:
   - 42 ta `code.html` baytma-bayt nusxalangan; bunga test qo'yilgan.

@@ -5,18 +5,14 @@ import request from 'supertest';
 import { count } from 'drizzle-orm';
 import { createTestDb } from './db';
 import { signInitData } from './sign-init-data';
+import { TEST_BOT_TOKEN, testConfig } from './config';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/configure-app';
 import type { Db } from '../src/db/client';
 import { ledgerEntries, users } from '../src/db/schema';
 
-const BOT = '123456:TEST-BOT-TOKEN';
-const config = {
-  telegramBotToken: BOT,
-  jwtSecret: 'test-secret-test-secret-test-secret',
-  databaseUrl: 'pglite:',
-  webOrigin: 'http://localhost:3000',
-};
+const BOT = TEST_BOT_TOKEN;
+const config = testConfig();
 
 function signed(lang?: string, id = 42): string {
   return signInitData(
