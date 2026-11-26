@@ -94,7 +94,7 @@ describe('auth e2e', () => {
     const login = await post('/auth/telegram', { initData: signed('en') });
     const me = await get('/me').set('Authorization', `Bearer ${login.body.token}`);
     expect(me.status).toBe(200);
-    expect(me.body.user).toEqual(login.body.user);
+    expect(me.body.user).toEqual({ ...login.body.user, unreadNotifications: 0 });
     expect(me.body.balance).toMatchObject({ bonus: 50, available: 50 });
   });
 });

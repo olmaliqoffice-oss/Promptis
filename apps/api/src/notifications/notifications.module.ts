@@ -1,13 +1,14 @@
 import { Global, Module } from '@nestjs/common';
+import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 
 /**
- * Notifications (wave 2: onboarding/home/search/notifications agent).
+ * Notifications: GET /notifications, POST /notifications/read.
  * Global so studio/prompts/creator/wallet can inject NotificationsService without imports.
  */
 @Global()
 @Module({
-  controllers: [],
+  controllers: [NotificationsController],
   providers: [NotificationsService],
   exports: [NotificationsService],
 })

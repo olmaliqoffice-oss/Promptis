@@ -37,7 +37,7 @@ describe('POST /auth/dev', () => {
 
     const me = await t.http.get('/me').set('Authorization', `Bearer ${r1.body.token}`);
     expect(me.status).toBe(200);
-    expect(me.body.user).toEqual(r1.body.user);
+    expect(me.body.user).toEqual({ ...r1.body.user, unreadNotifications: 0 });
   });
 
   test('empty body logs in as Demo; ref code links the referrer', async () => {

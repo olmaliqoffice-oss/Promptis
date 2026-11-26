@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
+import { HomeService } from './home.service';
+import { SearchController } from './search.controller';
+import { SearchService } from './search.service';
 
-/**
- * Global search across prompts, templates and creators (wave 2: onboarding/home/search agent).
- * Owned by the domain agent: add controllers/providers here; do not edit app.module.ts.
- */
+/** GET /home (feed), GET /search, DELETE /search/recent. Read-only over prompts/templates/creators. */
 @Module({
-  controllers: [],
-  providers: [],
+  controllers: [SearchController],
+  providers: [SearchService, HomeService],
 })
 export class SearchModule {}

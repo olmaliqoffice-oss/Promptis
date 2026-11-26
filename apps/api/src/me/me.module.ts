@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
 import { MeController } from './me.controller';
+import { MeService } from './me.service';
 
-/** Current user: GET /me (+ PATCH /me, onboarding — wave 2: onboarding agent). */
+/** Current user: GET/PATCH /me, POST /me/onboarding/complete. */
 @Module({
   controllers: [MeController],
-  providers: [],
+  providers: [MeService],
 })
 export class MeModule {}

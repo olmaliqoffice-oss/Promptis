@@ -1,23 +1,30 @@
-import { Controller, Get, Inject, UnauthorizedException, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Inject, Patch, Post, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../auth/auth.guard';
-import { loadPublicUser, type PublicUser } from '../auth/public-user';
 import { CurrentUser } from '../auth/roles';
-import { DB } from '../db/db.token';
-import type { Db } from '../db/client';
-import { WalletService, type Balance } from '../wallet/wallet.service';
+import { ZodPipe } from '../common/zod';
+import type { Balance } from '../wallet/wallet.service';
+import { MeService, patchMeBody, type MeUser, type PatchMeBody } from './me.service';
 
 @Controller('me')
 @UseGuards(AuthGuard)
 export class MeController {
-  constructor(
-    @Inject(DB) private readonly db: Db,
-    @Inject(WalletService) private readonly wallet: WalletService,
-  ) {}
+  constructor(@Inject(MeService) private readonly me: MeService) {}
 
   @Get()
-  async me(@CurrentUser() userId: string): Promise<{ user: PublicUser; balance: Balance }> {
-    const user = await loadPublicUser(this.db, userId);
-    if (!user) throw new UnauthorizedException();
-    return { user, balance: await this.wallet.getBalance(user.id) };
+  get(@CurrentUser() userId: string): Promise<{ user: MeUser; balance: Balance }> {
+    return this.me.me(userId);
+  }
+
+  /** locale / displayName / persona / niches. Returns the updated user. */
+  @Patch()
+  patch(@CurrentUser() userId: string, @Body(new ZodPipe(patchMeBody)) body: PatchMeBody): Promise<{ user: MeUser }> {
+    return this.me.patch(userId, body);
+  }
+
+  /** Marks onboarding done; `welcomeBonus` is what the ledger really granted (gift screen number). */
+  @Post('onboarding/complete')
+  @HttpCode(200)
+  complete(@CurrentUser() userId: string): Promise<{ user: MeUser; balance: Balance; welcomeBonus: number }> {
+    return this.me.completeOnboarding(userId);
   }
 }
