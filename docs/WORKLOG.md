@@ -32,6 +32,13 @@
 
 ## Yozuvlar
 
+### 2026-11-26 — Stitch promptlari v2: iliq dizayn, raqobatchi tahlili
+- **Nima qilindi:** asoschi birinchi variantni "AI qilgandek, ranglari yoqimsiz" deb topdi. Capuz (capuz.uz) sayti ko'rib chiqildi: o'zbekcha subtitr, AI video, 4 ta o'zbek diktori, ovoz klon, so'mdagi tariflar (39 000–399 000), Click to'lovi; dizayni qora fon + laym rang. Shunga ko'ra Mini App uchun yangi, iliq yo'nalishda 41 ta ketma-ket prompt yozildi (A0–A40): splash, onboarding, bosh sahifa, qidiruv, bildirishnomalar, promptlar, filtr, bepul/pullik prompt, xarid, izohlar, natija/shikoyat, studiyaning 6 qadami, ovozlar kutubxonasi (ElevenLabs uslubida), musiqa va karaoke subtitr, tayyorlanish, natija, xato, AI yordamchi, kalendar, hamyon, Stars paketlari, tariflar, profil, videolarim, promptlarim, muallif bo'lish, prompt joylash, muallif paneli, pul yechish, referal, sozlamalar/yordam, qorong'i variant. Logoni qo'yish joylari va tuzatish iboralari qo'shildi.
+- **O'zgargan fayllar:** `docs/design/stitch-webapp-prompts.md` (yangi), `docs/design/stitch-prompts.md` (eskirgan deb belgilandi), `docs/WORKLOG.md`. Nusxa: Ish stolida `Promtis-Stitch-promptlar.md`.
+- **Skillar:** `design-taste-frontend` (haqiqiy natija rasmlari, bitta tugma uslubi, rasm ostida izoh yo'q), raqobatchi saytini brauzerda ko'rish.
+- **Qarorlar:** yorug' iliq "qog'oz" fon #FBF7F0, oq kartalar, iliq qora matn; logodagi ranglar faqat och tus sifatida; kredit belgisi = logodagi sariq nuqta; ikonkalar Material Symbols Rounded; Telegram qorong'i rejimi uchun iliq espresso variant. Ovoz klonlash ekranda "Tez kunda" deb turadi: dizayn §2 bo'yicha MVP'da yo'q (biometrik ma'lumot qonuni), asoschi bilan alohida hal qilinadi.
+- **Keyingi qadam:** asoschi Stitch'da A0 (logo bilan) dan boshlab ketma-ket yaratadi; yoqsa admin, dashboard va sayt promptlari ham shu iliq uslubga o'tkaziladi.
+
 ### 2026-11-26 — Google Stitch uchun dizayn promptlari
 - **Nima qilindi:** Google Stitch'da dizayn yaratish uchun to'liq promptlar to'plami yozildi: A) Telegram Mini App (18 ekran: onboarding, bosh sahifa, promptlar, prompt sahifasi, izoh oynasi, studiyaning 6 qadami, AI yordamchi, kalendar, hamyon, profil, prompt sotish), B) admin panel (10 ekran), C) analitika dashboard (4 ekran), D) veb-sayt (5 sahifa). Oxirida "AI izlarini tozalash" tuzatish iboralari va har ekrandan keyingi tekshiruv ro'yxati bor.
 - **O'zgargan fayllar:** `docs/design/stitch-prompts.md` (yangi), `docs/WORKLOG.md`.

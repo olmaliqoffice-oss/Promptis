@@ -1,6 +1,7 @@
 # Promtis — Google Stitch uchun dizayn promptlari
 
 > Sana: 2026-11-26 · Asos: [dizayn](../specs/2026-11-25-promtis-design.md) §6–§8, [brend](../../brand/BRAND.md)
+> **Diqqat:** Mini App uchun yangi iliq variant: [stitch-webapp-prompts.md](stitch-webapp-prompts.md). Bu fayldagi A bo'limi eskirgan.
 > Promptlar inglizcha (Stitch inglizchani eng aniq tushunadi). Ekrandagi matnlar esa **o'zbekcha, aynan shu so'zlar bilan** berilgan.
 
 ## Qanday ishlatish
