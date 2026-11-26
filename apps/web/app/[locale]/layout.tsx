@@ -34,8 +34,9 @@ export default async function LocaleLayout({
   if (!(LOCALES as readonly string[]).includes(locale)) notFound();
   const typed = locale as Locale;
 
+  // Telegram WebApp script sets --tg-viewport-* styles on <html> before hydration.
   return (
-    <html lang={typed}>
+    <html lang={typed} suppressHydrationWarning>
       <body className="min-h-dvh bg-bg text-fg">
         <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
         <SessionProvider>

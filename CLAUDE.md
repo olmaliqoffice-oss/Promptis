@@ -20,7 +20,7 @@ Promtis: AI prompt platform + video studio (free prompts with proof results, pro
 ## Commands
 - First time: `pnpm install`, then `cp .env.example .env` (dummy dev-only secrets are fine locally; JWT_SECRET must be >= 32 chars). The api and web dev servers load the repo-root `.env` automatically; shell vars win over it.
 - `pnpm dev` — runs api (http://localhost:4000) and web (http://localhost:3000) together via turbo
-- `pnpm test` · `pnpm lint` · `pnpm build` (add `--force` to bypass the turbo cache)
+- `pnpm test` · `pnpm lint` · `pnpm build` (to bypass the turbo cache: `npx turbo run test --force`)
 - Single app: `pnpm --filter @promtis/api dev` / `pnpm --filter @promtis/web dev`
 - Wallet tests run on in-memory PGlite by default; set `TEST_DATABASE_URL=postgres://...` to run them against real Postgres.
 
