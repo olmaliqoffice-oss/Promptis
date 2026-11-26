@@ -1,9 +1,13 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**"] },
-    "test": { "dependsOn": ["^build"] },
-    "dev": { "cache": false, "persistent": true },
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**"], "env": ["NEXT_PUBLIC_API_URL"] },
+    "test": { "dependsOn": ["^build"], "env": ["TEST_DATABASE_URL"] },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["TELEGRAM_BOT_TOKEN", "JWT_SECRET", "DATABASE_URL", "WEB_ORIGIN", "NEXT_PUBLIC_API_URL"]
+    },
     "lint": {}
   }
 }

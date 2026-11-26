@@ -1,0 +1,30 @@
+# Promtis — project guide for AI assistants
+
+Founder speaks Uzbek (Latin script): reply in Uzbek. Consult before building anything new; never push, pay, or sign up for services without explicit approval.
+
+## What this is
+Promtis: AI prompt platform + video studio (free prompts with proof results, prompt marketplace, idea→video studio with templates and voices, AI blog assistant for Instagram/Telegram). Channels: Telegram Mini App, website, mobile app, admin panel. Markets: Uzbekistan/Kazakhstan first, then global.
+
+## Read first (in this order)
+1. `docs/specs/2026-11-25-promtis-design.md` — full system design (screens, buttons, logic, roadmap). Binding.
+2. `brand/BRAND.md` — brand colors from `brand/logo.png`.
+3. `docs/superpowers/plans/` — implementation plans; current: `2026-11-25-promtis-foundation-slice-1.md`.
+4. `.superpowers/sdd/<plan>/progress.md` — work ledger: which tasks are done, rulings, deferred issues. Trust it plus `git log` over memory.
+5. `reports/Promptis bozor va raqobat tahlili.md` — market research (Uzbek). `00_MASTER_SYSTEM_PROMPT.md` — project charter.
+
+## Code layout (pnpm + Turborepo, TypeScript strict, Node 20.19)
+- `packages/core` — shared constants, credit types, i18n (uz-Latn, uz-Cyrl, ru, en). Source-only TS.
+- `apps/api` — NestJS + Drizzle; PGlite locally (no Docker/Postgres on this machine), `pg` in production. Credit ledger with reserve/settle/release; Telegram initData auth; JWT.
+- `apps/web` — Next.js 15 (site + Telegram Mini App in one app), Tailwind v4 brand tokens, 5-tab shell.
+
+## Commands
+- First time: `pnpm install`, then `cp .env.example .env` (dummy dev-only secrets are fine locally; JWT_SECRET must be >= 32 chars). The api and web dev servers load the repo-root `.env` automatically; shell vars win over it.
+- `pnpm dev` — runs api (http://localhost:4000) and web (http://localhost:3000) together via turbo
+- `pnpm test` · `pnpm lint` · `pnpm build` (add `--force` to bypass the turbo cache)
+- Single app: `pnpm --filter @promtis/api dev` / `pnpm --filter @promtis/web dev`
+- Wallet tests run on in-memory PGlite by default; set `TEST_DATABASE_URL=postgres://...` to run them against real Postgres.
+
+## Rules
+- Work on a feature branch; commit locally; never push without approval.
+- Secrets only in env, never in code or chat.
+- Money code (wallet) must stay concurrency-safe: lock the user row, single-snapshot balance reads, idempotent settle/release.

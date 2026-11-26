@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const schema = z.object({
   TELEGRAM_BOT_TOKEN: z.string().min(1),
-  JWT_SECRET: z.string().min(1),
+  JWT_SECRET: z.string().min(32),
   DATABASE_URL: z.string().min(1).default('pglite:./.data/dev'),
   WEB_ORIGIN: z.string().min(1).default('http://localhost:3000'),
 });
