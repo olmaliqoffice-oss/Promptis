@@ -1,18 +1,18 @@
+// Merged uz-Latn messages: the source of truth for MessageKey. Do not add keys here —
+// add them to messages/<domain>/{uz-Latn,uz-Cyrl,ru,en}.ts.
+import { DOMAINS as D } from './domains';
+
 export const uzLatn = {
-  'tab.home': 'Asosiy',
-  'tab.prompts': 'Promptlar',
-  'tab.create': 'Yaratish',
-  'tab.assistant': 'AI Yordamchi',
-  'tab.profile': 'Profil',
-  'home.search': 'Nima yaratmoqchisiz?',
-  'home.quick.video': "G'oyadan video",
-  'home.quick.enhance': 'Promptni kuchaytirish',
-  'home.quick.plan': 'Blog rejasi tuzish',
-  'home.section.niche': "Sizning yo'nalishingiz",
-  'home.section.trending': 'Trenddagi promptlar',
-  'home.section.templates': 'Yangi shablonlar',
-  'home.section.creators': 'Top mualliflar',
-  'home.section.seasonal': "Mavsumiy to'plamlar",
-  'balance.credits': '{n} kredit',
-} as const;
+  ...D.common['uz-Latn'],
+  ...D.onboarding['uz-Latn'],
+  ...D.home['uz-Latn'],
+  ...D.prompts['uz-Latn'],
+  ...D.studio['uz-Latn'],
+  ...D.assistant['uz-Latn'],
+  ...D.wallet['uz-Latn'],
+  ...D.profile['uz-Latn'],
+  ...D.creator['uz-Latn'],
+  ...D.admin['uz-Latn'],
+};
+
 export type MessageKey = keyof typeof uzLatn;
