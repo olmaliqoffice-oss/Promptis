@@ -35,6 +35,8 @@ const schema = z.object({
   CLICK_SECRET_KEY: optionalSecret,
   PAYME_MERCHANT_ID: optionalSecret,
   PAYME_SECRET_KEY: optionalSecret,
+  WEB_APP_URL: optionalSecret,
+  TELEGRAM_POLLING: flag(true),
 });
 
 export interface Config {
@@ -68,6 +70,10 @@ export interface Config {
     paymeMerchantId?: string;
     paymeSecretKey?: string;
   };
+  /** Public HTTPS URL of the web app / Telegram Mini App (bot `web_app` buttons). Optional. */
+  webAppUrl?: string;
+  /** Bot getUpdates long-polling (default on; also off in tests and with the dummy token). */
+  telegramPolling?: boolean;
 }
 
 export const CONFIG = Symbol('CONFIG');
@@ -117,5 +123,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       paymeMerchantId: e.PAYME_MERCHANT_ID,
       paymeSecretKey: e.PAYME_SECRET_KEY,
     },
+    webAppUrl: e.WEB_APP_URL?.replace(/\/+$/, ''),
+    telegramPolling: e.TELEGRAM_POLLING,
   };
 }
