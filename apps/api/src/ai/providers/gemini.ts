@@ -95,6 +95,9 @@ async function generate(fetchFn: FetchFn, apiKey: string, models: string | reado
         }
         lastError = `HTTP ${res.status}`;
         if (res.status === 404) break; // model unavailable -> next model
+        // 429 = quota for THIS model is used up (free tier is per model): retrying only burns the time
+        // budget, the next model in the chain usually still has quota.
+        if (res.status === 429) break;
         if (res.status !== 429 && res.status < 500) throw new AiProviderError('gemini', lastError);
         retryDelay = retryAfterMs(res);
       } catch (e) {

@@ -197,7 +197,7 @@ describe('real adapters (request shape, no network)', () => {
       expect(urls.every((u) => u.includes('/models/m1:'))).toBe(true);
     });
 
-    test('network error / 429 are retried; persistent failure falls back to the next model', async () => {
+    test('network error is retried; 429 (quota) skips straight to the next model', async () => {
       const urls: string[] = [];
       const fake = (async (url: string) => {
         urls.push(url);
@@ -206,7 +206,7 @@ describe('real adapters (request shape, no network)', () => {
       }) as unknown as typeof fetch;
       const r = await new GeminiTextAI('k', ['m1', 'm2'], fake).complete({ task: 't', prompt: 'p' });
       expect(r.text).toBe('salom');
-      expect(urls.filter((u) => u.includes('/models/m1:'))).toHaveLength(3);
+      expect(urls.filter((u) => u.includes('/models/m1:'))).toHaveLength(2); // network retry, then 429 -> next model
       expect(urls[urls.length - 1]).toContain('/models/m2:');
     });
 

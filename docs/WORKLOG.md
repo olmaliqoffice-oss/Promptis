@@ -34,6 +34,19 @@
 
 ## Yozuvlar
 
+### 2026-11-29 — QA tuzatishlari birlashtirildi va jonli tekshirildi
+- **Natija:** jami 528 test yashil (core 41, API 354, web 133), tsc toza.
+- **Tuzatilganlar:**
+  - AI qayta urinish va zaxira model, AI xatosi 502 "AI hozir band" bo'lib qaytadi;
+  - video narxi uzun videolarda to'g'ri hisoblanadi;
+  - NUL belgi himoyasi, o'chirilgan hisob tokeni rad etiladi;
+  - shikoyat suiiste'moliga va pullik matnni sizdirishga qarshi himoya kuchaytirildi;
+  - 8 ta bo'sh sahifa (profil, sozlamalar, yordam, muallif) to'liq qurildi;
+  - `/uz` yo'naltirishi tuzatildi, mehmon holatlari va tugma o'lchamlari yaxshilandi.
+- **Jonli topilma:** Gemini 3.5 Flash bepul kvotasi tugagan (429), Flash-Lite ishlaydi. Gateway 429 da endi vaqt yo'qotmasdan darhol keyingi modelga o'tadi. Jonli tekshiruv: ssenariy 200 bilan qaytdi ("8-martda nima sovg'a qilishni bilmayapsizmi?", 4 sahna).
+- **Asoschiga:** Gemini'da billing yoqilsa, asosiy model qaytadi va tezlashadi.
+- **Keyingi qadam:** asoschi so'rovi: 3 xil realistik 3D animatsion AI ofis (tadqiqot + qurish).
+
 ### 2026-11-29 · Team Web: QA tuzatishlari (W-1, W-3, W-4..W-7, W-11, AI_UNAVAILABLE)
 - **Nima:** 8 ta placeholder sahifa to'liq qurildi (mavjud API ustida): `/profile`, `/profile/videos`, `/settings`, `/help`, `/creator/apply`, `/creator`, `/creator/prompts/new`, `/creator/payouts` (yuklanish/bo'sh/xato/mehmon holatlari bilan). W-3: ssenariysiz review'da "Videoni yaratish" o'chirilgan + ssenariyga havola. W-4: `/uz` -> `/uz-Latn`, lokalizatsiyalangan 404, har sahifa uchun `<title>`. W-6/W-7: mehmon uchun "Kirish" taklifi. W-11: teglar >=40 px (Chip, CreditPill, sm Button, avatar, yulduzlar, tahrir tugmalari). 502 AI_UNAVAILABLE -> "AI hozir band" xabari (g'oya, ssenariy, qayta yozish, yordamchi).
 - **Fayllar:** `apps/web/components/{profile,creator,shell/TitleSync}`, `apps/web/app/[locale]/**` (8 sahifa, `not-found.tsx`, `[...rest]`), `apps/web/lib/titles.ts`, `middleware.ts`, studio/prompts/ui kichik tuzatishlar, `packages/core/src/i18n/messages/{profile,creator,common,studio}`.
