@@ -29,6 +29,12 @@ Promtis: AI prompt platform + video studio (free prompts with proof results, pro
 - After every piece of work (code, docs, research, decisions) add an entry at the top of "Yozuvlar" in `docs/WORKLOG.md`, in Uzbek: date · what was done · files changed · skills used · decisions · next step. Update the "hozirgi holati" table when a stage changes. Commit it locally together with the work.
 - All work happens inside this project folder. Use the skills that fit the task (brainstorming/writing-plans before building, TDD/debugging/verification while building, design/marketing/remotion skills for their areas) and record which ones were used.
 
+## Token economy (founder's order, 2026-11-28)
+- At most 2 sub-agents at a time. Implementation agents run on `model: sonnet`; searches/checks on `haiku`; the main session (coordinator) designs, reviews and integrates.
+- Agent prompts stay short and point to brief files (`docs/superpowers/plans/*brief*.md`) instead of repeating context. Agents read only what they need (grep + targeted line ranges; screenshots only when porting that screen), run only their own domain's tests while working and the full suite once at the end; reports ≤150 words.
+- Coordinator checks agent work through `git diff --stat`, tests and spot reads, never by re-reading whole files. Resume interrupted work from git state + `docs/WORKLOG.md` with a fresh agent, not by replaying long transcripts.
+- Dev uses mock AI providers; live AI calls only in explicit smoke checks.
+
 ## Rules
 - Work on a feature branch; commit locally; never push without approval.
 - Secrets only in env, never in code or chat.
