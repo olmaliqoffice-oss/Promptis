@@ -34,6 +34,16 @@
 
 ## Yozuvlar
 
+### 2026-11-29 — Daromadgacha ketma-ketlik (ROADMAP) va admin panel loyihasi
+- **Nima qilindi:** asoschi muammosi: loyihalarni sotuv darajasigacha olib chiqadigan ketma-ketlik yo'q. Shu uchun `docs/ROADMAP.md` yozildi. Ichida uch qism bor:
+  1. Istalgan loyiha uchun 8 bosqich va darvozalar, "bir vaqtda bitta faol loyiha" qoidasi, haftalik ritm.
+  2. Promtis uchun haftama-hafta reja: kim nima qiladi (🤖/👤/🤝), darvozalar va o'lchanadigan raqamlar.
+  3. Admin panelning 10 bo'limi (P0/P1/P2) va asoschiga 3 ta savol.
+- Parallel ravishda QA "qiynoq" testlari ishlayapti (`docs/superpowers/plans/2026-11-29-qa-brief.md`).
+- **O'zgargan fayllar:** `docs/ROADMAP.md` (yangi), `docs/WORKLOG.md`.
+- **Skillar:** brainstorming (admin panel uchun savollar), launch/pricing bilimlari (reklama kanallari, narx zinapoyasi tadqiqotdan).
+- **Keyingi qadam:** QA natijalari bo'yicha tuzatishlar. Asoschi admin panel savollariga javob beradi, keyin admin panel rejasi va qurilishi boshlanadi. Asoschi Click/Payme merchant arizasini va server/domenni boshlaydi.
+
 ### 2026-11-28 — GitHub repozitoriysi (ochiq) va AI uchun asosiy prompt
 - **Nima qilindi:** `AGENTS.md` yozildi: har qanday AI (Claude, Gemini, Codex, Cursor) uchun yagona asosiy prompt. Unda bor: sessiya boshlash tartibi, hujjatlar xaritasi, kod tuzilishi, asoschi qoidalari, har ish sikli (WORKLOG → commit → **push**), agentlar jamoasi va tejamkorlik, skillar, kalitlar, yo'l xaritasi. `GEMINI.md` unga ishora qiladi. CLAUDE.md ga "har ishdan keyin push" qoidasi kiritildi. Stitch eksporti (`Web app/`) repoga qo'shildi. Repo yaratildi: https://github.com/olmaliqoffice-oss/Promptis (`main` + ish branch'lari). Asoschi so'rovi bilan **ochiq (public)** qilindi; asoschi aytganda qayta yopiladi.
 - **Xavfsizlik:** push va ochishdan oldin tekshirildi. Kalitlar git tarixida ham, fayllarda ham yo'q; `.env` git'da emas; commit'larda shaxsiy email yo'q.
