@@ -34,6 +34,18 @@
 
 ## Yozuvlar
 
+### 2026-11-29 — 3 qavatli animatsion Promtis binosi
+- **Nima qilindi:** asoschi so'rovi bilan 3D ofis 3 qavatli binoga aylantirildi (asoschi "4-etaj" degan qism eng yuqori, 3-qavatga joylashtirildi).
+  - **Tashqi ko'rinish:** shisha fasad, tomida PROMTIS logosi, maydon, daraxtlar; tunda bino ichidan yonadi.
+  - **1-qavat · Foydalanuvchilar:** Tahlilchi, Tekshiruvchi, Operator, Qabulxona.
+  - **2-qavat · AI markazi:** Prompt muhandisi, Montaj nazoratchisi, Moderator, Kontent muharriri.
+  - **3-qavat · Boshqaruv:** server xonasi (miltillovchi serverlar), Kalit qo'riqchisi, Buxgalter, Marketolog, Xodimlar bo'limi, Kotib, boshliq xonasi.
+  - Haqiqiy harakatlanadigan lift. Agentlar natijani kotibga olib chiqadi; kotib yig'ib, boshliq xonasida qisqa xulosa aytadi.
+  - Panelda "Kotib xulosasi", tasdiqlar va jonli tasma. Bino / 1–3-qavat va Kun / Tun ko'rinishlari.
+- **Havola:** https://olmaliqoffice-oss.github.io/Promptis/design/ai-office-bino/
+- **Texnik:** resurslar `ai-office-3d/assets` bilan umumiy (repo hajmi oshmadi). Manba kodi `docs/design/ai-office-bino/src/`.
+- **Keyingi qadam:** asoschi fikri. Keyin shu binoni haqiqiy admin panelga ulash: agentlar bazadagi haqiqiy vazifalar bilan ishlaydi, kotib xulosasi haqiqiy raqamlardan tuziladi.
+
 ### 2026-11-29 — Realistik 3D animatsion AI ofis (3 yo'nalish) va GitHub Pages
 - **Nima qilindi:**
   - Tadqiqotchi agent tekin CC0 resurslarni topdi: Quaternius suyakli odam modellari (Idle, Walk, Sitting, Working, Clapping), Poly Haven PBR mebellari va 2 ta HDRI.
