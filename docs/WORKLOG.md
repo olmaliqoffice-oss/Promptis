@@ -34,6 +34,14 @@
 
 ## Yozuvlar
 
+### 2026-11-29 — Kun yakuni: hammasi saqlandi, ertangi reja
+- **Nima qilindi:**
+  - Barcha ishlar GitHub'ga push qilindi: ilova kodi, QA hisobotlari, 3D ofis, 3 qavatli bino, 10 dunyo prototipi, Stitch promptlari, ROADMAP.
+  - "Bir bosishda yoqish" fayli qo'shildi: `Promtis-ishga-tushirish.cmd` + `scripts/start-local.mjs` (tunnel + API + Web + bot tugmasi). U hali sinalmagan, ertaga 1-ish shu.
+  - Ertangi sodda reja: `docs/ERTANGI-REJA.md`.
+- **Holat:** 3-bosqich (Sifat) tugadi. Ertaga 4-bosqich (Boshqaruv) boshlanadi: admin panel 3 qavatli bino ko'rinishida, haqiqiy ma'lumotga ulanadi.
+- **Keyingi qadam:** `docs/ERTANGI-REJA.md` dagi 1-ishdan boshlash.
+
 ### 2026-11-29 — 3 qavatli animatsion Promtis binosi
 - **Nima qilindi:** asoschi so'rovi bilan 3D ofis 3 qavatli binoga aylantirildi (asoschi "4-etaj" degan qism eng yuqori, 3-qavatga joylashtirildi).
   - **Tashqi ko'rinish:** shisha fasad, tomida PROMTIS logosi, maydon, daraxtlar; tunda bino ichidan yonadi.

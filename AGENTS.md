@@ -8,7 +8,7 @@
 ## 0. Har sessiya boshida (majburiy tartib)
 1. `git pull` — eng so'nggi holatni oling.
 2. Shu faylni (`AGENTS.md`) o'qing.
-3. `docs/WORKLOG.md` — tepadagi **"Loyihaning hozirgi holati"** jadvali va eng yangi 2–3 yozuv (eng yangisi tepada). Oxirgi yozuvdagi **"Keyingi qadam"** — siz davom ettiradigan joy.
+3. `docs/ERTANGI-REJA.md` (agar bor bo'lsa — eng yaqin kun rejasi), so'ng `docs/WORKLOG.md` — tepadagi **"Loyihaning hozirgi holati"** jadvali va eng yangi 2–3 yozuv (eng yangisi tepada). Oxirgi yozuvdagi **"Keyingi qadam"** — siz davom ettiradigan joy.
 4. `git log --oneline -15` — oxirgi o'zgarishlar.
 5. Kerak bo'lsa: `docs/specs/2026-11-25-promtis-design.md` (mahsulot dizayni, majburiy), `docs/superpowers/specs/2026-11-26-promtis-full-build-design.md` (texnik mantiq), `docs/DEPLOY.md` (ishga tushirish va kalitlar).
 6. Asoschining yangi topshirig'i bo'lsa — o'sha ustuvor; bo'lmasa "Keyingi qadam"dan davom eting.
