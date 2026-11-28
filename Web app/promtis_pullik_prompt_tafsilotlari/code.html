@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-highest": "#e6e2db", "on-secondary-fixed-variant": "#4b4640", "secondary-container": "#eae1d8", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "surface-dim": "#dddad3", "outline": "#7f775f", "secondary-fixed": "#eae1d8", "on-primary-fixed-variant": "#554500", "tertiary-fixed-dim": "#a9c7ff", "on-background": "#1c1c18", "secondary-fixed-dim": "#cec5bd", "tertiary-fixed": "#d6e3ff", "surface": "#fdf9f2", "surface-container-high": "#ebe8e1", "primary-container": "#ffd50a", "on-tertiary": "#ffffff", "primary-fixed": "#ffe174", "on-surface": "#1c1c18", "on-secondary-container": "#6a635d", "outline-variant": "#d0c6ab", "on-primary-container": "#705c00", "inverse-on-surface": "#f4f0e9", "surface-container": "#f1ede6", "on-error": "#ffffff", "tertiary-container": "#c6d9ff", "on-error-container": "#93000a", "surface-bright": "#fdf9f2", "surface-container-low": "#f7f3ec", "error-container": "#ffdad6", "on-tertiary-fixed": "#001b3d", "on-primary-fixed": "#221b00", "on-tertiary-container": "#005db5", "on-surface-variant": "#4d4632", "tertiary": "#005db6", "primary": "#705d00", "error": "#ba1a1a", "secondary": "#635d57", "surface-tint": "#705d00", "inverse-surface": "#31302c", "on-tertiary-fixed-variant": "#00468b", "inverse-primary": "#eac300", "background": "#fdf9f2", "surface-variant": "#e6e2db", "on-secondary-fixed": "#1f1b16", "primary-fixed-dim": "#eac300", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.25rem", "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "1.5rem", "margin-mobile": "1.25rem", "margin": "1.25rem", "space-sm": "0.5rem", "gutter-sm": "0.5rem", "gutter": "0.75rem" }, "fontFamily": { "small-bold": ["Plus Jakarta Sans"], "small": ["Plus Jakarta Sans"], "body-medium": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "caption": ["Plus Jakarta Sans"], "section-heading": ["Plus Jakarta Sans"], "code-label": ["JetBrains Mono"], "body-default": ["Plus Jakarta Sans"], "code-preview": ["JetBrains Mono"], "title-lg": ["Plus Jakarta Sans"] }, "fontSize": { "small-bold": ["13px", { "lineHeight": "18px", "fontWeight": "600" }], "small": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "body-medium": ["15px", { "lineHeight": "22px", "fontWeight": "500" }], "title-md": ["19px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "caption": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "section-heading": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "code-label": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-default": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "code-preview": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "title-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { min-height: 100%; margin: 0; padding: 0; background-color: #fdf9f2; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style></head><body class="bg-surface font-body-default text-body-default text-on-surface flex flex-col min-h-screen selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-14 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-md text-title-md text-on-surface tracking-tight truncate max-w-[170px]">Prompt Detail View</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Bookmark prompt" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">bookmark</span></button><button aria-label="Share prompt" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">share</span></button><button aria-label="More options" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">more_horiz</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_2px_rgba(31,27,22,0.06)] ml-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCx921Qz9KRYrD1wnm-gyXW9NkS3eolroMwuKary-ltudv7FWl6y9JxkkCNkOBM3uXAPsc6KyJkhocVqYocU0lxnQBD9dQTSyQ94WHTTGXPNEgBm55v_TIxRaMVFWQSztiyUDEtP1d5cNmp-ZBYzPNftjLv5KvHn73TdEsvDxHgjb1cJ101n4Pw8a2dyWCKYVvGr233kv5EFfiuCpG-wY9mNAOb7wcFLX39p-5bJLmad4l9nyCJKQDFVQ"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 pb-24 bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Interactive & Scrollable Carousel Showcase -->
+<section class="w-full px-margin-mobile pt-space-xs">
+<div class="relative w-full aspect-[4/5] rounded-[24px] overflow-hidden bg-surface-container-high shadow-sm group">
+<!-- Image List (Slider container) -->
+<div class="flex w-full h-full transition-transform duration-300 ease-out" id="carousel-track">
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover select-none" data-alt="A hyper-realistic studio commercial photograph of a hexagonal glass honey jar with a tactile wooden lid and rustic twine tag labeled Artisanal Honey on weathered warm oak wood planks, lit with warm golden sun rays streaming through an artisan shop window with soft bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5B4Mm5dbUsZda9k9ffv9yhOvAgjh-eTf1fMDmDK-8zsdstqhcGubQD8wd3o02_N5m84VBreHscxzUCF7NpNq1j1M6HNNmm0spQnbOIt-zZdDGNYJnN6SY66yyAnoPlcM_9peOk5NSDiO_MTUkn0VtSBYw20d6prjAT7EvUupLIOcEYMLlsvkBwWRx-5AENiP99M9kWJfvxpLIADSDaa8PCep9nkpXqzPJZ75kKA"/>
+</div>
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover select-none" data-alt="Close-up golden hour product shot of raw unfiltered honey in a glass jar with honey dripping slowly from a handcrafted wooden dipper, warm rustic workshop bench, sparkling amber light drops and tactile paper texture label" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT_rIOi11-xab7MKSdKMd26AfL_sIJxyaVcdblYi7PCVYlGkn9faHFmhprIVsg0kQEuQq0Q-ElcC9xp3Ag59yjCu1PiXIztWNOy3uuFX0od2fc_n1tUIdG9tP8Tm7Fupp1_4Y7mswWdX5eDZUrIAC4R3a_PNsUGEwDJ7uvf3w0NBmuZbaRtopF-cx8EBS0JYx9LE4SOb68TTEqGiTQsrEUiBYVtnqz6W4fLIjgDw"/>
+</div>
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover select-none" data-alt="Eco-friendly kraft gift packaging box and miniature honey jar adorned with dried lavender and chamomile sprigs on an authentic wooden farmhouse table, warm morning sunlight, artisanal local boutique branding" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFQpOqlIPFwM5iqHzZAw2Op24NmtUCQ6Go0iCvXAdiLCmJzdm5G_IdmqGr2XYcFPboG_5IdsI6mgElbFLEqkYjhUhrfQPSKHBjLjTTelHbmzvShBmqwTVeSS91ijcv9xG8QIjL1Jk8dbbFcTqZueBtaQ56Ga4naRgbF3JiA9u1kKqlR8Qgkt7kmkEpYiPXVlCEi3z8sc98go0EUSFRGcj-LzYqjbU34r9aC4e7Jg"/>
+</div>
+</div>
+<!-- Trust Badge Top Left -->
+<div class="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 backdrop-blur-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-[#1FBF95]"></span>
+<span class="font-small-bold text-caption text-on-surface">Promtis'da yaratilgan</span>
+</div>
+<!-- Paid Marketplace Flag Top Right -->
+<div class="absolute top-3.5 right-3.5 z-10 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1F1B16]/80 backdrop-blur-md text-[#FFD50A] shadow-sm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-small-bold text-caption tracking-wide uppercase">Pullik retsept</span>
+</div>
+<!-- Bottom Gradient Scrim for Contrast -->
+<div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+<!-- Carousel Navigation Arrows (Mobile Subtle) -->
+<button aria-label="Oldingi rasm" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-on-surface opacity-0 group-hover:opacity-100 transition-opacity active:scale-95" id="prev-btn" onclick="prevSlide()">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button aria-label="Keyingi rasm" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-on-surface opacity-0 group-hover:opacity-100 transition-opacity active:scale-95" id="next-btn" onclick="nextSlide()">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Carousel Pagination Indicators -->
+<div class="flex items-center justify-center gap-1.5 mt-3">
+<button class="carousel-dot h-1.5 rounded-full transition-all duration-300 w-6 bg-[#1F1B16]" onclick="goToSlide(0)"></button>
+<button class="carousel-dot h-1.5 rounded-full transition-all duration-300 w-1.5 bg-outline-variant" onclick="goToSlide(1)"></button>
+<button class="carousel-dot h-1.5 rounded-full transition-all duration-300 w-1.5 bg-outline-variant" onclick="goToSlide(2)"></button>
+</div>
+</section>
+<!-- Title & Primary Details -->
+<section class="px-margin-mobile mt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-[#E8F1FF] text-[#2E8CFE] font-small-bold text-caption tracking-wide">3D VIDEO</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#FFEDE7] text-[#FE5A35] font-small-bold text-caption tracking-wide">E-TIJORAT</span>
+</div>
+<h1 class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight">
+      Asal reklamasi: 3D aylanish
+    </h1>
+<!-- Creator Bar -->
+<div class="flex items-center justify-between mt-space-sm p-3 rounded-[18px] bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-small-bold text-small-bold">
+          DZ
+        </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-small-bold text-small-bold text-on-surface">@dilnoza.smm</span>
+<span class="px-1.5 py-0.2 rounded bg-primary-container/40 text-on-primary-container font-small-bold text-[10px]">Pro Muallif</span>
+</div>
+<span class="font-small text-caption text-secondary">34 ta mualliflik retsepti</span>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-small-bold text-small transition-transform active:scale-95" id="follow-btn" onclick="toggleFollow()" type="button">
+        Obuna
+      </button>
+</div>
+</section>
+<!-- Metrics Strip -->
+<section class="px-margin-mobile mt-space-md">
+<div class="grid grid-cols-3 gap-2 p-3 rounded-[18px] bg-surface-container-lowest shadow-sm">
+<div class="flex flex-col items-center justify-center text-center py-1">
+<div class="flex items-center gap-1 text-[#705D00]">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-small-bold text-small-bold text-on-surface">4.9</span>
+</div>
+<span class="font-caption text-caption text-secondary mt-0.5">88 baho</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center py-1 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span class="font-small-bold text-small-bold">1,4 ming</span>
+</div>
+<span class="font-caption text-caption text-secondary mt-0.5">Yaratilgan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center py-1">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-[#2E8CFE]">smart_toy</span>
+<span class="font-small-bold text-small-bold">Wan 3.0</span>
+</div>
+<span class="font-caption text-caption text-secondary mt-0.5">Model</span>
+</div>
+</div>
+</section>
+<!-- Description Section -->
+<section class="px-margin-mobile mt-space-md">
+<div class="p-4 rounded-[20px] bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<h3 class="font-section-heading text-section-heading text-on-surface font-semibold">Tavsif va imkoniyatlar</h3>
+<p class="font-body-default text-body-default text-on-surface-variant leading-relaxed">
+        Ushbu prompt elektron tijorat va mahsulotlar uchun 360 daraja aylanuvchi professional 3D video animatsiya yaratadi. Mahsulotingizni Telegram kanallar va Instagram Reels uchun yorqin, ishtahani ochuvchi kinostudiya uslubida namoyish eting.
+      </p>
+</div>
+</section>
+<!-- Dynamic Variables Section -->
+<section class="px-margin-mobile mt-space-md">
+<div class="p-4 rounded-[20px] bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-small-bold text-small-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px] text-[#2E8CFE]">tune</span>
+          O'zgaruvchilar
+        </span>
+<span class="font-caption text-caption text-secondary">3 ta moslashuvchan maydon</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-0.5">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E8F1FF] text-[#005DB5]">
+<span class="font-code-label text-code-label font-medium">[mahsulot]</span>
+<span class="text-[11px] text-secondary">masalan: asal idishi</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E8F1FF] text-[#005DB5]">
+<span class="font-code-label text-code-label font-medium">[rang]</span>
+<span class="text-[11px] text-secondary">oltin qahrabo</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E8F1FF] text-[#005DB5]">
+<span class="font-code-label text-code-label font-medium">[fon]</span>
+<span class="text-[11px] text-secondary">quyosh nuri tushgan stol</span>
+</div>
+</div>
+</div>
+</section>
+<!-- LOCKED PROMPT CARD (Workshop Paper Feel) -->
+<section class="px-margin-mobile mt-space-md">
+<div class="relative overflow-hidden rounded-[22px] bg-surface-container p-4 shadow-sm flex flex-col">
+<!-- Top Meta Bar of Code Container -->
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-code-label text-code-label uppercase text-on-surface font-semibold tracking-wider">Prompt Matni</span>
+</div>
+<!-- Locked Badge instead of Copy -->
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Yopiq</span>
+</div>
+</div>
+<!-- Visible Preview Code Lines -->
+<div class="p-3.5 rounded-[14px] bg-surface font-code-preview text-code-preview text-on-surface leading-relaxed select-none">
+<span class="text-primary font-medium">A hyper-realistic 3D product commercial rotation shot</span> of a premium glass <span class="bg-[#E8F1FF] text-[#005DB5] px-1 rounded">[mahsulot]</span> with tactile wooden lid and rustic twine tag...
+      </div>
+<!-- Blurred Locked Area with Friendly Unlock Callout -->
+<div class="relative mt-2 p-5 rounded-[16px] overflow-hidden bg-surface-container-high/60 backdrop-blur-md flex flex-col items-center justify-center text-center">
+<!-- Obfuscated background ghost code text -->
+<div class="absolute inset-0 select-none opacity-20 filter blur-sm font-code-preview text-[11px] p-3 text-on-surface-variant overflow-hidden pointer-events-none">
+          cinematic warm studio lighting, 360 smooth orbit camera, 8k resolution, photorealistic particles of golden honey and morning haze floating in gentle sunbeam, slow motion drop...
+        </div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-11 h-11 rounded-full bg-[#1F1B16] text-[#FFD50A] flex items-center justify-center shadow-md mb-2">
+<span class="material-symbols-outlined text-[22px]">lock</span>
+</div>
+<span class="font-small-bold text-small-bold text-on-surface">To'liq matn sotib olgandan keyin ochiladi</span>
+<span class="font-caption text-caption text-secondary mt-0.5">Barcha parametrlar, salbiy ko'rsatmalar va sozlamalar</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Price Block (Crafted Stationery Tier) -->
+<section class="px-margin-mobile mt-space-md">
+<div class="p-4 rounded-[22px] bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-secondary uppercase font-semibold tracking-wider">To'liq litsenziya narxi</span>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="w-3.5 h-3.5 rounded-full bg-primary-container inline-block shadow-sm"></span>
+<span class="font-title-lg text-title-lg font-bold text-on-surface">40</span>
+<span class="font-body-medium text-body-medium text-secondary">kredit</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant mt-0.5">bir marta to'laysiz, abadiy sizniki</span>
+</div>
+<div class="h-12 w-12 rounded-2xl bg-primary-container/20 flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[26px]">all_inclusive</span>
+</div>
+</div>
+</section>
+<!-- Safe Purchase Guarantee Badge -->
+<section class="px-margin-mobile mt-space-sm mb-2">
+<div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-[16px] bg-[#E3F8F1] text-[#00533C]">
+<span class="material-symbols-outlined text-[18px] text-[#1FBF95] flex-shrink-0" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-small text-caption leading-tight text-on-surface">Natija isbotga mos kelmasa, nizo ochishingiz mumkin</span>
+</div>
+</section>
+<!-- Sticky Bottom Purchase Controls -->
+<div class="fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(31,27,22,0.06)] px-margin-mobile py-3 pb-safe">
+<div class="flex items-center gap-3">
+<!-- Trial Secondary Button -->
+<button class="flex-1 h-[52px] rounded-[16px] bg-surface-container-lowest hover:bg-surface-container active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 text-on-surface font-small-bold text-small shadow-sm" onclick="handleTrial()" type="button">
+<span>Sinash</span>
+<span class="text-secondary font-normal">·</span>
+<span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span>
+<span class="font-small-bold">12</span>
+</button>
+<!-- Full Purchase Primary Action -->
+<button class="flex-[1.6] h-[52px] rounded-[16px] bg-primary-container hover:brightness-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-on-primary-fixed font-small-bold text-body-medium shadow-sm" onclick="handleBuy()" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span>Sotib olish</span>
+<span class="text-on-primary-fixed/60">·</span>
+<span class="font-bold">● 40</span>
+</button>
+</div>
+</div>
+<!-- Inline Micro-Interaction Logic -->
+<script>
+    let currentSlide = 0;
+    const totalSlides = 3;
+    const track = document.getElementById('carousel-track');
+    const dots = document.querySelectorAll('.carousel-dot');
+
+    function updateCarousel() {
+      if (!track) return;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, index) => {
+        if (index === currentSlide) {
+          dot.classList.remove('w-1.5', 'bg-outline-variant');
+          dot.classList.add('w-6', 'bg-[#1F1B16]');
+        } else {
+          dot.classList.remove('w-6', 'bg-[#1F1B16]');
+          dot.classList.add('w-1.5', 'bg-outline-variant');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+    }
+
+    // Touch swipe support for Telegram viewport
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const carouselEl = document.getElementById('carousel-track');
+
+    if (carouselEl) {
+      carouselEl.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      carouselEl.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+    }
+
+    function handleSwipe() {
+      const swipeDistance = touchStartX - touchEndX;
+      if (Math.abs(swipeDistance) > 40) {
+        if (swipeDistance > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    }
+
+    function toggleFollow() {
+      const btn = document.getElementById('follow-btn');
+      if (btn.innerText.trim() === 'Obuna') {
+        btn.innerText = 'Obunadasiz';
+        btn.classList.add('bg-primary-container', 'text-on-primary-fixed');
+        btn.classList.remove('bg-surface-container', 'text-on-surface');
+      } else {
+        btn.innerText = 'Obuna';
+        btn.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+        btn.classList.add('bg-surface-container', 'text-on-surface');
+      }
+    }
+
+    function handleTrial() {
+      alert("Bir martalik sinash rejimi tanlandi: 12 kredit yechiladi.");
+    }
+
+    function handleBuy() {
+      alert("Tabriklaymiz! 40 kredit evaziga to'liq retsept sotib olindi va profilingizga biriktirildi.");
+    }
+  </script>
+</div></main></body></html>

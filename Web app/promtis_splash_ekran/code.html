@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Promtis</title>
+<!-- Google Fonts: Onest -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FBF7F0',
+            ink: '#1F1B16',
+            secondary: '#6F675C',
+            accent: '#FFD50A',
+            track: '#ECE6DB',
+          },
+          fontFamily: {
+            sans: ['Onest', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom styles for progress pulse and layout specifics -->
+<style data-purpose="splash-animations">
+    @keyframes subtle-shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      50% {
+        transform: translateX(60%);
+      }
+      100% {
+        transform: translateX(250%);
+      }
+    }
+    .animate-progress-shimmer {
+      animation: subtle-shimmer 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased m-0 p-0 h-full w-full select-none overflow-hidden touch-none flex flex-col justify-between items-center">
+<!-- Top spacer to achieve balanced vertical centering -->
+<div aria-hidden="true" class="h-10 w-full"></div>
+<!-- BEGIN: SplashScreenMain -->
+<main class="flex flex-col items-center justify-center text-center px-6" data-purpose="splash-brand-container">
+<!-- Promtis Brand Logo -->
+<div class="relative w-24 h-24 flex items-center justify-center" data-purpose="brand-logo-wrapper">
+<!-- Clean SVG rendition matching the Promtis stem and colored nodes on warm paper -->
+<svg aria-label="Promtis Logo" class="w-24 h-24" fill="none" viewbox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<!-- Central vertical stem & base bulb in warm ink -->
+<circle cx="540" cy="770" fill="#1F1B16" r="66"></circle>
+<path d="M540 770 V 330" stroke="#1F1B16" stroke-linecap="round" stroke-width="42"></path>
+<!-- Inner branches -->
+<!-- Center-left branch leading to violet -->
+<path d="M540 540 C 510 470 440 440 440 310" fill="none" stroke="#1F1B16" stroke-linecap="round" stroke-width="40"></path>
+<!-- Center-right branch leading to blue -->
+<path d="M540 540 C 570 470 640 440 640 310" fill="none" stroke="#1F1B16" stroke-linecap="round" stroke-width="40"></path>
+<!-- Outer sweeping branches -->
+<!-- Outer left branch leading to coral -->
+<path d="M540 640 C 470 560 350 490 350 410" fill="none" stroke="#1F1B16" stroke-linecap="round" stroke-width="40"></path>
+<!-- Outer right branch leading to mint -->
+<path d="M540 640 C 610 560 730 490 730 410" fill="none" stroke="#1F1B16" stroke-linecap="round" stroke-width="40"></path>
+<!-- Colored Dots / Nodes -->
+<!-- Outer Left: Coral #FE5A35 -->
+<circle cx="335" cy="370" fill="#FE5A35" r="50"></circle>
+<!-- Mid Left: Violet #7C5CFF -->
+<circle cx="432" cy="275" fill="#7C5CFF" r="40"></circle>
+<!-- Center Top: Sunflower Yellow #FFD50A -->
+<circle cx="540" cy="285" fill="#FFD50A" r="55"></circle>
+<!-- Mid Right: Blue #2E8CFE -->
+<circle cx="648" cy="275" fill="#2E8CFE" r="40"></circle>
+<!-- Outer Right: Mint #1FBF95 -->
+<circle cx="745" cy="370" fill="#1FBF95" r="50"></circle>
+</svg>
+</div>
+<!-- Wordmark -->
+<h1 class="mt-6 text-[30px] font-bold text-ink tracking-tight leading-none" data-purpose="brand-title">
+      Promtis
+    </h1>
+<!-- Slogan / Subtitle -->
+<p class="mt-2.5 text-[15px] text-secondary font-normal tracking-[0.01em]" data-purpose="brand-tagline">
+      G'oyadan videogacha
+    </p>
+</main>
+<!-- END: SplashScreenMain -->
+<!-- BEGIN: SplashScreenFooter -->
+<footer class="w-full pb-12 px-12 flex justify-center items-center" data-purpose="splash-footer-loader">
+<!-- Minimalist Progress Bar Container -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="45" class="w-40 h-[3.5px] bg-track rounded-full overflow-hidden relative" role="progressbar">
+<!-- Active yellow progress line with gentle fluid width -->
+<div class="absolute left-0 top-0 bottom-0 bg-accent rounded-full w-[46%]"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent w-20 animate-progress-shimmer"></div>
+</div>
+</footer>
+<!-- END: SplashScreenFooter -->
+</body></html>

@@ -1,6 +1,8 @@
 # Promtis — project guide for AI assistants
 
-Founder speaks Uzbek (Latin script): reply in Uzbek. Consult before building anything new; never push, pay, or sign up for services without explicit approval.
+**Master prompt for any AI: `AGENTS.md` (read it first; it overrides this file where they differ).** Repo: https://github.com/olmaliqoffice-oss/Promptis
+
+Founder speaks Uzbek (Latin script): reply in Uzbek. Consult before building anything new; never pay or sign up for services without explicit approval. Push to GitHub after every piece of work (founder order 2026-11-28).
 
 ## What this is
 Promtis: AI prompt platform + video studio (free prompts with proof results, prompt marketplace, idea→video studio with templates and voices, AI blog assistant for Instagram/Telegram). Channels: Telegram Mini App, website, mobile app, admin panel. Markets: Uzbekistan/Kazakhstan first, then global.
@@ -36,6 +38,6 @@ Promtis: AI prompt platform + video studio (free prompts with proof results, pro
 - Dev uses mock AI providers; live AI calls only in explicit smoke checks.
 
 ## Rules
-- Work on a feature branch; commit locally; never push without approval.
+- Work on a feature branch; commit; push the branch after every piece of work and merge to `main` when green (founder order 2026-11-28).
 - Secrets only in env, never in code or chat.
 - Money code (wallet) must stay concurrency-safe: lock the user row, single-snapshot balance reads, idempotent settle/release.
