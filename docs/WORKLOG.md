@@ -34,6 +34,23 @@
 
 ## Yozuvlar
 
+### 2026-11-28 — GitHub repozitoriysi (ochiq) va AI uchun asosiy prompt
+- **Nima qilindi:** `AGENTS.md` yozildi: har qanday AI (Claude, Gemini, Codex, Cursor) uchun yagona asosiy prompt. Unda bor: sessiya boshlash tartibi, hujjatlar xaritasi, kod tuzilishi, asoschi qoidalari, har ish sikli (WORKLOG → commit → **push**), agentlar jamoasi va tejamkorlik, skillar, kalitlar, yo'l xaritasi. `GEMINI.md` unga ishora qiladi. CLAUDE.md ga "har ishdan keyin push" qoidasi kiritildi. Stitch eksporti (`Web app/`) repoga qo'shildi. Repo yaratildi: https://github.com/olmaliqoffice-oss/Promptis (`main` + ish branch'lari). Asoschi so'rovi bilan **ochiq (public)** qilindi; asoschi aytganda qayta yopiladi.
+- **Xavfsizlik:** push va ochishdan oldin tekshirildi. Kalitlar git tarixida ham, fayllarda ham yo'q; `.env` git'da emas; commit'larda shaxsiy email yo'q.
+- **Vositalar:** GitHub CLI (`%USERPROFILE%\.promtis-tools\gh`) bir martalik qurilma kodi bilan asoschi hisobiga ulandi; git push avtomatik ishlaydi.
+- **Keyingi qadam:** har ishdan keyin push. Asoschi beta sinovi fikrlarini kutish, keyin admin panel.
+
+### 2026-11-28 — To'liq ilova birlashtirildi va botga ulandi (beta)
+- **Nima qilindi:** 6 jamoa ishi tejamkor rejimda (bir vaqtda 2 ta Sonnet agent) yakunlandi va birlashtirildi. Testlar: core 41, API 246, web 114; tsc toza. Jonli sinov uchidan-uchigacha o'tdi: dev-kirish (50 bonus) → onboarding → bosh sahifa → prompt nusxalash → test-to'lov → pullik prompt xaridi → Gemini o'zbekcha ssenariy → 50 kredit band → **haqiqiy MP4 render** (Remotion, karaoke subtitr, AI belgisi) → Instagram to'plami. Telegram bot polling ishlayapti, menyu tugmasi cloudflared tunnel orqali haqiqiy ilovaga ulandi. Prompt xaridi bo'sh so'rov tanasini ham qabul qiladigan qilindi. `docs/DEPLOY.md` yozildi.
+- **Cheklovlar:**
+  - Gemini rasm kvotasi 429 qaytaryapti, sahnalarda zaxira rasm turadi.
+  - FAL_KEY yo'q, Click/Payme o'chiq.
+  - Stars to'lovi jonli sinalmagan.
+  - Tarjimalar mashina tarjimasi.
+  - Admin panel yo'q.
+  - Tunnel manzili o'zgaruvchan.
+- **Keyingi qadam:** asoschi sinovi → tuzatishlar → admin panel → server va domenga joylash.
+
 ### 2026-11-28 · D jamoa: AI yordamchi va kontent reja yakunlandi
 - **Nima qilindi:** `assistant.reminder.*` va boshqa barcha `assistant.*` i18n kalitlari (4 til; uz-Cyrl lotindan avtomatik translit qilingan, matn tekshiruvi kerak) qo'shildi, API `tsc` xatosi tuzatildi. Web: `/assistant` (brend profili + 6 savollik wizard + tezkor amallar), `/assistant/chat` (kartalar, nusxalash, boshqa variant, Videoga aylantirish, Rejaga qo'shish, 402 da kredit olishga yo'naltirish), `/assistant/plan` (oylik reja, qo'shish/tahrirlash, video yaratish, joylandi). API e2e testlari yozildi.
 - **Fayllar:** `packages/core/src/i18n/messages/assistant/*`, `apps/web/components/assistant/*`, `apps/web/app/[locale]/(tabs)/assistant`, `(flow)/assistant/{chat,plan}`, `apps/api/test/assistant.e2e.test.ts`.
