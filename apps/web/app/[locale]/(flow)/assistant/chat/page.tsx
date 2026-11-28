@@ -1,6 +1,10 @@
-import { PlaceholderPage } from '../../../../../components/ui/PlaceholderPage';
+import { Suspense } from 'react';
+import { Chat } from '../../../../../components/assistant/Chat';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="assistant.chat.title" backHref="/assistant" />;
+  return (
+    <Suspense>
+      <Chat />
+    </Suspense>
+  );
 }

@@ -33,6 +33,14 @@
 
 ## Yozuvlar
 
+### 2026-11-28 · D jamoa: AI yordamchi va kontent reja yakunlandi
+- **Nima qilindi:** `assistant.reminder.*` va boshqa barcha `assistant.*` i18n kalitlari (4 til; uz-Cyrl lotindan avtomatik translit qilingan, matn tekshiruvi kerak) qo'shildi, API `tsc` xatosi tuzatildi. Web: `/assistant` (brend profili + 6 savollik wizard + tezkor amallar), `/assistant/chat` (kartalar, nusxalash, boshqa variant, Videoga aylantirish, Rejaga qo'shish, 402 da kredit olishga yo'naltirish), `/assistant/plan` (oylik reja, qo'shish/tahrirlash, video yaratish, joylandi). API e2e testlari yozildi.
+- **Fayllar:** `packages/core/src/i18n/messages/assistant/*`, `apps/web/components/assistant/*`, `apps/web/app/[locale]/(tabs)/assistant`, `(flow)/assistant/{chat,plan}`, `apps/api/test/assistant.e2e.test.ts`.
+- **Skillar:** resume-brief tartibi, TDD (e2e + komponent testlar).
+- **Qaror:** Videoga aylantirish studiyaning mavjud loyiha jadvali orqali (`/create/:id/script`).
+- **Keyingi qadam:** uz-Cyrl matnini tekshirish; ekranlarni Stitch (`yordamchi*`, `kontent_reja`) bilan piksel darajasida solishtirish.
+
+
 ### 2026-11-28 · Jamoa E (Hamyon, to'lovlar, Telegram bot) yakunlandi
 - **Nima qilindi:** API: `/wallet` (balans+tarif), `/wallet/transactions` (kirim/chiqim filtri, band qilinganlar), `/wallet/packages|plans|checkout|payments/:id|promo|referral`; `/payments/:provider/webhook` (Click md5-imzo prepare/complete, Payme JSON-RPC); Stars (`pre_checkout_query`, `successful_payment`) idempotent; oylik obuna granti job; TelegramModule `app.module.ts` ga ulandi. Web: `/wallet`, `/wallet/credits`, `/wallet/plans`, `/profile/invite` (Stitch ekranlari, yuklanish/bo'sh/xato va mehmon holatlari).
 - **Fayllar:** `apps/api/src/{wallet,payments,telegram}/**`, `apps/api/test/wallet.e2e.test.ts` (17 test), `apps/web/components/wallet/**`, 4 ta sahifa, `.env.example` (izohli qatorlar).
