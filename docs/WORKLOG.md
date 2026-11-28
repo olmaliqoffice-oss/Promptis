@@ -123,6 +123,11 @@
 - **O'zgargan fayllar:** `docs/ROADMAP.md` (yangi), `docs/WORKLOG.md`.
 - **Skillar:** brainstorming (admin panel uchun savollar), launch/pricing bilimlari (reklama kanallari, narx zinapoyasi tadqiqotdan).
 - **Keyingi qadam:** QA natijalari bo'yicha tuzatishlar. Asoschi admin panel savollariga javob beradi, keyin admin panel rejasi va qurilishi boshlanadi. Asoschi Click/Payme merchant arizasini va server/domenni boshlaydi.
+### 2026-11-28 — Yangi kompyuter (macOS): loyiha o'rnatildi va tekshirildi
+- **Nima qilindi:** repo `~/Promptis` ga klonlandi, `pnpm install` qilindi, barcha nizom va hujjatlar o'qildi. Testlar: API 246/246, core 41/41, video 6/6, web 114/114 (Node 20.19 da).
+- **Topilgan muammo:** bu Mac'da Node 26 o'rnatilgan. Node 26 da web testlarning 32 tasi (`localStorage` global) va `apps/webapp` testi (`node --test` yo'li) yiqiladi — kod xatosi emas, muhit. Yechim: Node 20.19 (`.nvmrc`) ishlatish, masalan `npx -y node@20.19.1 node_modules/vitest/vitest.mjs run`.
+- **Skillar:** verification-before-completion.
+- **Keyingi qadam:** asoschi beta fikrlari yoki admin panel (3-to'lqin) rejasi.
 
 ### 2026-11-28 — GitHub repozitoriysi (ochiq) va AI uchun asosiy prompt
 - **Nima qilindi:** `AGENTS.md` yozildi: har qanday AI (Claude, Gemini, Codex, Cursor) uchun yagona asosiy prompt. Unda bor: sessiya boshlash tartibi, hujjatlar xaritasi, kod tuzilishi, asoschi qoidalari, har ish sikli (WORKLOG → commit → **push**), agentlar jamoasi va tejamkorlik, skillar, kalitlar, yo'l xaritasi. `GEMINI.md` unga ishora qiladi. CLAUDE.md ga "har ishdan keyin push" qoidasi kiritildi. Stitch eksporti (`Web app/`) repoga qo'shildi. Repo yaratildi: https://github.com/olmaliqoffice-oss/Promptis (`main` + ish branch'lari). Asoschi so'rovi bilan **ochiq (public)** qilindi; asoschi aytganda qayta yopiladi.
