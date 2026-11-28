@@ -33,6 +33,13 @@
 
 ## Yozuvlar
 
+### 2026-11-28 · C jamoa (Studio) yakunlandi
+- **Nima:** API `apps/api/src/studio`: katalog (shablon/ovoz/musiqa), loyiha CRUD, ssenariy (AI, kuniga 20 bepul) + sahnani qayta yozish, narx hisobi, generate (reserve -> `studio.render` job), arzon qayta render (20%), kuniga 1 bepul qayta yaratish; ishchi: rasm/video -> TTS -> Remotion MP4 -> settle -> Instagram paketi -> bildirishnoma, xatoda 3 urinish, so'ng release + `video_failed`. `packages/video` (Remotion, 4 uslub) commit qilindi. Web: `/create` (hub) va 10 ta wizard ekrani (idea, script, style, voice, voices, music, review, progress, result, failed). i18n `studio` 4 tilda.
+- **Fayllar:** `apps/api/src/studio/*`, `apps/api/test/studio.e2e.test.ts`, `packages/video/**`, `apps/web/components/studio/*`, `apps/web/app/[locale]/(flow)/create/**`, `(tabs)/create`, `packages/core/src/i18n/messages/studio/*`.
+- **Skillar:** Superpowers brief, TDD (e2e), verification.
+- **Qaror/eslatma:** haqiqiy Remotion render qo'lda sinalmadi (tsx yo'q, Chrome yuklanishi kerak); testlarda renderer almashtiriladi. `apps/api/package.json` ga `@promtis/video` qo'shildi, `pnpm-lock.yaml` ni koordinator yangilashi kerak. "Ovoz bilan" va "G'oyani AI bilan kengaytirish" tugmalari qilinmadi.
+- **Keyingi qadam:** brauzerda qo'lda tekshirish, haqiqiy render smoke.
+
 ### 2026-11-28 · B jamoa (Promptlar) yakunlandi
 - **Nima:** API (ro'yxat, tafsilot, nusxa, saqlash, xarid, izohlar, reyting, shikoyat) allaqachon tayyor edi; 1 ta test xatosi tuzatildi (test ma'lumoti). Web: `/prompts` (tablar, qidiruv, sahifalash), `/prompts/filters`, `/prompts/[id]` (isbotlar, izohlar, natija qo'shish, baho, shikoyat), `/prompts/[id]/buy`. i18n `prompts` 4 tilda (85 kalit).
 - **Fayllar:** `apps/web/components/prompts/*`, `apps/web/app/[locale]/(tabs|flow)/prompts/**`, `packages/core/src/i18n/messages/prompts/*`, `apps/api/test/prompts.e2e.test.ts`.

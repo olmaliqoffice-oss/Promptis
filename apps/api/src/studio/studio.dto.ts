@@ -3,6 +3,9 @@ import { VIDEO_FORMATS } from '../db/schema/enums';
 
 export const LANGUAGES = ['uz', 'ru', 'en', 'kk'] as const;
 
+/** Accepts web locales too (`uz-Latn`, `uz-Cyrl` -> `uz`, `ru`, `en`). */
+const lang = z.preprocess((v) => (typeof v === 'string' ? v.toLowerCase().split('-')[0] : v), z.enum(LANGUAGES));
+
 const sceneIn = z.object({
   id: z.string().min(1).max(40).optional(),
   voiceover: z.string().max(600),
@@ -25,14 +28,14 @@ export const createBody = z.object({
   title: z.string().trim().max(120).optional(),
   templateId: z.uuid().optional(),
   promptId: z.uuid().optional(),
-  language: z.enum(LANGUAGES).optional(),
+  language: lang.optional(),
   script: scriptIn.optional(),
 });
 
 export const patchBody = z.object({
   title: z.string().trim().max(120).optional(),
   idea: z.string().trim().max(1500).optional(),
-  language: z.enum(LANGUAGES).optional(),
+  language: lang.optional(),
   inputImages: z.array(z.string().max(400)).max(8).optional(),
   script: scriptIn.optional(),
   templateId: z.uuid().nullable().optional(),
@@ -52,6 +55,6 @@ export const listQuery = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(50),
 });
 
-export const catalogQuery = z.object({ category: z.string().max(30).optional(), language: z.enum(LANGUAGES).optional() });
+export const catalogQuery = z.object({ category: z.string().max(30).optional(), language: lang.optional() });
 
 export const rewriteBody = z.object({ instruction: z.string().trim().max(200).optional() });
