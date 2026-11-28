@@ -81,7 +81,7 @@ export function PlansScreen() {
                 role="tab"
                 aria-selected={billing === b}
                 onClick={() => setBilling(b)}
-                className={`px-5 py-2.5 rounded-xl font-small-bold text-small-bold transition-all flex items-center gap-1.5 ${billing === b ? 'bg-primary-container text-on-primary-container shadow-sm' : 'text-on-surface-variant'}`}
+                className={`px-5 min-h-10 py-2.5 rounded-xl font-small-bold text-small-bold transition-all flex items-center gap-1.5 ${billing === b ? 'bg-primary-container text-on-primary-container shadow-sm' : 'text-on-surface-variant'}`}
               >
                 {b === 'monthly' ? t('wallet.plans.monthly') : t('wallet.plans.yearly')}
                 {b === 'yearly' && <span className="px-1.5 py-0.5 rounded-md bg-error-container text-on-error-container font-caption text-[10px] font-bold tracking-wider">-20%</span>}
@@ -171,7 +171,7 @@ export function PlansScreen() {
         )}
 
         <p className="mt-8 text-center px-4 font-caption text-caption text-on-surface-variant">
-          {t('wallet.plans.supportPre')} <a className="text-primary underline font-medium" href={`/${locale}/help`}>{t('wallet.plans.supportLink')}</a> {t('wallet.plans.supportPost')}
+          {t('wallet.plans.supportPre')} <a className="text-primary underline font-medium inline-block py-3 px-1" href={`/${locale}/help`}>{t('wallet.plans.supportLink')}</a> {t('wallet.plans.supportPost')}
         </p>
       </div>
     </>

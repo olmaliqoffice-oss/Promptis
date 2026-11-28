@@ -18,7 +18,7 @@ export interface CreditPillProps {
 
 const STYLES = {
   header: {
-    box: 'h-8 px-space-sm bg-surface-container-lowest rounded-full flex items-center gap-1.5 shadow-[0_1px_2px_rgba(31,27,22,0.06)]',
+    box: 'h-10 px-space-sm bg-surface-container-lowest rounded-full flex items-center gap-1.5 shadow-[0_1px_2px_rgba(31,27,22,0.06)]',
     dot: 'w-2 h-2',
     text: 'font-small-bold text-small-bold text-on-secondary-fixed',
   },

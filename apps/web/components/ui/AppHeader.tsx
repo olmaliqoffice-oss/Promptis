@@ -89,7 +89,7 @@ function HomeHeader({ unread, className }: Extract<AppHeaderProps, { variant: 'h
               <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#FE5A35]" data-testid="unread-dot" />
             )}
           </Link>
-          <Link href={href(locale, '/profile')} aria-label={t('tab.profile')} className="ml-0.5">
+          <Link href={href(locale, '/profile')} aria-label={t('tab.profile')} className="w-10 h-10 flex items-center justify-center">
             <Avatar src={user?.avatarUrl} name={user?.displayName} size={32} />
           </Link>
         </div>

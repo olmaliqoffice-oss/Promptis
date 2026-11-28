@@ -40,4 +40,7 @@ export const en: Record<Key, string> = {
   'common.signInNeeded': 'Sign in to continue',
   'common.guest': 'Guest',
   'common.mainNav': 'Main menu',
+  'common.aiBusy': 'The AI is busy right now. Please try again in a moment',
+  'common.pageNotFound': 'Page not found',
+  'common.goHome': 'Go to home',
 };

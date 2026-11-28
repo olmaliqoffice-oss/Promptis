@@ -6,7 +6,7 @@ import { useT } from '../../lib/i18n';
 import { useSession } from '../../lib/session';
 import { Button, Icon, Select, TextArea } from '../ui';
 import { Frame, WithProject } from './Frame';
-import { LANGS, errCode, useProject, type Project } from './studio';
+import { LANGS, errCode, isAiBusy, useProject, type Project } from './studio';
 
 /** 1/6 — Video nima haqida? idea text, language, reference images, then the AI script. */
 export function IdeaScreen() {
@@ -51,7 +51,7 @@ function IdeaForm({ project, p }: { project: Project; p: ReturnType<typeof usePr
       }
       p.go(`/create/${project.id}/script`);
     } catch (e) {
-      setError(errCode(e) === 'SCRIPT_LIMIT' ? t('studio.idea.limit') : t('common.error'));
+      setError(errCode(e) === 'SCRIPT_LIMIT' ? t('studio.idea.limit') : isAiBusy(e) ? t('common.aiBusy') : t('common.error'));
     } finally {
       setBusy(false);
     }

@@ -4,7 +4,8 @@ import type { MessageKey } from '@promtis/core';
 import type { ReactNode } from 'react';
 import { useLocale, useT } from '../../lib/i18n';
 import { href } from '../../lib/routes';
-import { AppHeader, ButtonLink, EmptyState, SkeletonList, StepHeader } from '../ui';
+import { useSession } from '../../lib/session';
+import { AppHeader, Button, ButtonLink, EmptyState, SkeletonList, StepHeader } from '../ui';
 import { useProject } from './studio';
 
 type P = ReturnType<typeof useProject>;
@@ -49,18 +50,39 @@ export function Frame({
 export function WithProject({ p, children }: { p: P; children: (project: NonNullable<P['project']>) => ReactNode }) {
   const t = useT();
   const locale = useLocale();
-  if (p.loading) return <SkeletonList className="px-margin pt-6" rows={4} />;
-  if (!p.project)
+  const session = useSession();
+  if (session.status === 'loading') return <SkeletonList className="px-margin pt-6" rows={4} />;
+  if (session.status !== 'authed')
     return (
       <EmptyState
-        icon="search_off"
-        title={t('studio.notFound')}
+        icon="login"
+        title={t('common.signInNeeded')}
         action={
-          <ButtonLink href={href(locale, '/create')} variant="primary">
-            {t('studio.title')}
-          </ButtonLink>
+          <Button icon="login" onClick={() => void session.loginDev().catch(() => {})}>
+            {t('common.signIn')}
+          </Button>
         }
       />
     );
+  if (p.loading) return <SkeletonList className="px-margin pt-6" rows={4} />;
+  if (!p.project) {
+    // Only a real 404 means "no such project"; an outage or timeout is retryable.
+    const retryable = p.error && p.error.status !== 404 && p.error.status !== 400;
+    return (
+      <EmptyState
+        icon={retryable ? 'cloud_off' : 'search_off'}
+        title={retryable ? (p.error!.isNetwork ? t('common.offline') : t('common.error')) : t('studio.notFound')}
+        action={
+          retryable ? (
+            <Button onClick={() => void p.reload()}>{t('common.retry')}</Button>
+          ) : (
+            <ButtonLink href={href(locale, '/create')} variant="primary">
+              {t('studio.title')}
+            </ButtonLink>
+          )
+        }
+      />
+    );
+  }
   return <>{children(p.project)}</>;
 }

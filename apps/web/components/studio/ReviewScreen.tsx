@@ -52,7 +52,7 @@ function Review({ project, p }: { project: Project; p: ReturnType<typeof useProj
       void refresh();
       p.go(`/create/${project.id}/progress`);
     } catch (e) {
-      setError(errCode(e) === 'INSUFFICIENT_FUNDS' || errCode(e) === '402' ? t('studio.review.insufficient') : t('common.error'));
+      setError(errCode(e) === 'INSUFFICIENT_FUNDS' || errCode(e) === '402' ? t('studio.review.insufficient') : errCode(e) === 'SCRIPT_REQUIRED' ? t('studio.review.needScript') : t('common.error'));
       void quote.reload();
     } finally {
       setBusy(false);
@@ -64,7 +64,7 @@ function Review({ project, p }: { project: Project; p: ReturnType<typeof useProj
       <span className="font-small text-small text-secondary">{label}</span>
       <span className="flex items-center gap-2">
         <span className="font-small-bold text-small-bold text-on-secondary-fixed">{value}</span>
-        <button type="button" aria-label={t('studio.review.edit')} onClick={() => p.go(`/create/${project.id}/${step}`)}>
+        <button type="button" className="w-10 h-10 -m-2 flex items-center justify-center" aria-label={t('studio.review.edit')} onClick={() => p.go(`/create/${project.id}/${step}`)}>
           <Icon name="edit" className="text-[18px] text-secondary" />
         </button>
       </span>
@@ -77,7 +77,17 @@ function Review({ project, p }: { project: Project; p: ReturnType<typeof useProj
       step={6}
       stepLabelKey="studio.review.step"
       footer={
-        q && !q.canAfford ? (
+        !project.script || project.script.scenes.length === 0 ? (
+          <div className="flex flex-col gap-2">
+            <p className="font-small text-small text-error text-center">{t('studio.review.needScript')}</p>
+            <Button block size="lg" icon="auto_awesome" disabled>
+              {t('studio.review.create')}
+            </Button>
+            <ButtonLink href={href(locale, `/create/${project.id}/script`)} variant="secondary" size="lg" block>
+              {t('studio.review.toScript')}
+            </ButtonLink>
+          </div>
+        ) : q && !q.canAfford ? (
           <div className="flex flex-col gap-2">
             <p className="font-small text-small text-error text-center">{t('studio.review.insufficient')}</p>
             <ButtonLink href={href(locale, '/wallet/credits')} size="lg" block>

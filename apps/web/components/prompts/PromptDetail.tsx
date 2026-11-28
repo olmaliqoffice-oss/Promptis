@@ -232,7 +232,7 @@ export function PromptDetail() {
         <section className="flex items-center gap-2" aria-label={t('prompts.rate.title')}>
           <span className="font-small-bold text-small-bold">{t('prompts.rate.title')}</span>
           {[1, 2, 3, 4, 5].map((s) => (
-            <button key={s} type="button" aria-label={String(s)} onClick={() => void rate(s)}>
+            <button key={s} type="button" className="w-10 h-10 -mx-1 flex items-center justify-center" aria-label={String(s)} onClick={() => void rate(s)}>
               <Icon name="star" fill={s <= (d.me?.myRating ?? 0)} className="text-[24px] text-primary-container" />
             </button>
           ))}

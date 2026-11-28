@@ -8,7 +8,7 @@ import { useApi } from '../../lib/useApi';
 import { Button, Card, Icon, IconButton, TextArea, TextField } from '../ui';
 import { cn } from '../ui/cn';
 import { Frame, WithProject } from './Frame';
-import { errCode, sceneSeconds, useProject, type Project, type Quote, type Scene } from './studio';
+import { errCode, isAiBusy, sceneSeconds, useProject, type Project, type Quote, type Scene } from './studio';
 
 /** 2/6 — Ssenariy: 3 hooks, editable scenes (rewrite / reorder / delete / add). */
 export function ScriptScreen() {
@@ -61,7 +61,7 @@ function ScriptEditor({ project, p }: { project: Project; p: ReturnType<typeof u
       p.mutate(next);
       setScript(next.script);
     } catch (e) {
-      setError(errCode(e) === 'SCRIPT_LIMIT' ? t('studio.script.limit') : t('common.error'));
+      setError(errCode(e) === 'SCRIPT_LIMIT' ? t('studio.script.limit') : isAiBusy(e) ? t('common.aiBusy') : t('common.error'));
     } finally {
       setBusy(null);
     }
@@ -76,7 +76,7 @@ function ScriptEditor({ project, p }: { project: Project; p: ReturnType<typeof u
       p.mutate(next);
       setScript(next.script);
     } catch (e) {
-      setError(errCode(e) === 'SCRIPT_LIMIT' ? t('studio.script.limit') : t('common.error'));
+      setError(errCode(e) === 'SCRIPT_LIMIT' ? t('studio.script.limit') : isAiBusy(e) ? t('common.aiBusy') : t('common.error'));
     } finally {
       setBusy(null);
     }

@@ -22,7 +22,7 @@ const VARIANT: Record<ButtonVariant, string> = {
 const SIZE: Record<ButtonSize, string> = {
   lg: 'h-[52px] rounded-[16px] px-5 font-title-md text-body-medium gap-2',
   md: 'h-11 rounded-[14px] px-4 font-small-bold text-small-bold gap-1.5',
-  sm: 'h-8 rounded-full px-3 font-small-bold text-small-bold gap-1',
+  sm: 'h-10 rounded-full px-3 font-small-bold text-small-bold gap-1',
 };
 
 interface CommonProps {

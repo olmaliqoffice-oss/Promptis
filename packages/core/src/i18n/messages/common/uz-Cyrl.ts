@@ -40,4 +40,7 @@ export const uzCyrl: Record<Key, string> = {
   'common.signInNeeded': 'Давом этиш учун тизимга киринг',
   'common.guest': 'Меҳмон',
   'common.mainNav': 'Асосий меню',
+  'common.aiBusy': 'AI ҳозир банд, бироздан кейин қайта уриниб кўринг',
+  'common.pageNotFound': 'Саҳифа топилмади',
+  'common.goHome': 'Бош саҳифага',
 };

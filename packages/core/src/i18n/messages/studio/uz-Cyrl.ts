@@ -14,7 +14,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.progress.title': 'Видеонгиз тайёрланмоқда',
   'studio.result.title': 'Instagram учун тайёр',
   'studio.failed.title': 'Видео чиқмади',
-
   'studio.step.label': 'Видео яратиш ({n}-қадам)',
   'studio.hub.idea': 'Ғоядан',
   'studio.hub.ideaDesc': 'Бир-икки гап ёзинг, қолганини Promtis қилади',
@@ -31,7 +30,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.status.rendering': 'Тайёрланмоқда',
   'studio.status.done': 'Тайёр',
   'studio.status.failed': 'Чиқмади',
-
   'studio.idea.desc': 'Маҳсулотингиз, хизматингиз ёки ғоянгиз ҳақида қисқача ёзинг, қолганини сунъий интеллект бажаради.',
   'studio.idea.placeholder': 'Масалан: Чилонзордаги лағмон кафемизга янги меню қўшилди, мижозларни таклиф қилинг...',
   'studio.idea.language': 'Видео тили',
@@ -46,7 +44,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.lang.ru': 'Русский язык',
   'studio.lang.en': 'English',
   'studio.lang.kk': 'Қазақша',
-
   'studio.script.step': 'Сценарий тузиш',
   'studio.script.hook': 'Бошланиш (hook)',
   'studio.script.other': 'Бошқасини ёзиш',
@@ -66,7 +63,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.script.empty': 'Сценарий ҳали йўқ. Ғояни ёзиб, сценарий яратинг.',
   'studio.script.rerender': 'Қайта тайёрлаш · {n} кредит',
   'studio.script.limit': 'Бугунги бепул лимит тугади',
-
   'studio.style.step': '3-қадам: Услуб',
   'studio.style.desc': 'Видеонгиз учун энг мос визуал услубни белгиланг.',
   'studio.style.all': 'Ҳаммаси',
@@ -77,7 +73,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.cat.multik': 'Мультик',
   'studio.cat.matnli': 'Матнли',
   'studio.cat.kino': 'Кино',
-
   'studio.voice.step': 'Овоз созламалари',
   'studio.voice.desc': 'Видеонгиз учун энг мос овозни танланг.',
   'studio.voice.female': 'Аёл',
@@ -94,13 +89,11 @@ export const uzCyrl: Record<Key, string> = {
   'studio.voice.next': 'Мусиқа ва субтитр',
   'studio.voice.listen': 'Тинглаш',
   'studio.voice.none': 'Бу тилда овоз йўқ',
-
   'studio.voices.search': 'Овоз қидириш',
   'studio.voices.own': 'Ўз овозингиз',
   'studio.voices.soon': 'Тез кунда',
   'studio.voices.ownDesc': 'Овозингизни ёзиб, видеода ишлатинг ва ноёб шахсий бренд яратинг.',
   'studio.voices.count': '{n} та овоз',
-
   'studio.music.step': '5-қадам: Мусиқа ва субтитр',
   'studio.music.heading': 'Мусиқа ва субтитрни созланг',
   'studio.music.desc': 'Видеонгиз учун фон мусиқаси ва субтитр услубини танланг.',
@@ -120,7 +113,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.music.pos.center': 'Ўртада',
   'studio.music.pos.top': 'Тепада',
   'studio.music.next': 'Кўриб чиқиш',
-
   'studio.review.step': 'Охирги босқич',
   'studio.review.format': 'Видео формати',
   'studio.review.style': 'Услуб',
@@ -139,7 +131,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.review.insufficient': 'Кредитингиз етарли эмас',
   'studio.review.edit': 'Ўзгартириш',
   'studio.review.none': 'Танланмаган',
-
   'studio.progress.hint': 'Иловани ёпсангиз ҳам бўлади, тайёр бўлганда Telegram’да хабар келади',
   'studio.progress.script': 'Сценарий',
   'studio.progress.images': 'Расмлар ва услуб',
@@ -150,7 +141,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.progress.doing': 'Жараёнда...',
   'studio.progress.waiting': 'Кутилмоқда',
   'studio.progress.home': 'Асосий саҳифага қайтиш',
-
   'studio.result.ready': 'Видео тайёр',
   'studio.result.spent': '{n} ечилди',
   'studio.result.download': 'Юклаб олиш',
@@ -167,7 +157,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.result.openInsta': 'Instagram’ни очиш',
   'studio.result.edit': 'Матнни ўзгартириш',
   'studio.result.watermark': 'Бонус кредитлар билан яратилган видео белгили бўлади',
-
   'studio.failed.desc': 'Бизнинг томонда носозлик бўлди.',
   'studio.failed.refunded': '{n} кредит балансингизга қайтарилди.',
   'studio.failed.state': 'Ҳолат',
@@ -179,4 +168,6 @@ export const uzCyrl: Record<Key, string> = {
   'studio.failed.support': 'Ёрдамга ёзиш',
   'studio.failed.support24': 'Саволлар бўйича 24/7 қўллаб-қувватлаш хизмати ишлайди.',
   'studio.notFound': 'Лойиҳа топилмади',
+  'studio.review.needScript': 'Видеони яратишдан олдин сценарий керак',
+  'studio.review.toScript': 'Сценарийга қайтиш',
 };

@@ -1,6 +1,5 @@
-import { PlaceholderPage } from '../../../../components/ui/PlaceholderPage';
+import { ProfileScreen } from '../../../../components/profile/ProfileScreen';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="profile.title" header="home" />;
+  return <ProfileScreen />;
 }

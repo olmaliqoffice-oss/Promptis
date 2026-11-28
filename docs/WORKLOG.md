@@ -34,6 +34,17 @@
 
 ## Yozuvlar
 
+### 2026-11-29 · Team Web: QA tuzatishlari (W-1, W-3, W-4..W-7, W-11, AI_UNAVAILABLE)
+- **Nima:** 8 ta placeholder sahifa to'liq qurildi (mavjud API ustida): `/profile`, `/profile/videos`, `/settings`, `/help`, `/creator/apply`, `/creator`, `/creator/prompts/new`, `/creator/payouts` (yuklanish/bo'sh/xato/mehmon holatlari bilan). W-3: ssenariysiz review'da "Videoni yaratish" o'chirilgan + ssenariyga havola. W-4: `/uz` -> `/uz-Latn`, lokalizatsiyalangan 404, har sahifa uchun `<title>`. W-6/W-7: mehmon uchun "Kirish" taklifi. W-11: teglar >=40 px (Chip, CreditPill, sm Button, avatar, yulduzlar, tahrir tugmalari). 502 AI_UNAVAILABLE -> "AI hozir band" xabari (g'oya, ssenariy, qayta yozish, yordamchi).
+- **Fayllar:** `apps/web/components/{profile,creator,shell/TitleSync}`, `apps/web/app/[locale]/**` (8 sahifa, `not-found.tsx`, `[...rest]`), `apps/web/lib/titles.ts`, `middleware.ts`, studio/prompts/ui kichik tuzatishlar, `packages/core/src/i18n/messages/{profile,creator,common,studio}`.
+- **Qarorlar:** bildirishnoma kaliti inApp+telegram'ni birga o'zgartiradi; Kaspi faqat KZ; "Maxfiylik/Shartlar" qatorlari hujjatlar tayyor bo'lguncha "Tez orada"; telefon tasdiqlash qadami API'da yo'q, shuning uchun formadan chiqarildi.
+- **Keyingi qadam:** brauzerda 390 px tekshiruvi (skrinshotlar bilan solishtirish), W-8/W-9/W-10 (P2) va S-2 kontrast.
+
+### 2026-11-29 · Team API: QA tuzatishlari
+- **Nima:** Gemini gateway: 429/5xx/tarmoq xatosida 2 marta qayta urinish (backoff, Retry-After, jami <=25 s), keyin model zanjiriga o'tish (`GEMINI_TEXT_MODELS`/`GEMINI_IMAGE_MODELS`/`GEMINI_TTS_MODELS`), har chaqiruvga timeout. `AiProviderError` global 502 `AI_UNAVAILABLE` (uzbekcha xabar), `AiRefusalError` 422. QA-M2 (narx 120 s limitsiz), QA-M1 (402 da loyiha holati tiklanadi), QA-I1 (NUL baytlar -> 400, global guard), QA-S1 (o'chirilgan akkaunt JWT 401), QA-S2 (shikoyat: >=7 kunlik va faol akkauntlar sanaladi; yangilar bo'lsa prompt `REPORTS_REVIEW` belgisi bilan moderatsiyaga), QA-A1..A4 (leak guard normalizatsiya: NFKC, ko'rinmas belgilar, kirill/lotin homoglif, MIN shingles 8, foydalanuvchining oxirgi izohlari birlashtirib tekshiriladi).
+- **Fayllar:** `apps/api/src/ai/providers/gemini.ts`, `config.ts`, `common/errors.ts`, `common/nul.guard.ts`, `app.module.ts`, `auth/auth.guard.ts`, `auth/roles.ts`, `studio/studio.service.ts`, `prompts/similarity.ts`, `prompts/comments.service.ts`, testlar (`qa-*`, `ai.test.ts`), `.env.example`.
+- **Keyingi qadam:** haqiqiy Gemini bilan jonli tekshiruv (QA-L1), S-1..S-8 shubhalar.
+
 ### 2026-11-29 — AI agentlar ofisi: professional namunalar tadqiqoti va kontsept
 - **Nima qilindi:** asoschi piksel ofislarni rad etdi. Shundan keyin GitHub va internetda professional "AI agentlar ofisi" yechimlari o'rganildi. 10 tasi haqiqiy skrinshotlari bilan tanlandi: Claw3D, The Delegation, OpenClaw Office, Mission Control, Vibe Kanban, n8n, Langfuse, AutoGen Studio, SquadCue, Agent Fleet. Promtis uchun kontsept chizildi: logodagi 5 rangli shox 5 xonaga aylanadi, markazda asoschi stoli turadi, AI xodimlar vazifa kartochkalarini tasdiqlashga olib keladi. Bundan tashqari: o'ngda boshqaruv paneli, pastda kanban, kun va tun yorug'ligi.
 - **Sahifa:** https://claude.ai/artifact/4F67DVPYRXWAWYfKYzaXv1 (manba: `docs/design/ai-office/`).

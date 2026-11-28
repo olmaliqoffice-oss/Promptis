@@ -173,7 +173,7 @@ export function Chat() {
         {busy ? <p className="font-small text-small text-secondary animate-pulse">{t('assistant.chat.thinking')}</p> : null}
         {error ? (
           <div role="alert" className="rounded-xl bg-error-container text-on-error-container px-3 py-2 font-small text-small flex items-center justify-between gap-2">
-            <span>{error.code === 'INSUFFICIENT_FUNDS' || error.code === '402' ? t('assistant.chat.noCredits') : t('common.error')}</span>
+            <span>{error.code === 'INSUFFICIENT_FUNDS' || error.code === '402' ? t('assistant.chat.noCredits') : error.code === 'AI_UNAVAILABLE' || error.code === '502' || error.code === '503' ? t('common.aiBusy') : t('common.error')}</span>
             {error.code === 'INSUFFICIENT_FUNDS' || error.code === '402' ? (
               <ButtonLink href={href(locale, '/wallet/credits')} variant="primary" size="sm">{t('assistant.chat.topUp')}</ButtonLink>
             ) : null}

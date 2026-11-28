@@ -14,7 +14,6 @@ export const ru: Record<Key, string> = {
   'studio.progress.title': 'Видео готовится',
   'studio.result.title': 'Готово для Instagram',
   'studio.failed.title': 'Видео не получилось',
-
   'studio.step.label': 'Создание видео (шаг {n})',
   'studio.hub.idea': 'По идее',
   'studio.hub.ideaDesc': 'Напишите пару фраз, остальное сделает Promtis',
@@ -31,7 +30,6 @@ export const ru: Record<Key, string> = {
   'studio.status.rendering': 'Готовится',
   'studio.status.done': 'Готово',
   'studio.status.failed': 'Не вышло',
-
   'studio.idea.desc': 'Коротко опишите товар, услугу или идею, остальное сделает искусственный интеллект.',
   'studio.idea.placeholder': 'Например: в нашем кафе с лагманом новое меню, пригласите гостей...',
   'studio.idea.language': 'Язык видео',
@@ -46,7 +44,6 @@ export const ru: Record<Key, string> = {
   'studio.lang.ru': 'Русский язык',
   'studio.lang.en': 'English',
   'studio.lang.kk': 'Казахский',
-
   'studio.script.step': 'Сценарий',
   'studio.script.hook': 'Начало (хук)',
   'studio.script.other': 'Написать другой',
@@ -66,7 +63,6 @@ export const ru: Record<Key, string> = {
   'studio.script.empty': 'Сценария пока нет. Напишите идею и создайте его.',
   'studio.script.rerender': 'Пересобрать · {n} кредитов',
   'studio.script.limit': 'Бесплатный лимит на сегодня исчерпан',
-
   'studio.style.step': 'Шаг 3: Стиль',
   'studio.style.desc': 'Выберите визуальный стиль, который лучше всего подходит видео.',
   'studio.style.all': 'Все',
@@ -77,7 +73,6 @@ export const ru: Record<Key, string> = {
   'studio.cat.multik': 'Мультик',
   'studio.cat.matnli': 'Текстовые',
   'studio.cat.kino': 'Кино',
-
   'studio.voice.step': 'Настройки голоса',
   'studio.voice.desc': 'Выберите самый подходящий голос для видео.',
   'studio.voice.female': 'Женский',
@@ -94,13 +89,11 @@ export const ru: Record<Key, string> = {
   'studio.voice.next': 'Музыка и субтитры',
   'studio.voice.listen': 'Слушать',
   'studio.voice.none': 'Нет голосов для этого языка',
-
   'studio.voices.search': 'Поиск голоса',
   'studio.voices.own': 'Ваш голос',
   'studio.voices.soon': 'Скоро',
   'studio.voices.ownDesc': 'Запишите свой голос, используйте его в видео и создайте уникальный личный бренд.',
   'studio.voices.count': 'Голосов: {n}',
-
   'studio.music.step': 'Шаг 5: Музыка и субтитры',
   'studio.music.heading': 'Настройте музыку и субтитры',
   'studio.music.desc': 'Выберите фоновую музыку и стиль субтитров для видео.',
@@ -120,7 +113,6 @@ export const ru: Record<Key, string> = {
   'studio.music.pos.center': 'По центру',
   'studio.music.pos.top': 'Вверху',
   'studio.music.next': 'Проверка',
-
   'studio.review.step': 'Последний шаг',
   'studio.review.format': 'Формат видео',
   'studio.review.style': 'Стиль',
@@ -139,7 +131,6 @@ export const ru: Record<Key, string> = {
   'studio.review.insufficient': 'Недостаточно кредитов',
   'studio.review.edit': 'Изменить',
   'studio.review.none': 'Не выбрано',
-
   'studio.progress.hint': 'Приложение можно закрыть, когда видео будет готово, придёт сообщение в Telegram',
   'studio.progress.script': 'Сценарий',
   'studio.progress.images': 'Изображения и стиль',
@@ -150,7 +141,6 @@ export const ru: Record<Key, string> = {
   'studio.progress.doing': 'В процессе...',
   'studio.progress.waiting': 'Ожидание',
   'studio.progress.home': 'На главную',
-
   'studio.result.ready': 'Видео готово',
   'studio.result.spent': 'Списано {n}',
   'studio.result.download': 'Скачать',
@@ -167,7 +157,6 @@ export const ru: Record<Key, string> = {
   'studio.result.openInsta': 'Открыть Instagram',
   'studio.result.edit': 'Изменить текст',
   'studio.result.watermark': 'Видео, оплаченные бонусными кредитами, получают небольшую метку',
-
   'studio.failed.desc': 'На нашей стороне произошёл сбой.',
   'studio.failed.refunded': '{n} кредитов возвращены на ваш баланс.',
   'studio.failed.state': 'Статус',
@@ -179,4 +168,6 @@ export const ru: Record<Key, string> = {
   'studio.failed.support': 'Написать в поддержку',
   'studio.failed.support24': 'Поддержка работает круглосуточно.',
   'studio.notFound': 'Проект не найден',
+  'studio.review.needScript': 'Перед созданием видео нужен сценарий',
+  'studio.review.toScript': 'Вернуться к сценарию',
 };

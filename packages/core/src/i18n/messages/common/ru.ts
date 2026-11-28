@@ -40,4 +40,7 @@ export const ru: Record<Key, string> = {
   'common.signInNeeded': 'Войдите, чтобы продолжить',
   'common.guest': 'Гость',
   'common.mainNav': 'Главное меню',
+  'common.aiBusy': 'ИИ сейчас занят, попробуйте чуть позже',
+  'common.pageNotFound': 'Страница не найдена',
+  'common.goHome': 'На главную',
 };

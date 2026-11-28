@@ -14,7 +14,6 @@ export const uzLatn = {
   'studio.progress.title': 'Videongiz tayyorlanmoqda',
   'studio.result.title': 'Instagram uchun tayyor',
   'studio.failed.title': 'Video chiqmadi',
-
   'studio.step.label': 'Video yaratish ({n}-qadam)',
   'studio.hub.idea': "G'oyadan",
   'studio.hub.ideaDesc': 'Bir-ikki gap yozing, qolganini Promtis qiladi',
@@ -31,7 +30,6 @@ export const uzLatn = {
   'studio.status.rendering': 'Tayyorlanmoqda',
   'studio.status.done': 'Tayyor',
   'studio.status.failed': 'Chiqmadi',
-
   'studio.idea.desc': "Mahsulotingiz, xizmatingiz yoki g'oyangiz haqida qisqacha yozing, qolganini sun'iy intellekt bajaradi.",
   'studio.idea.placeholder': "Masalan: Chilonzordagi lag'mon kafemizga yangi menyu qo'shildi, mijozlarni taklif qiling...",
   'studio.idea.language': 'Video tili',
@@ -46,7 +44,6 @@ export const uzLatn = {
   'studio.lang.ru': 'Русский язык',
   'studio.lang.en': 'English',
   'studio.lang.kk': 'Қазақша',
-
   'studio.script.step': 'Ssenariy tuzish',
   'studio.script.hook': 'Boshlanish (hook)',
   'studio.script.other': 'Boshqasini yozish',
@@ -66,7 +63,6 @@ export const uzLatn = {
   'studio.script.empty': "Ssenariy hali yo'q. G'oyani yozib, ssenariy yarating.",
   'studio.script.rerender': 'Qayta tayyorlash · {n} kredit',
   'studio.script.limit': 'Bugungi bepul limit tugadi',
-
   'studio.style.step': '3-qadam: Uslub',
   'studio.style.desc': 'Videoingiz uchun eng mos vizual uslubni belgilang.',
   'studio.style.all': 'Hammasi',
@@ -77,7 +73,6 @@ export const uzLatn = {
   'studio.cat.multik': 'Multik',
   'studio.cat.matnli': 'Matnli',
   'studio.cat.kino': 'Kino',
-
   'studio.voice.step': 'Ovoz sozlamalari',
   'studio.voice.desc': 'Videoingiz uchun eng mos ovozni tanlang.',
   'studio.voice.female': 'Ayol',
@@ -94,13 +89,11 @@ export const uzLatn = {
   'studio.voice.next': 'Musiqa va subtitr',
   'studio.voice.listen': 'Tinglash',
   'studio.voice.none': "Bu tilda ovoz yo'q",
-
   'studio.voices.search': 'Ovoz qidirish',
   'studio.voices.own': "O'z ovozingiz",
   'studio.voices.soon': 'Tez kunda',
   'studio.voices.ownDesc': 'Ovozingizni yozib, videoda ishlating va noyob shaxsiy brend yarating.',
   'studio.voices.count': '{n} ta ovoz',
-
   'studio.music.step': '5-qadam: Musiqa va subtitr',
   'studio.music.heading': 'Musiqa va subtitrni sozlang',
   'studio.music.desc': 'Videoingiz uchun fon musiqasi va subtitr uslubini tanlang.',
@@ -120,7 +113,6 @@ export const uzLatn = {
   'studio.music.pos.center': "O'rtada",
   'studio.music.pos.top': 'Tepada',
   'studio.music.next': "Ko'rib chiqish",
-
   'studio.review.step': 'Oxirgi bosqich',
   'studio.review.format': 'Video formati',
   'studio.review.style': 'Uslub',
@@ -139,7 +131,6 @@ export const uzLatn = {
   'studio.review.insufficient': 'Kreditingiz yetarli emas',
   'studio.review.edit': "O'zgartirish",
   'studio.review.none': 'Tanlanmagan',
-
   'studio.progress.hint': "Ilovani yopsangiz ham bo'ladi, tayyor bo'lganda Telegram'da xabar keladi",
   'studio.progress.script': 'Ssenariy',
   'studio.progress.images': 'Rasmlar va uslub',
@@ -150,7 +141,6 @@ export const uzLatn = {
   'studio.progress.doing': 'Jarayonda...',
   'studio.progress.waiting': 'Kutilmoqda',
   'studio.progress.home': 'Asosiy sahifaga qaytish',
-
   'studio.result.ready': 'Video tayyor',
   'studio.result.spent': '{n} yechildi',
   'studio.result.download': 'Yuklab olish',
@@ -167,7 +157,6 @@ export const uzLatn = {
   'studio.result.openInsta': "Instagram'ni ochish",
   'studio.result.edit': "Matnni o'zgartirish",
   'studio.result.watermark': 'Bonus kreditlar bilan yaratilgan video belgili bo‘ladi',
-
   'studio.failed.desc': "Bizning tomonda nosozlik bo'ldi.",
   'studio.failed.refunded': '{n} kredit balansingizga qaytarildi.',
   'studio.failed.state': 'Holat',
@@ -179,6 +168,8 @@ export const uzLatn = {
   'studio.failed.support': 'Yordamga yozish',
   'studio.failed.support24': "Savollar bo'yicha 24/7 qo'llab-quvvatlash xizmati ishlaydi.",
   'studio.notFound': 'Loyiha topilmadi',
+  'studio.review.needScript': 'Videoni yaratishdan oldin ssenariy kerak',
+  'studio.review.toScript': 'Ssenariyga qaytish',
 } as const;
 
 export type Key = keyof typeof uzLatn;

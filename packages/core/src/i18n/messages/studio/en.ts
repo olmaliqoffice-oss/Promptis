@@ -14,7 +14,6 @@ export const en: Record<Key, string> = {
   'studio.progress.title': 'Your video is being made',
   'studio.result.title': 'Ready for Instagram',
   'studio.failed.title': 'The video failed',
-
   'studio.step.label': 'Create video (step {n})',
   'studio.hub.idea': 'From an idea',
   'studio.hub.ideaDesc': 'Write a sentence or two, Promtis does the rest',
@@ -31,7 +30,6 @@ export const en: Record<Key, string> = {
   'studio.status.rendering': 'In progress',
   'studio.status.done': 'Ready',
   'studio.status.failed': 'Failed',
-
   'studio.idea.desc': 'Write briefly about your product, service or idea and the AI does the rest.',
   'studio.idea.placeholder': 'For example: our ramen cafe launched a new menu, invite customers...',
   'studio.idea.language': 'Video language',
@@ -46,7 +44,6 @@ export const en: Record<Key, string> = {
   'studio.lang.ru': 'Russian',
   'studio.lang.en': 'English',
   'studio.lang.kk': 'Kazakh',
-
   'studio.script.step': 'Script',
   'studio.script.hook': 'Opening (hook)',
   'studio.script.other': 'Write another',
@@ -66,7 +63,6 @@ export const en: Record<Key, string> = {
   'studio.script.empty': 'No script yet. Write your idea and generate one.',
   'studio.script.rerender': 'Re-render · {n} credits',
   'studio.script.limit': 'Free limit used up for today',
-
   'studio.style.step': 'Step 3: Style',
   'studio.style.desc': 'Pick the visual style that fits your video best.',
   'studio.style.all': 'All',
@@ -77,7 +73,6 @@ export const en: Record<Key, string> = {
   'studio.cat.multik': 'Cartoon',
   'studio.cat.matnli': 'Text',
   'studio.cat.kino': 'Cinema',
-
   'studio.voice.step': 'Voice settings',
   'studio.voice.desc': 'Choose the best voice for your video.',
   'studio.voice.female': 'Female',
@@ -94,13 +89,11 @@ export const en: Record<Key, string> = {
   'studio.voice.next': 'Music and subtitles',
   'studio.voice.listen': 'Listen',
   'studio.voice.none': 'No voices for this language',
-
   'studio.voices.search': 'Search voices',
   'studio.voices.own': 'Your own voice',
   'studio.voices.soon': 'Coming soon',
   'studio.voices.ownDesc': 'Record your voice, use it in videos and build a unique personal brand.',
   'studio.voices.count': '{n} voices',
-
   'studio.music.step': 'Step 5: Music and subtitles',
   'studio.music.heading': 'Set up music and subtitles',
   'studio.music.desc': 'Choose background music and a subtitle style for your video.',
@@ -120,7 +113,6 @@ export const en: Record<Key, string> = {
   'studio.music.pos.center': 'Center',
   'studio.music.pos.top': 'Top',
   'studio.music.next': 'Review',
-
   'studio.review.step': 'Final step',
   'studio.review.format': 'Video format',
   'studio.review.style': 'Style',
@@ -139,7 +131,6 @@ export const en: Record<Key, string> = {
   'studio.review.insufficient': 'Not enough credits',
   'studio.review.edit': 'Change',
   'studio.review.none': 'Not selected',
-
   'studio.progress.hint': 'You can close the app, we will message you in Telegram when it is ready',
   'studio.progress.script': 'Script',
   'studio.progress.images': 'Images and style',
@@ -150,7 +141,6 @@ export const en: Record<Key, string> = {
   'studio.progress.doing': 'In progress...',
   'studio.progress.waiting': 'Waiting',
   'studio.progress.home': 'Back to home',
-
   'studio.result.ready': 'Video ready',
   'studio.result.spent': '{n} spent',
   'studio.result.download': 'Download',
@@ -167,7 +157,6 @@ export const en: Record<Key, string> = {
   'studio.result.openInsta': 'Open Instagram',
   'studio.result.edit': 'Edit text',
   'studio.result.watermark': 'Videos paid with bonus credits carry a small mark',
-
   'studio.failed.desc': 'Something went wrong on our side.',
   'studio.failed.refunded': '{n} credits were returned to your balance.',
   'studio.failed.state': 'Status',
@@ -179,4 +168,6 @@ export const en: Record<Key, string> = {
   'studio.failed.support': 'Contact support',
   'studio.failed.support24': 'Support is available 24/7.',
   'studio.notFound': 'Project not found',
+  'studio.review.needScript': 'You need a script before creating the video',
+  'studio.review.toScript': 'Back to the script',
 };

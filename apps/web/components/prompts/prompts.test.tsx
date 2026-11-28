@@ -56,7 +56,7 @@ describe('PromptsBrowser', () => {
 });
 
 describe('BuyScreen', () => {
-  test('guest sees price and the confirm button (no crash without balance)', async () => {
+  test('guest is asked to sign in instead of seeing a doomed buy button (QA W-6)', async () => {
     vi.spyOn(global, 'fetch').mockResolvedValue(
       json({ id: 'p1', slug: null, title: 'Zargarlik', kind: 'open_paid', priceCredits: 40, me: null }),
     );
@@ -66,6 +66,7 @@ describe('BuyScreen', () => {
       </SessionProvider>,
     );
     await waitFor(() => expect(screen.getByText('Zargarlik')).toBeInTheDocument());
-    expect(screen.getByRole('button', { name: /Tasdiqlash va sotib olish/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Kirish' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Tasdiqlash va sotib olish/ })).not.toBeInTheDocument();
   });
 });

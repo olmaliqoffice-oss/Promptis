@@ -34,6 +34,19 @@ export function BuyScreen() {
   const d = detail.data;
   if (detail.loading) return <SkeletonList className="px-margin pt-4" />;
   if (!d) return <EmptyState icon="search_off" title={t('prompts.detail.notFound')} />;
+  if (session.status !== 'authed' && session.status !== 'loading')
+    return (
+      <EmptyState
+        icon="login"
+        title={t('common.signInNeeded')}
+        description={d.title}
+        action={
+          <Button icon="login" onClick={() => void session.loginDev().catch(() => {})}>
+            {t('common.signIn')}
+          </Button>
+        }
+      />
+    );
   const promptHref = href(locale, `/prompts/${d.slug ?? d.id}`);
   const balance = session.balance?.available ?? 0;
   const after = balance - d.priceCredits;

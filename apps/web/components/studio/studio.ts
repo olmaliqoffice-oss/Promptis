@@ -129,6 +129,9 @@ export function useProject() {
   return { id: projectId, project: api.data, loading: api.loading, error: api.error, reload: api.reload, mutate, patch, post, go };
 }
 
+/** The AI provider is down/overloaded (API maps it to 502 AI_UNAVAILABLE): show "AI busy", not a generic error. */
+export const isAiBusy = (e: unknown): boolean => e instanceof ApiError && (e.code === 'AI_UNAVAILABLE' || e.status === 502 || e.status === 503);
+
 export const errCode = (e: unknown): string | null => (e instanceof ApiError ? (e.code ?? String(e.status)) : null);
 
 /** Material-style spoken language option list. */

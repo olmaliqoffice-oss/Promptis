@@ -170,7 +170,7 @@ export function CreditsScreen() {
 
             <div className="flex items-center justify-between px-2 py-1">
               <span className="font-small text-small text-on-surface-variant">{t('wallet.credits.question')}</span>
-              <Link href={href(locale, '/help')} className="font-small-bold text-small-bold text-tertiary flex items-center gap-1">
+              <Link href={href(locale, '/help')} className="font-small-bold text-small-bold text-tertiary flex items-center gap-1 min-h-10">
                 {t('wallet.credits.help')} <Icon name="open_in_new" className="text-[16px]" />
               </Link>
             </div>

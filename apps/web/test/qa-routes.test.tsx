@@ -20,7 +20,7 @@ const placeholderRoutes = [
 
 describe('QA W-1: no route is an empty placeholder', () => {
   for (const r of placeholderRoutes) {
-    test.fails(`${r} is implemented`, () => {
+    test(`${r} is implemented`, () => {
       const src = readFileSync(join(appDir, r, 'page.tsx'), 'utf8');
       expect(src).not.toContain('PlaceholderPage');
     });
@@ -28,8 +28,10 @@ describe('QA W-1: no route is an empty placeholder', () => {
 });
 
 describe('QA W-4: short locale prefixes', () => {
-  test.fails('/uz is redirected to a real locale instead of /en/uz (404)', () => {
-    expect(redirectFor('/uz', null)).not.toBe('/en/uz');
+  test('/uz is redirected to uz-Latn instead of /en/uz (404)', () => {
+    expect(redirectFor('/uz', null)).toBe('/uz-Latn');
+    expect(redirectFor('/uz/prompts', 'en')).toBe('/uz-Latn/prompts');
+    expect(redirectFor('/UZ-cyrl/wallet', null)).toBe('/uz-Cyrl/wallet');
   });
   test('valid locale prefixes are left alone', () => {
     expect(redirectFor('/ru/wallet', null)).toBeNull();

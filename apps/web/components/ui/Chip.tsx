@@ -30,7 +30,7 @@ export function Chip({ selected = false, dot, icon, children, className, type = 
       type={type}
       aria-pressed={selected}
       className={cn(
-        'shrink-0 h-8 rounded-full flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform',
+        'shrink-0 h-10 rounded-full flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform',
         selected
           ? 'px-4 bg-on-secondary-fixed text-on-primary font-small-bold text-small'
           : 'px-3.5 bg-surface-container-lowest text-secondary hover:text-on-secondary-fixed font-body-medium text-small border border-[#eee8df]',

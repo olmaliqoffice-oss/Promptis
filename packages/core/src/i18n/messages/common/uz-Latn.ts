@@ -40,6 +40,9 @@ export const uzLatn = {
   'common.signInNeeded': 'Davom etish uchun tizimga kiring',
   'common.guest': 'Mehmon',
   'common.mainNav': 'Asosiy menyu',
+  'common.aiBusy': "AI hozir band, birozdan keyin qayta urinib ko'ring",
+  'common.pageNotFound': 'Sahifa topilmadi',
+  'common.goHome': 'Bosh sahifaga',
 } as const;
 
 export type Key = keyof typeof uzLatn;
