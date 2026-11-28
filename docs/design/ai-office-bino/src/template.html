@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Promtis HQ — 3 qavatli AI ofis binosi</title>
+<style>
+:root{--bg:#0e1117;--panel:#151a23;--line:#262d3a;--txt:#e9edf4;--dim:#98a3b5;--brand:#7C5CFF;--ok:#1FBF95;}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#0b0e14;border-bottom:1px solid var(--line);flex:0 0 auto;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.3px;font-size:16px}
+.logo b{color:var(--brand)}
+.sub{color:var(--dim);font-size:12px}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+#tabs{margin-left:auto}
+header button{background:#1a202b;color:var(--txt);border:1px solid var(--line);padding:7px 12px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+header button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#looks button.on{background:#FFD50A;border-color:#FFD50A;color:#1a1500}
+main{flex:1 1 auto;display:flex;min-height:0}
+#stage{position:relative;flex:1 1 auto;min-width:0;background:#222}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:rgba(14,17,23,.82);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--c);border-radius:8px;padding:3px 8px 4px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35);will-change:transform}
+.tag b{display:block;font-size:12px;color:#fff}
+.tag i{display:block;font-style:normal;font-size:11px;color:#c9d2e0}
+.tag u{display:none;text-decoration:none;font-weight:700;font-size:11px;color:#fff}
+.tag.sel{box-shadow:0 0 0 2px var(--c),0 2px 14px rgba(0,0,0,.5)}
+.fl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:rgba(14,17,23,.86);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.16);border-left:5px solid var(--c);border-radius:10px;padding:6px 12px;white-space:nowrap;color:#fff;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.35);will-change:transform;transition:background .15s}
+.fl b{font-weight:800}.fl span{color:#c9d2e0}
+.fl.hv{background:var(--c);color:#111}.fl.hv span{color:#111}
+#bubble{display:none;position:absolute;left:0;top:0;pointer-events:none;background:#fff;color:#14171d;border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:600;line-height:1.35;box-shadow:0 8px 28px rgba(0,0,0,.4);border:2px solid #FFD50A;will-change:transform;margin-top:-8px}
+#bubble:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #FFD50A;border-bottom:2px solid #FFD50A;transform:translateX(-50%) rotate(45deg)}
+#hud{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none;max-width:calc(100% - 24px)}
+#hud>*{pointer-events:auto}
+#home{display:none;background:rgba(21,26,35,.92);color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+#floorinfo{display:none;position:absolute;left:12px;top:12px;background:rgba(14,17,23,.86);border:1px solid var(--line);border-left:5px solid #7C5CFF;border-radius:10px;padding:7px 14px;font-weight:700;pointer-events:none}
+#acard{display:none;background:rgba(21,26,35,.94);border:1px solid var(--line);border-left:5px solid var(--c,#7C5CFF);border-radius:12px;padding:10px 14px;min-width:230px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+#acard h4{font-size:15px}#acard .r{color:var(--dim);font-size:12px;margin-bottom:6px}
+#acard dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px}#acard dt{color:var(--dim)}#acard dd{max-width:230px}
+#load{position:absolute;inset:0;z-index:5;background:#0e1117;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+#load .bar{width:min(320px,70%);height:6px;background:#222a38;border-radius:4px;overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7C5CFF,#2E8CFE);transition:width .2s}
+#fail{display:none;position:absolute;inset:0;z-index:6;background:#0e1117;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:16px}
+aside{flex:0 0 350px;width:350px;background:var(--panel);border-left:1px solid var(--line);padding:12px;overflow:auto;display:flex;flex-direction:column;gap:11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#1c2330;border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600}
+.chip em{font-style:normal;color:var(--ok)}
+.chip.k em{color:#FFD50A}
+aside h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim)}
+#sums{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px}
+#sums li{background:#1b2230;border:1px solid var(--line);border-left:4px solid #FFD50A;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#e4e9f2}
+#sums time{display:block;color:var(--dim);font-size:11px;margin-bottom:2px}
+#sums p{line-height:1.38}#sums li.empty{border-left-color:var(--line);color:var(--dim)}
+#cards{display:flex;flex-direction:column;gap:8px}
+.pc{background:#1b2230;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px}
+.pc .t{font-weight:600;font-size:13px}.pc .m{color:var(--dim);font-size:12px;margin:2px 0 6px}
+.pc .b{display:flex;gap:6px}
+.pc button{flex:1;border:0;border-radius:8px;padding:6px;font:inherit;font-weight:700;cursor:pointer}
+.ok{background:var(--ok);color:#04251c}.no{background:#2a303c;color:#ffb4ab}
+.empty{color:var(--dim);font-size:13px;padding:6px 0}
+#feed{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+#feed li{font-size:12.5px;color:#cdd5e2;display:flex;gap:8px;animation:fi .5s}#feed time{color:var(--dim);flex:0 0 40px}
+@keyframes fi{from{opacity:0;transform:translateY(-4px)}}
+#ptoggle{display:none}
+footer{flex:0 0 auto;padding:5px 14px;font-size:11px;color:#6f7a8d;background:#0b0e14;border-top:1px solid var(--line)}
+pre#err{display:none}
+pre#err.show{display:block;position:fixed;left:0;bottom:0;z-index:99;background:#300;color:#fcc;font-size:11px;padding:4px;max-width:100%;white-space:pre-wrap}
+@media(max-width:820px){
+ html,body{overflow:auto;height:auto}
+ #app{height:auto;min-height:100%}
+ main{flex-direction:column}
+ #stage{flex:none;height:60vh;min-height:360px}
+ aside{flex:none;width:auto;border-left:0;border-top:1px solid var(--line)}
+ header{padding:6px 10px;gap:6px}.sub{display:none}
+ #tabs{margin-left:0;width:100%;flex-wrap:nowrap}#tabs button{flex:1;min-width:0;padding:6px 3px;font-size:12px;white-space:nowrap}
+ #looks{width:100%;flex-wrap:nowrap}#looks button{flex:1;min-width:0;padding:6px 3px;font-size:12px}
+ .tag{padding:2px 6px}.tag b{font-size:11px}.tag i{font-size:10px}
+ #ptoggle{display:block;width:100%;background:#1a202b;color:var(--txt);border:1px solid var(--line);padding:8px;font:inherit;font-weight:600;cursor:pointer;border-radius:0}
+ body.pclosed aside{display:none}
+ .fl{padding:4px 8px;font-size:11px}
+}
+@media(max-width:600px){.tag b{display:none}.tag u{display:block}.tag{padding:2px 6px}.tag i{display:none}#tabs button{padding:6px 2px}.fl span{display:none}#bubble{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="logo"><b>Promtis</b> HQ</div><div class="sub">Sun'iy intellekt xodimlari binosi</div>
+ <div class="grp" id="tabs">
+  <button data-v="bino" class="on">Bino</button><button data-v="0">1-qavat</button><button data-v="1">2-qavat</button><button data-v="2">3-qavat</button>
+ </div>
+ <div class="grp" id="looks"><button data-l="day" class="on">Kun</button><button data-l="night">Tun</button></div>
+</header>
+<main>
+ <div id="stage">
+  <canvas id="cv" tabindex="0"></canvas>
+  <div id="tags"><div id="bubble"></div></div>
+  <div id="floorinfo"></div>
+  <div id="hud">
+   <div id="acard"><h4 id="an"></h4><div class="r" id="ar"></div><dl><dt>Holat</dt><dd id="as"></dd><dt>Vazifa</dt><dd id="at"></dd><dt>Bugun</dt><dd id="ac"></dd></dl></div>
+   <button id="home">Binoga qaytish</button>
+  </div>
+  <div id="load"><div style="font-weight:700;font-size:18px"><b style="color:#7C5CFF">Promtis</b> HQ</div><div class="bar"><i id="lbar"></i></div><div id="ltxt" style="color:#98a3b5">Bino yuklanmoqda… 0%</div></div>
+  <div id="fail">Brauzeringizda WebGL ishlamayapti, shu sababli 3D binoni ko'rsata olmayman. Iltimos, Chrome, Safari yoki Edge'ning yangi versiyasida oching.</div>
+ </div>
+ <button id="ptoggle">Panelni yopish ▴</button>
+ <aside>
+  <div class="chips"><span class="chip">Bugun: <em id="kRev">0 so'm</em></span><span class="chip">Marja: <em id="kMar">68%</em></span><span class="chip k">Kotibda: <em id="kTray">0</em> ta natija</span><span class="chip"><em id="kAct">14</em> agent</span></div>
+  <h3>Kotib xulosasi</h3>
+  <ul id="sums"></ul>
+  <h3>Tasdiq kutmoqda (<span id="pn">0</span>)<span id="pn2" style="display:none"></span></h3>
+  <div id="cards"></div>
+  <h3>Jonli tasma</h3>
+  <ul id="feed"></ul>
+ </aside>
+</main>
+<footer>3D resurslar: Quaternius, Poly Haven (CC0)</footer>
+</div>
+<pre id="err"></pre>
+<script>window.onerror=function(m,s,l,c){var e=document.getElementById('err');if(/showerr/.test(location.search))e.className='show';e.textContent+=m+' @'+(s||'').split('/').pop()+':'+l+':'+c+'\n';};window.addEventListener('unhandledrejection',function(ev){document.getElementById('err').textContent+='REJ '+(ev.reason&&ev.reason.stack||ev.reason)+'\n';});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>
