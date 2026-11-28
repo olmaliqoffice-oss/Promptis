@@ -34,6 +34,13 @@
 
 ## Yozuvlar
 
+### 2026-11-29 — AI agentlar ofisi: professional namunalar tadqiqoti va kontsept
+- **Nima qilindi:** asoschi piksel ofislarni rad etdi. Shundan keyin GitHub va internetda professional "AI agentlar ofisi" yechimlari o'rganildi. 10 tasi haqiqiy skrinshotlari bilan tanlandi: Claw3D, The Delegation, OpenClaw Office, Mission Control, Vibe Kanban, n8n, Langfuse, AutoGen Studio, SquadCue, Agent Fleet. Promtis uchun kontsept chizildi: logodagi 5 rangli shox 5 xonaga aylanadi, markazda asoschi stoli turadi, AI xodimlar vazifa kartochkalarini tasdiqlashga olib keladi. Bundan tashqari: o'ngda boshqaruv paneli, pastda kanban, kun va tun yorug'ligi.
+- **Sahifa:** https://claude.ai/artifact/4F67DVPYRXWAWYfKYzaXv1 (manba: `docs/design/ai-office/`).
+- **Parallel:** web QA hisoboti keldi (`docs/qa/2026-11-29-web.md`). Unda 0 ta P0 va 2 ta P1 bor: profil va muallif sahifalari skelet bo'lib qolgan, ssenariy endpointi 500 qaytaradi.
+- **Skillar:** tadqiqot (web qidiruv + agent), design (sahifa).
+- **Keyingi qadam:** asoschi ofis uslubini tanlaydi (yorug' "Promtis qog'oz" yoki qorong'i boshqaruv markazi). Backend QA hisobotini kutish, P1 xatolarni tuzatish.
+
 ### 2026-11-29 — ROADMAP 5 kunlik ishga tushirishga o'zgartirildi
 - **Asoschi qarori:** ishga tushirish 5 kunda (29-noyabr → 3-dekabr). Ishga tushirish = Telegram bot orqali ochiq "soft launch", to'lov Telegram Stars.
 - **Reja:**

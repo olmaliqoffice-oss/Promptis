@@ -1,0 +1,122 @@
+[
+ {
+  "rank": 1,
+  "name": "Claw3D",
+  "url": "https://github.com/iamlukethedev/Claw3D",
+  "style": "Isometric low-poly 3D office",
+  "stack": "Next.js, Three.js, React Three Fiber, Drei",
+  "license": "MIT",
+  "stars": "~1.3k (unverified)",
+  "look": "Voxel-style agents at desks and lounges in a dark-HUD isometric HQ with side panels for playbooks/inbox. Most premium and complete office metaphor.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\01-claw3d.png",
+  "image_source_url": "https://raw.githubusercontent.com/iamlukethedev/Claw3D/main/assets/branding/claw3d-hero.png"
+ },
+ {
+  "rank": 2,
+  "name": "The Delegation (agents-home)",
+  "url": "https://github.com/Litas-dev/agents-home",
+  "style": "Soft 3D diorama + kanban + logs",
+  "stack": "React, R3F, React Flow, Zustand",
+  "license": "unverified",
+  "stars": "small",
+  "look": "Clean white 3D office with glossy claymorphic agents, task kanban, token costs and technical logs in a light editorial UI.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\08-agents-home.jpg",
+  "image_source_url": "https://raw.githubusercontent.com/Litas-dev/agents-home/main/public/images/the-delegation-UI.jpg"
+ },
+ {
+  "rank": 3,
+  "name": "OpenClaw Office",
+  "url": "https://github.com/WW-AI-Lab/openclaw-office",
+  "style": "2D top-down floor plan (SVG), optional 3D",
+  "stack": "React, SVG/R3F, Zustand",
+  "license": "unverified",
+  "stars": "~505",
+  "look": "Light clean floor plan with desk/meeting/lounge zones, avatar agents, live stats and event timeline sidebar.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\02-openclaw-office.png",
+  "image_source_url": "https://raw.githubusercontent.com/WW-AI-Lab/openclaw-office/main/assets/office.png"
+ },
+ {
+  "rank": 4,
+  "name": "Mission Control (builderz-labs)",
+  "url": "https://github.com/builderz-labs/mission-control",
+  "style": "Dark command-center dashboard",
+  "stack": "Next.js, SQLite",
+  "license": "MIT",
+  "stars": "~5.6k (unverified)",
+  "look": "Dark premium dashboard: fleet status, task pipeline, activity feed, cost tracking.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\03-mission-control.png",
+  "image_source_url": "https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/mission-control-overview.png"
+ },
+ {
+  "rank": 5,
+  "name": "Vibe Kanban",
+  "url": "https://github.com/BloopAI/vibe-kanban",
+  "style": "Linear-style kanban with agent workspace",
+  "stack": "Rust, React/TS",
+  "license": "Apache-2.0 (verify)",
+  "stars": "~21k",
+  "look": "Kanban where coding agents take issues; side panel shows live agent session.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\04-vibe-kanban.png",
+  "image_source_url": "https://raw.githubusercontent.com/BloopAI/vibe-kanban/main/packages/public/vibe-kanban-screenshot-overview.png"
+ },
+ {
+  "rank": 6,
+  "name": "n8n",
+  "url": "https://github.com/n8n-io/n8n",
+  "style": "Node-graph orchestration canvas",
+  "stack": "Vue, TypeScript",
+  "license": "Sustainable Use (fair-code)",
+  "stars": "100k+",
+  "look": "Polished node canvas with agent/tool sub-nodes; gold standard for workflow UI.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\10-n8n.png",
+  "image_source_url": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png"
+ },
+ {
+  "rank": 7,
+  "name": "Langfuse",
+  "url": "https://github.com/langfuse/langfuse",
+  "style": "Agent observability / trace tree",
+  "stack": "Next.js, ClickHouse",
+  "license": "MIT",
+  "stars": "20k+",
+  "look": "Editorial light UI with trace tree, latency and cost per step.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\05-langfuse.png",
+  "image_source_url": "https://raw.githubusercontent.com/langfuse/langfuse/main/.github/readme-banner.png"
+ },
+ {
+  "rank": 8,
+  "name": "AutoGen Studio",
+  "url": "https://github.com/microsoft/autogen",
+  "style": "React Flow team builder",
+  "stack": "React Flow, Gatsby, Python",
+  "license": "MIT / CC-BY-4.0",
+  "stars": "50k+ (autogen)",
+  "look": "Light team builder with node graph of agents, models, tools.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\11-autogen-studio.png",
+  "image_source_url": "https://media.githubusercontent.com/media/microsoft/autogen/refs/heads/main/python/packages/autogen-studio/docs/ags_screen.png"
+ },
+ {
+  "rank": 9,
+  "name": "SquadCue",
+  "url": "https://github.com/hsienchuc/agentdeck",
+  "style": "Dark mission-control canvas",
+  "stack": "JS, local-first",
+  "license": "unverified",
+  "stars": "small",
+  "look": "Dark workflow canvas with approval nodes; tabs for Ops/Employees/Projects. Rough but relevant.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\09-squadcue.png",
+  "image_source_url": "https://raw.githubusercontent.com/hsienchuc/squadcue/master/docs/img/cockpit-canvas.png"
+ },
+ {
+  "rank": 10,
+  "name": "Agent Fleet (FleetQ)",
+  "url": "https://github.com/escapeboy/agent-fleet-o",
+  "style": "Admin dashboard",
+  "stack": "Laravel",
+  "license": "unverified",
+  "stars": "small",
+  "look": "Standard KPI admin dashboard with active runs and approvals; clean but generic.",
+  "image_file": "C:\\Users\\admin\\AppData\\Local\\Temp\\claude\\0e2f04b1d7c6f409\\4f3dd554-2836-40d7-a6f2-e8c18186f7c0\\scratchpad\\office\\12-agentfleet.png",
+  "image_source_url": "https://raw.githubusercontent.com/escapeboy/agent-fleet-o/main/screenshots/qa-dashboard.png"
+ }
+]

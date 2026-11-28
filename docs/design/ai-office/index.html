@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promtis AI ofis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design proposal for the founder, calm and exact
+   IDEA the Promtis logo as a building: one stem, five coloured branches = five rooms around the founder's desk
+   PICTURE an isometric diorama of "Promtis HQ" with agents and task cards travelling to the founder for approval
+   COLOUR Promtis warm paper, ink, sunflower yellow; logo branch colours only as room tints
+   TYPE Plus Jakarta Sans (the app's own face)
+   LAYOUT title + verdict across the top, diorama full width beneath; then 10 real screenshots in two columns, table, plan */
+:root{color-scheme:light dark;--bg:light-dark(#FBF7F0,#17130f);--card:light-dark(#ffffff,#221c16);--ink:light-dark(#1F1B16,#f4efe6);--muted:light-dark(#6F675C,#b3a999);--line:light-dark(#ECE6DB,#3a3128);--sun:#FFD50A;--coral:#FE5A35;--violet:#7C5CFF;--blue:#2E8CFE;--mint:#1FBF95}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:17px;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.verdict b{display:block;font-size:15px;margin-bottom:4px}
+.fig{position:relative;height:clamp(360px,46vw,560px);margin-top:22px;border-radius:24px;background:linear-gradient(180deg,light-dark(#f3ece0,#1f1913),light-dark(#efe5d4,#1a150f));overflow:hidden;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Plus Jakarta Sans",sans-serif;paint-order:stroke;stroke:light-dark(#fff,#1a150f);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;color:var(--muted);font-size:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.shot{background:light-dark(#efe9df,#120f0c);border-bottom:1px solid var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rank{font-weight:800;font-size:15px;color:var(--muted);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:light-dark(#f4efe6,#2c241c);color:var(--ink);white-space:nowrap}
+.take{font-size:15px;border-left:3px solid var(--sun);padding-left:10px}
+.card a{color:var(--blue);font-weight:600;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+.card a:hover{text-decoration:underline}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td.y{color:var(--mint);font-weight:700}td.n{color:var(--muted)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step .w{font-weight:800;color:var(--muted);font-size:14px}
+.step ul{margin:8px 0 0;padding-left:18px}
+.borrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:14px;padding:0;list-style:none}
+.borrow li{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ask{margin-top:22px;background:var(--sun);color:#1F1B16;border-radius:20px;padding:20px 22px}
+.ask p{max-width:none;margin:0}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid,.borrow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);color:var(--muted)}}
+@media(prefers-reduced-motion:reduce){.mv{display:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Promtis AI ofisi: piksel emas, brendimizdan qurilgan yorug' 3D bosh qarorgoh</h1>
+      <p class="lead">GitHub'dagi eng professional 10 ta "AI agentlar ofisi" o'rganildi. Pastda ularning haqiqiy skrinshotlari. Tepada esa Promtis uchun taklifim: logodagi besh rangli shox besh xonaga aylanadi, AI xodimlar vazifa kartochkalarini sizning stolingizga tasdiqlashga olib keladi.</p>
+    </div>
+    <div class="verdict">
+      <b>Xulosa</b>
+      <p>Haqiqiy premium 3D ofis kam: eng kuchlisi Claw3D (qorong'i, voksel). Biz The Delegation'ning yorug', toza 3D uslubini, Mission Control'ning boshqaruv paneli va Vibe Kanban'ning vazifa doskasini birlashtirib, Promtis ranglarida o'zimiznikini quramiz.</p>
+    </div>
+  </div>
+  <div class="fig" id="hq" role="img" aria-label="Promtis bosh qarorgohining izometrik chizmasi: besh xona va markazda asoschi stoli"></div>
+  <div class="legend">
+    <span><i style="background:var(--blue)"></i>Moderatsiya: Nazoratchi</span>
+    <span><i style="background:var(--mint)"></i>Yordam: Operator</span>
+    <span><i style="background:var(--coral)"></i>Kontent va studiya: Muharrir</span>
+    <span><i style="background:var(--violet)"></i>Marketing: Marketolog</span>
+    <span><i style="background:var(--sun)"></i>Moliya: Tahlilchi</span>
+    <span><i style="background:var(--ink)"></i>Markazda: sizning stolingiz (tasdiqlash)</span>
+  </div>
+  <p class="note">Chizma taklif kontsepti; haqiqiy ofis React Three Fiber'da yumshoq yorug'lik va soyalar bilan quriladi.</p>
+</div></section>
+
+<section class="band" style="background:light-dark(#f4ede1,#1c1611)"><div class="wrap">
+  <h2>Bozorda nima bor: 10 ta eng professional namuna</h2>
+  <p class="lead">Har birining haqiqiy skrinshoti, uslubi va bizga undan nimani olish mumkinligi. Tartib: premium ko'rinish va bizga mosligi bo'yicha.</p>
+  <div class="grid" id="cards"></div>
+  <p class="note">Yulduzlar soni va ba'zi litsenziyalar taxminiy (GitHub API cheklovi sababli tekshirilmagan). Claw3D va Mission Control: MIT tasdiqlangan. Skrinshotlar loyihalarning README va saytlaridan.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Qaysi biri nimaga yaraydi</h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Loyiha</th><th>Ko'rinish</th><th>3D</th><th>Jonli holat</th><th>Tasdiqlash oqimi</th><th>Xarajat ko'rinadi</th></tr></thead>
+    <tbody id="tbl"></tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="band" style="background:light-dark(#f4ede1,#1c1611)"><div class="wrap">
+  <h2>Taklif: Promtis bosh qarorgohi qanday ishlaydi</h2>
+  <p class="lead">Ofis chiroyli rasm emas: har bir agent haqiqiy ishni bajaradi va ofis uning bazadagi holatini ko'rsatadi.</p>
+  <ul class="borrow">
+    <li><b>Yorug' 3D sahna.</b> The Delegation kabi toza, yumshoq soyali; lekin oq emas, Promtis qog'oz rangi va logo ranglaridagi xonalar.</li>
+    <li><b>Vazifa = qog'oz kartochka.</b> Agent kartochkani qo'lida olib yuradi; tasdiq kerak bo'lsa, sizning stolingizga qo'yadi va sariq chiroq yonadi.</li>
+    <li><b>O'ngda boshqaruv paneli.</b> Mission Control kabi: bugungi daromad, AI xarajati, marja, kutayotgan tasdiqlar, xatolar.</li>
+    <li><b>Pastda vazifa doskasi.</b> Vibe Kanban kabi: Navbatda, Ishlanmoqda, Tasdiq kutmoqda, Tayyor.</li>
+    <li><b>Agentni bossangiz.</b> Uning hozirgi ishi, tarixi, sarflagan puli va Tasdiqlash yoki Rad etish tugmalari.</li>
+    <li><b>Kun va tun.</b> Ofis yorug'ligi Toshkent vaqtiga mos; daromad tushganda Moliya xonasiga sariq tanga tushadi.</li>
+    <li><b>Xavfsizlik.</b> Pul, bloklash va reklama chop etish faqat sizning tasdig'ingiz bilan; agentlar o'zini isbotlagan sari erkinlik oshadi.</li>
+    <li><b>Telefonda ham.</b> Kichik ekranda 3D sahna yuqorida, tasdiqlar ro'yxati pastda; Telegram'ga "tasdiq kerak" xabari keladi.</li>
+  </ul>
+  <div class="plan">
+    <div class="step"><div class="w">1-bosqich · ishga tushirishgacha</div><h3>Oddiy admin yadro</h3><ul><li>Jadvallar: foydalanuvchilar, to'lovlar, moderatsiya, katalog</li><li>Ofis keyin shu ma'lumotdan o'qiydi</li></ul></div>
+    <div class="step"><div class="w">2-bosqich · ~1 hafta</div><h3>Agentlar ishlaydi</h3><ul><li>3 agent: Nazoratchi, Operator, Tahlilchi</li><li>Vazifalar, holatlar, xarajat, tasdiqlash</li></ul></div>
+    <div class="step"><div class="w">3-bosqich · ~1–2 hafta</div><h3>3D ofis</h3><ul><li>React Three Fiber sahna, 6 xona</li><li>Qolgan agentlar: Muharrir, Marketolog, Muhandis</li></ul></div>
+  </div>
+  <div class="ask"><p><b>Sizdan bitta qaror:</b> ofis uslubi yorug' "Promtis qog'oz" (tavsiyam, ilova bilan bir xil) bo'lsinmi, yoki Claw3D kabi qorong'i "boshqaruv markazi" uslubimi?</p></div>
+  <p class="note">Google Stitch 3D sahna yasay olmaydi; u ofis atrofidagi panellar (agent kartochkasi, tasdiqlash oynasi, hisobotlar) uchun ishlatiladi.</p>
+</div></section>
+
+<script>
+{
+const items=[
+ {n:'Claw3D',u:'https://github.com/iamlukethedev/Claw3D',img:'img/01-claw3d.png',st:'Izometrik 3D ofis, qorong\'i panel',tags:['3D','Next.js + R3F','MIT','~1.3k ★'],take:'Eng to\'liq ofis metaforasi: stollar, ismlar, o\'ng tomonda rejalashtirilgan ishlar. Biz bilan bir xil texnologiya.',t3:1,live:1,ap:0,cost:0},
+ {n:'The Delegation (agents-home)',u:'https://github.com/Litas-dev/agents-home',img:'img/08-agents-home.jpg',st:'Yorug\' 3D, yumshoq personajlar',tags:['3D','React + R3F','kichik loyiha'],take:'Eng zamonaviy ko\'rinish: oq sahna, rangli personajlar, pastda kanban, o\'ngda token xarajati.',t3:1,live:1,ap:1,cost:1},
+ {n:'OpenClaw Office',u:'https://github.com/WW-AI-Lab/openclaw-office',img:'img/02-openclaw-office.png',st:'Yorug\' 2D reja, zonalar',tags:['2D','React','~505 ★'],take:'Ish, uchrashuv va dam olish zonalari; o\'ngda hodisalar tasmasi va statistika.',t3:0,live:1,ap:0,cost:1},
+ {n:'Mission Control',u:'https://github.com/builderz-labs/mission-control',img:'img/03-mission-control.png',st:'Qorong\'i boshqaruv markazi',tags:['Panel','Next.js','MIT','~5.6k ★'],take:'Ko\'rib chiqish kutayotgan vazifalar, vazifa quvuri va xarajat bitta ekranda. Paneli uchun eng yaxshi namuna.',t3:0,live:1,ap:1,cost:1},
+ {n:'Vibe Kanban',u:'https://github.com/BloopAI/vibe-kanban',img:'img/04-vibe-kanban.png',st:'Linear uslubidagi doska',tags:['Kanban','Rust + React','~21k ★'],take:'Agentlar jamoa a\'zosi kabi vazifa oladi; yonda agentning jonli ishi ko\'rinadi.',t3:0,live:1,ap:1,cost:0},
+ {n:'n8n',u:'https://github.com/n8n-io/n8n',img:'img/10-n8n.png',st:'Tugunli oqim kanvasi',tags:['Kanvas','Vue','fair-code','100k+ ★'],take:'Jarayonlarni bloklar bilan ko\'rsatishning oltin standarti; agent qaysi qadamda ekani aniq.',t3:0,live:1,ap:0,cost:0},
+ {n:'Langfuse',u:'https://github.com/langfuse/langfuse',img:'img/05-langfuse.png',st:'Yorug\' kuzatuv (trace)',tags:['Kuzatuv','Next.js','MIT','20k+ ★'],take:'Har AI chaqiruvining vaqti va narxi qadam-baqadam. Agent nima qilganini tekshirish uchun.',t3:0,live:1,ap:0,cost:1},
+ {n:'AutoGen Studio',u:'https://github.com/microsoft/autogen',img:'img/11-autogen-studio.png',st:'Jamoa yig\'uvchi kanvas',tags:['Kanvas','React Flow','MIT','Microsoft'],take:'Agent, model va asboblarni sudrab jamoa yig\'ish. Agentlarni sozlash sahifasi uchun g\'oya.',t3:0,live:0,ap:0,cost:0},
+ {n:'SquadCue',u:'https://github.com/hsienchuc/agentdeck',img:'img/09-squadcue.png',st:'Qorong\'i kanvas, tasdiq bloklari',tags:['Kanvas','JS','kichik loyiha'],take:'"Inson tasdig\'i" bloki va Telegram\'ga xabar: bizning tasdiqlash oqimiga yaqin.',t3:0,live:1,ap:1,cost:0},
+ {n:'Agent Fleet',u:'https://github.com/escapeboy/agent-fleet-o',img:'img/12-agentfleet.png',st:'Klassik admin panel',tags:['Panel','Laravel','kichik loyiha'],take:'Oddiy, lekin tartibli: faol ishlar, muvaffaqiyat foizi, kutayotgan tasdiqlar, audit jurnali.',t3:0,live:1,ap:1,cost:1}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cards').innerHTML=items.map((it,i)=>`<article class="card"><div class="shot"><img src="${esc(it.img)}" alt="${esc(it.n)} skrinshoti" loading="lazy"></div><div class="body"><div class="row"><h3>${esc(it.n)}</h3><span class="rank">${i+1}-o'rin</span></div><div class="tags">${it.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><p style="margin:0;color:var(--muted)">${esc(it.st)}</p><p class="take" style="margin:0">${esc(it.take)}</p><a href="${esc(it.u)}">${esc(it.u.replace('https://',''))}</a></div></article>`).join('');
+const yn=v=>v?'<td class="y" data-l="">Ha</td>':'<td class="n" data-l="">Yo\'q</td>';
+document.getElementById('tbl').innerHTML=items.map(it=>`<tr><td data-l="Loyiha"><b>${esc(it.n)}</b></td><td data-l="Ko'rinish">${esc(it.st)}</td>${[it.t3,it.live,it.ap,it.cost].map(yn).join('')}</tr>`).join('');
+const heads=["3D","Jonli holat","Tasdiqlash oqimi","Xarajat ko'rinadi"];
+document.querySelectorAll('#tbl tr').forEach(tr=>{const c=tr.querySelectorAll('td');for(let k=0;k<4;k++)c[k+2].dataset.l=heads[k];});
+
+const box=document.getElementById('hq');
+const rooms=[
+ {x:0,y:0,c:'#2E8CFE',name:'Moderatsiya'},
+ {x:4,y:0,c:'#1FBF95',name:'Yordam'},
+ {x:8,y:0,c:'#FE5A35',name:'Kontent'},
+ {x:0,y:4.4,c:'#7C5CFF',name:'Marketing'},
+ {x:8,y:4.4,c:'#FFD50A',name:'Moliya'}
+];
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight;
+  const s=Math.min(W/19,H/12.5);
+  const ox=W/2-s*0.6, oy=H*0.14;
+  const P=(x,y,z=0)=>[ox+(x-y)*s*0.866,oy+(x+y)*s*0.5-z*s];
+  const pt=a=>a.map(p=>p.join(',')).join(' ');
+  const quad=(x,y,w,d,z)=>[P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)];
+  const box3=(x,y,w,d,h,top,left,right)=>{
+    const t=quad(x,y,w,d,h);
+    const l=[P(x,y+d,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x,y+d,h)];
+    const r=[P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)];
+    return `<polygon points="${pt(l)}" fill="${left}"/><polygon points="${pt(r)}" fill="${right}"/><polygon points="${pt(t)}" fill="${top}"/>`;
+  };
+  const mix=(c,a)=>`color-mix(in srgb, ${c} ${a}%, #fbf7f0)`;
+  const dark=(c,a)=>`color-mix(in srgb, ${c} ${a}%, #1F1B16)`;
+  let g='', labels='';
+  g+=`<polygon points="${pt(quad(-0.6,-0.6,13.2,9.6,0))}" fill="#fffaf2" stroke="#e4dacb"/>`;
+  g+=box3(-0.6,-0.6,13.2,0.3,0.9,'#efe6d6','#e2d6c2','#d8cab3');
+  g+=box3(-0.6,-0.6,0.3,9.6,0.9,'#efe6d6','#e2d6c2','#d8cab3');
+  const agent=(x,y,c)=>{
+    const [cx,cy]=P(x,y,0);
+    return `<ellipse cx="${cx}" cy="${cy}" rx="${s*0.42}" ry="${s*0.2}" fill="rgba(31,27,22,.16)"/>
+      <rect x="${cx-s*0.26}" y="${cy-s*1.05}" width="${s*0.52}" height="${s*0.8}" rx="${s*0.26}" fill="${c}"/>
+      <circle cx="${cx}" cy="${cy-s*1.32}" r="${s*0.28}" fill="#fdf1e4" stroke="${c}" stroke-width="${s*0.07}"/>`;
+  };
+  rooms.forEach(r=>{
+    g+=`<polygon points="${pt(quad(r.x,r.y,3.6,3.6,0.02))}" fill="${mix(r.c,22)}"/>`;
+    g+=box3(r.x,r.y,3.6,0.18,0.7,mix(r.c,45),mix(r.c,60),mix(r.c,70));
+    g+=box3(r.x+0.9,r.y+1.1,1.8,0.9,0.42,'#ffffff','#e9e1d4','#ddd2c1');
+    g+=box3(r.x+1.5,r.y+1.2,0.7,0.12,0.75,'#2b2620','#1F1B16','#3a332b');
+    g+=agent(r.x+1.8,r.y+2.6,r.c);
+    const [lx,ly]=P(r.x+0.3,r.y+3.4,0);
+    labels+=`<text x="${lx}" y="${ly+s*0.55}" font-size="${Math.max(12,s*0.42)}" font-weight="700" fill="${dark(r.c,70)}">${r.name}</text>`;
+  });
+  g+=`<polygon points="${pt(quad(4,4.4,3.6,3.6,0.02))}" fill="#fff3c2"/>`;
+  g+=box3(4.6,5.3,2.4,1.2,0.48,'#1F1B16','#2c2620','#3b342b');
+  g+=box3(5.1,5.45,0.9,0.12,0.85,'#FFD50A','#e6c000','#d4b100');
+  g+=agent(5.8,7.1,'#1F1B16');
+  const [bx,by]=P(4.3,7.8,0);
+  g+=`<text x="${bx}" y="${by+s*0.55}" font-size="${Math.max(12,s*0.42)}" font-weight="800" fill="#1F1B16">Sizning stolingiz</text>`;
+  const [qx,qy]=P(4.4,5.0,2.3);
+  g+=`<g><rect x="${qx-s*0.05}" y="${qy-s*0.55}" width="${s*1.9}" height="${s*0.62}" rx="${s*0.31}" fill="#FFD50A"/><text x="${qx+s*0.9}" y="${qy-s*0.13}" text-anchor="middle" font-size="${Math.max(11,s*0.32)}" font-weight="800" fill="#1F1B16" style="stroke:#FFD50A">3 ta tasdiq</text></g>`;
+  const route=(a,b)=>{const p1=P(...a,0.9),p2=P(...b,0.9);return `M${p1} L${p2}`;};
+  const paths=[[[1.8,3.2],[5.6,5.9]],[[9.8,3.2],[6.4,5.9]],[[9.8,5.8],[6.6,6.3]],[[1.8,5.8],[5.0,6.3]]];
+  paths.forEach((p,i)=>{
+    const d=route(...p);
+    g+=`<path d="${d}" stroke="#1F1B16" stroke-opacity=".18" stroke-width="${s*0.06}" stroke-dasharray="${s*0.18} ${s*0.18}" fill="none"/>`;
+    g+=`<g class="mv"><rect x="${-s*0.28}" y="${-s*0.2}" width="${s*0.56}" height="${s*0.4}" rx="${s*0.06}" fill="#ffffff" stroke="#1F1B16" stroke-width="${s*0.04}"/><rect x="${-s*0.18}" y="${-s*0.08}" width="${s*0.36}" height="${s*0.05}" fill="${rooms[[0,2,4,3][i]].c}"/><animateMotion dur="${4+i*0.7}s" repeatCount="indefinite" path="${d}"/></g>`;
+  });
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${g}${labels}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+</body>
+</html>
