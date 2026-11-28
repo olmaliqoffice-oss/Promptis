@@ -1,10 +1,11 @@
 import { Module, type DynamicModule } from '@nestjs/common';
-import { APP_FILTER } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { AdminModule } from './admin/admin.module';
 import { AiModule } from './ai/ai.module';
 import { AssistantModule } from './assistant/assistant.module';
 import { AuthModule } from './auth/auth.module';
 import { AllExceptionsFilter } from './common/errors';
+import { NulByteGuard } from './common/nullbyte.guard';
 import type { Config } from './config';
 import type { AppOptions } from './core/app-options';
 import { CoreModule } from './core/core.module';
@@ -50,7 +51,10 @@ export class AppModule {
         CreatorModule,
         AdminModule,
       ],
-      providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }],
+      providers: [
+        { provide: APP_FILTER, useClass: AllExceptionsFilter },
+        { provide: APP_GUARD, useClass: NulByteGuard },
+      ],
     };
   }
 }

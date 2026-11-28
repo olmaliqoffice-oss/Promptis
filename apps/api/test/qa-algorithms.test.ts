@@ -130,7 +130,7 @@ describe('shingle similarity (leak guard)', () => {
     expect(leakScore(variants[2]!.repeat(3), variants[0]!.repeat(3))).toBeGreaterThanOrEqual(LEAK_THRESHOLD);
   });
 
-  test.fails('QA-A4: U+00B4 (acute accent, a common typing) is treated as an apostrophe like the others', () => {
+  test('QA-A4: U+00B4 (acute accent, a common typing) is treated as an apostrophe like the others', () => {
     // NFKC turns U+00B4 into space + combining acute before the apostrophe map runs, so the word is split in two
     expect(words('o´zbek')).toEqual(["o'zbek"]);
   });
@@ -141,7 +141,7 @@ describe('shingle similarity (leak guard)', () => {
     expect(leakScore(ru.toUpperCase(), ru)).toBe(1);
   });
 
-  test.fails('QA-A1: a paid body leaked in short chunks (13 words, 9 shingles each) is caught', () => {
+  test('QA-A1: a paid body leaked in short chunks (13 words, 9 shingles each) is caught', () => {
     const w = Array.from({ length: 52 }, (_, i) => `slovo${i}`);
     const paid = w.join(' ');
     // 4 comments of 13 words: each has 9 shingles (< MIN_CONTAINMENT_SHINGLES=10) so containment is disabled
@@ -149,13 +149,13 @@ describe('shingle similarity (leak guard)', () => {
     for (const c of chunks) expect(findLeak(c, [{ id: 'p', body: paid }])).not.toBeNull();
   });
 
-  test.fails('QA-A2: zero-width characters inside words must not defeat the leak guard', () => {
+  test('QA-A2: zero-width characters inside words must not defeat the leak guard', () => {
     const paid = Array.from({ length: 30 }, (_, i) => `wordnumber${i}`).join(' ');
     const evaded = paid.replace(/wordnumber/g, 'word\u200Bnumber');
     expect(findLeak(evaded, [{ id: 'p', body: paid }])).not.toBeNull();
   });
 
-  test.fails('QA-A3: cyrillic homoglyphs substituted for latin letters must not defeat the leak guard', () => {
+  test('QA-A3: cyrillic homoglyphs substituted for latin letters must not defeat the leak guard', () => {
     const paid = 'cinematic warm lighting golden hour product shot of a glass jar with golden honey label reading brand name';
     const evaded = paid.replace(/a/g, '\u0430').replace(/o/g, '\u043E').replace(/e/g, '\u0435');
     expect(findLeak(evaded, [{ id: 'p', body: paid }])).not.toBeNull();

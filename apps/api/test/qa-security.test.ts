@@ -91,7 +91,7 @@ describe('auth matrix', () => {
     }
   });
 
-  test.fails('QA-S1: a deleted account\'s still-valid JWT must be rejected (401) on /me and /wallet', async () => {
+  test('QA-S1: a deleted account\'s still-valid JWT must be rejected (401) on /me and /wallet', async () => {
     const u = await t.createUser();
     await t.http.post('/settings/delete-account').set(u.auth).send({ confirm: true });
     expect((await t.http.get('/me').set(u.auth)).status).toBe(401);
@@ -428,7 +428,7 @@ describe('stored XSS payloads are returned inert (JSON, never HTML)', () => {
     expect(list.headers['content-type']).not.toContain('html');
   });
 
-  test.fails('QA-I1: NUL byte in free-text fields must be 4xx, not 500 (postgres rejects NUL)', async () => {
+  test('QA-I1: NUL byte in free-text fields must be 4xx, not 500 (postgres rejects NUL)', async () => {
     const u = await t.createUser();
     const statuses: string[] = [];
     for (const [m, p, body] of [
@@ -545,7 +545,7 @@ describe('telegram initData tampering', () => {
     expect(bal.bonus).toBe(rs[0]!.body.balance.bonus);
   });
 
-  test.fails('QA-I1b: referral ref with NUL/odd chars on /auth/telegram must not 500', async () => {
+  test('QA-I1b: referral ref with NUL/odd chars on /auth/telegram must not 500', async () => {
     for (const ref of ["'; drop table users;--", 'x'.repeat(33), '   ', '\u0000']) {
       const r = await t.http.post('/auth/telegram').send({ initData: good({ user: { id: Math.floor(Math.random() * 1e9), first_name: 'R' } }), ref });
       expect(r.status, ref).toBeLessThan(500);
@@ -567,17 +567,24 @@ describe('comments: moderation edge, reports, cross-prompt parents', () => {
     expect((await t.http.post(`/prompts/comments/${UUID}/report`).set(u.auth).send({ reason: 'spam' })).status).toBe(404);
   });
 
-  test('QA-S2: 3 throwaway accounts can hide anyone\'s published prompt with reports (no age/reputation gate)', async () => {
+  test('QA-S2: 3 throwaway accounts cannot hide a prompt (flagged for moderation); 3 established accounts can', async () => {
     const author = await t.createUser();
     const [pr] = await t.db.insert(prompts).values({ authorId: author.userId, title: 'Raqobatchi promptlari', body: 'b'.repeat(30), type: 'text', kind: 'free', status: 'published' }).returning();
     for (let i = 0; i < 3; i++) {
       const fresh = await t.createUser();
-      const r = await t.http.post(`/prompts/${pr!.id}/report`).set(fresh.auth).send({ reason: 'spam' });
-      expect(r.status).toBe(200);
+      expect((await t.http.post(`/prompts/${pr!.id}/report`).set(fresh.auth).send({ reason: 'spam' })).status).toBe(200);
     }
-    const [row] = await t.db.select({ status: prompts.status }).from(prompts).where(eq(prompts.id, pr!.id));
-    // documents the current behaviour (a griefing vector): flip to 'published' once a reporter gate exists
-    expect(row!.status).toBe('hidden');
+    const [row] = await t.db.select({ status: prompts.status, reason: prompts.statusReason }).from(prompts).where(eq(prompts.id, pr!.id));
+    expect(row).toEqual({ status: 'published', reason: 'REPORTS_REVIEW' });
+    // established reporters: >= 7 days old with prior activity (a comment)
+    const [other] = await t.db.insert(prompts).values({ authorId: author.userId, title: 'Boshqa prompt', body: 'c'.repeat(30), type: 'text', kind: 'free', status: 'published' }).returning();
+    for (let i = 0; i < 3; i++) {
+      const old = await t.createUser({ createdAt: new Date(Date.now() - 10 * 86400_000) });
+      await t.db.insert(comments).values({ promptId: other!.id, userId: old.userId, kind: 'comment', text: 'salom', status: 'visible' });
+      await t.http.post(`/prompts/${other!.id}/report`).set(old.auth).send({ reason: 'spam' });
+    }
+    const [row2] = await t.db.select({ status: prompts.status }).from(prompts).where(eq(prompts.id, other!.id));
+    expect(row2!.status).toBe('hidden');
   });
 
   test('comments table never stores a rejected leak as visible', async () => {

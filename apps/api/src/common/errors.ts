@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { ZodError } from 'zod';
+import { AiProviderError, AiRefusalError } from '../ai/types';
 import { HoldNotFoundError, HoldStateError, InsufficientFundsError } from '../wallet/wallet.errors';
 
 /**
@@ -71,6 +72,12 @@ export function toErrorBody(err: unknown): ErrorBody {
   if (err instanceof InsufficientFundsError) return { statusCode: 402, code: err.code, message: err.message };
   if (err instanceof HoldNotFoundError) return { statusCode: 404, code: err.code, message: err.message };
   if (err instanceof HoldStateError) return { statusCode: 409, code: err.code, message: err.message };
+  if (err instanceof AiProviderError) {
+    return { statusCode: 502, code: 'AI_UNAVAILABLE', message: "AI hozir band, birozdan keyin qayta urinib ko'ring" };
+  }
+  if (err instanceof AiRefusalError) {
+    return { statusCode: 422, code: 'AI_REFUSED', message: "AI bu so'rovni bajara olmadi, matnni o'zgartirib ko'ring" };
+  }
   if (err instanceof ZodError) {
     return { statusCode: 400, code: 'VALIDATION', message: 'Invalid request', details: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })) };
   }

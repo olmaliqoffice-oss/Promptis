@@ -8,13 +8,32 @@
  */
 export const SHINGLE_SIZE = 5;
 export const LEAK_THRESHOLD = 0.8;
-export const MIN_CONTAINMENT_SHINGLES = 10;
+export const MIN_CONTAINMENT_SHINGLES = 8;
 
-const APOSTROPHES = /[‘’ʻʼ`´]/g;
+const APOSTROPHES = /[‘’ʻʼ`´′ʹ]/g;
+/** Format/invisible characters (zero-width, joiners, soft hyphen, BOM, bidi marks) and combining marks. */
+const INVISIBLE = /[\p{Cf}\p{Mn}­]/gu;
+
+/** Cyrillic/Greek letters that look like Latin ones -> the Latin letter (applied after lowercasing). */
+const CONFUSABLES: Record<string, string> = {
+  а: 'a', в: 'b', е: 'e', ё: 'e', к: 'k', м: 'm', н: 'h', о: 'o', р: 'p', с: 'c', т: 't', у: 'y', х: 'x',
+  і: 'i', ї: 'i', ј: 'j', ѕ: 's', ԁ: 'd', ԛ: 'q', ԝ: 'w', һ: 'h', ӏ: 'l', ɡ: 'g', ο: 'o', α: 'a', ν: 'v', ρ: 'p', ι: 'i', κ: 'k', τ: 't', χ: 'x', υ: 'u',
+};
+const CONFUSABLE_RE = new RegExp(`[${Object.keys(CONFUSABLES).join('')}]`, 'g');
+
+/** Evasion-resistant normal form: apostrophes, NFKC, invisibles stripped, lowercase, confusables folded. */
+export function normalizeForLeak(text: string, foldConfusables = true): string {
+  const t = text
+    .replace(APOSTROPHES, "'")
+    .normalize('NFKC')
+    .replace(INVISIBLE, '')
+    .toLowerCase();
+  return foldConfusables ? t.replace(CONFUSABLE_RE, (c) => CONFUSABLES[c] ?? c) : t;
+}
 
 /** Lowercased word tokens (letters/digits in any script; Uzbek o'/g' apostrophes kept inside words). */
-export function words(text: string): string[] {
-  const norm = text.normalize('NFKC').toLowerCase().replace(APOSTROPHES, "'");
+export function words(text: string, foldConfusables = false): string[] {
+  const norm = normalizeForLeak(text, foldConfusables);
   const out: string[] = [];
   for (const m of norm.matchAll(/[\p{L}\p{N}']+/gu)) {
     const w = m[0].replace(/^'+|'+$/g, '');
@@ -25,7 +44,7 @@ export function words(text: string): string[] {
 
 /** Set of n-word shingles; empty when the text has fewer than n words. */
 export function shingles(text: string, n = SHINGLE_SIZE): Set<string> {
-  const w = words(text);
+  const w = words(text, true);
   const s = new Set<string>();
   for (let i = 0; i + n <= w.length; i++) s.add(w.slice(i, i + n).join(' '));
   return s;

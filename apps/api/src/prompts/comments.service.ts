@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { and, asc, desc, eq, inArray, ne, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, inArray, ne, or, sql, type SQL } from 'drizzle-orm';
 import { AiService } from '../ai/ai.service';
 import { AppError } from '../common/errors';
 import type { Db } from '../db/client';
@@ -16,6 +16,8 @@ import { findLeak } from './similarity';
 
 /** Reports from this many distinct users hide the target until a moderator looks at it. */
 export const AUTO_HIDE_REPORTS = 3;
+/** Only reporters whose account is at least this old and has prior activity count toward auto-hide. */
+export const TRUSTED_REPORTER_AGE_DAYS = 7;
 const COMMENT_MIN_ACCOUNT_AGE_MS = 24 * 3600_000;
 
 const MIME_BY_EXT: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
@@ -202,7 +204,17 @@ export class CommentsService {
         .select({ id: prompts.id, body: prompts.body })
         .from(prompts)
         .where(inArray(prompts.kind, ['open_paid', 'closed_recipe']));
-      const leak = findLeak(body.text, paid);
+      let leak = findLeak(body.text, paid);
+      if (!leak) {
+        // chunked leak: also check the user's recent comments on this prompt glued together
+        const recent = await this.db
+          .select({ text: comments.text })
+          .from(comments)
+          .where(and(eq(comments.promptId, p.id), eq(comments.userId, userId), gt(comments.createdAt, new Date(Date.now() - 24 * 3600_000))))
+          .orderBy(desc(comments.createdAt))
+          .limit(10);
+        if (recent.length > 0) leak = findLeak([...recent.reverse().map((r) => r.text ?? ''), body.text].join(' '), paid);
+      }
       if (leak) {
         decision = 'rejected';
         reason = 'LEAK';
@@ -312,9 +324,13 @@ export class CommentsService {
   async reportPrompt(idOrSlug: string, userId: string, reason: string, details?: string) {
     const p = await this.promptsSvc.load(idOrSlug, userId);
     if (p.authorId === userId) throw AppError.badRequest('OWN_TARGET', 'Cannot report your own prompt');
-    const n = await this.addReport('prompt', p.id, userId, reason, details);
+    const { total, trusted } = await this.addReport('prompt', p.id, userId, reason, details);
     let hidden = false;
-    if (n >= AUTO_HIDE_REPORTS && p.status === 'published') {
+    if (total >= AUTO_HIDE_REPORTS && trusted < AUTO_HIDE_REPORTS && p.status === 'published') {
+      // many reports but from new/inactive accounts: flag for a moderator, keep the prompt up
+      await this.db.update(prompts).set({ statusReason: 'REPORTS_REVIEW' }).where(and(eq(prompts.id, p.id), eq(prompts.status, 'published')));
+    }
+    if (trusted >= AUTO_HIDE_REPORTS && p.status === 'published') {
       const upd = await this.db
         .update(prompts)
         .set({ status: 'hidden', statusReason: 'REPORTS' })
@@ -339,9 +355,9 @@ export class CommentsService {
     const [c] = await this.db.select({ id: comments.id, userId: comments.userId, status: comments.status }).from(comments).where(eq(comments.id, commentId));
     if (!c || c.status === 'rejected') throw AppError.notFound('COMMENT_NOT_FOUND', 'Comment not found');
     if (c.userId === userId) throw AppError.badRequest('OWN_TARGET', 'Cannot report your own comment');
-    const n = await this.addReport('comment', c.id, userId, reason, details);
+    const { trusted } = await this.addReport('comment', c.id, userId, reason, details);
     let hidden = c.status === 'hidden';
-    if (n >= AUTO_HIDE_REPORTS && !hidden) {
+    if (trusted >= AUTO_HIDE_REPORTS && !hidden) {
       const upd = await this.db
         .update(comments)
         .set({ status: 'hidden', statusReason: 'REPORTS' })
@@ -352,13 +368,27 @@ export class CommentsService {
     return { reported: true, hidden };
   }
 
-  /** Inserts (idempotent per reporter) and returns the number of distinct non-dismissed reporters. */
-  private async addReport(targetType: 'prompt' | 'comment', targetId: string, reporterId: string, reason: string, details?: string): Promise<number> {
+  /**
+   * Inserts (idempotent per reporter); returns distinct non-dismissed reporters (`total`) and how many
+   * of them are trusted (account >= 7 days old and has prior activity: a comment or a video project).
+   */
+  private async addReport(
+    targetType: 'prompt' | 'comment',
+    targetId: string,
+    reporterId: string,
+    reason: string,
+    details?: string,
+  ): Promise<{ total: number; trusted: number }> {
     await this.db.insert(reports).values({ targetType, targetId, reporterId, reason, details: details ?? null }).onConflictDoNothing();
+    const cutoff = new Date(Date.now() - TRUSTED_REPORTER_AGE_DAYS * 86400_000);
     const [r] = await this.db
-      .select({ n: sql<number>`count(distinct ${reports.reporterId})::int` })
+      .select({
+        total: sql<number>`count(distinct ${reports.reporterId})::int`,
+        trusted: sql<number>`count(distinct ${reports.reporterId}) filter (where ${users.createdAt} <= ${cutoff} and (exists (select 1 from ${comments} c where c.user_id = ${reports.reporterId}) or exists (select 1 from ${videoProjects} v where v.user_id = ${reports.reporterId})))::int`,
+      })
       .from(reports)
+      .innerJoin(users, eq(users.id, reports.reporterId))
       .where(and(eq(reports.targetType, targetType), eq(reports.targetId, targetId), ne(reports.status, 'dismissed')));
-    return r?.n ?? 0;
+    return { total: r?.total ?? 0, trusted: r?.trusted ?? 0 };
   }
 }

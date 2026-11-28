@@ -57,7 +57,7 @@ async function scripted(auth: { Authorization: string }, templateId: string) {
 }
 
 describe('AI provider failure is user-facing', () => {
-  test.fails('QA-R1: studio script generation with a failing text provider answers 502/503 with a code, not 500', async () => {
+  test('QA-R1: studio script generation with a failing text provider answers 502/503 with a code, not 500', async () => {
     const u = await t.createUser();
     const c = await t.http.post('/studio/projects').set(u.auth).send({ source: 'idea', idea: 'Yangi kafe ochildi' });
     breakText(new AiProviderError('gemini', '503 overloaded'));
@@ -67,7 +67,7 @@ describe('AI provider failure is user-facing', () => {
     expect(r.body.code).not.toBe('INTERNAL');
   });
 
-  test.fails('QA-R1b: scene rewrite with a refusing text provider answers a 4xx/502 code, not 500', async () => {
+  test('QA-R1b: scene rewrite with a refusing text provider answers a 4xx/502 code, not 500', async () => {
     const tpl = await catalog();
     const u = await t.createUser();
     const id = await scripted(u.auth, tpl.id);

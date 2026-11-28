@@ -144,7 +144,7 @@ describe('query fuzz', () => {
 describe('path param fuzz', () => {
   const PIDS = ['abc', '0', '-1', 'null', 'undefined', '1;drop', '../x', 'a'.repeat(300), '%F0%9F%98%80', '%00', '%', '00000000-0000-0000-0000-000000000000', 'ZZZZZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZZZZZZZZZ', UUID.toUpperCase(), `${UUID}x`, '%20', '%2F', '%5C', '%252e'];
 
-  test.fails('QA-I1c: every :id route with garbage ids is 4xx, never 5xx (%00 in /prompts/:idOrSlug is a 500)', async () => {
+  test('QA-I1c: every :id route with garbage ids is 4xx, never 5xx (%00 in /prompts/:idOrSlug is a 500)', async () => {
     const tmpl: [M, string][] = [
       ['get', '/prompts/:id'], ['post', '/prompts/:id/copy'], ['post', '/prompts/:id/save'], ['delete', '/prompts/:id/save'], ['post', '/prompts/:id/purchase'],
       ['get', '/prompts/:id/comments'], ['post', '/prompts/:id/comments'], ['post', '/prompts/:id/rating'], ['post', '/prompts/:id/report'], ['get', '/prompts/:id/similar'], ['get', '/prompts/:id/author-prompts'],

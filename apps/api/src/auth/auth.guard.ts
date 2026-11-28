@@ -1,6 +1,10 @@
 import { CanActivate, ExecutionContext, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { eq } from 'drizzle-orm';
 import type { Request } from 'express';
 import { CONFIG, type Config } from '../config';
+import type { Db } from '../db/client';
+import { DB } from '../db/db.token';
+import { userSettings, users } from '../db/schema';
 import { verifyToken } from './jwt';
 
 export type AuthedRequest = Request & { userId: string };
@@ -17,7 +21,10 @@ export function bearerToken(req: Request): string | undefined {
 /** Requires a valid JWT; sets `req.userId`. 401 otherwise. */
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(@Inject(CONFIG) private readonly config: Config) {}
+  constructor(
+    @Inject(CONFIG) private readonly config: Config,
+    @Inject(DB) private readonly db: Db,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest<AuthedRequest>();
@@ -28,6 +35,13 @@ export class AuthGuard implements CanActivate {
     } catch {
       throw new UnauthorizedException();
     }
+    // A still-valid JWT of a deleted (or vanished) account must not work.
+    const [row] = await this.db
+      .select({ id: users.id, deletedAt: userSettings.deletedAt })
+      .from(users)
+      .leftJoin(userSettings, eq(userSettings.userId, users.id))
+      .where(eq(users.id, req.userId));
+    if (!row || row.deletedAt) throw new UnauthorizedException();
     return true;
   }
 }

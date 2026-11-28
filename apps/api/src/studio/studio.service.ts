@@ -17,7 +17,6 @@ export const SCRIPT_DAILY_LIMIT = 20;
 export const RENDER_JOB = 'studio.render';
 /** price of re-rendering after a text change, as a share of the original price */
 export const RERENDER_SHARE = 0.2;
-const MAX_DURATION_S = 120;
 
 type Project = typeof videoProjects.$inferSelect;
 
@@ -98,7 +97,8 @@ export function sceneSeconds(s: ScriptScene, speed: number): number {
 }
 
 export function scriptSeconds(script: VideoScript | null, speed: number): number {
-  return Math.min(Math.ceil((script?.scenes ?? []).reduce((n, s) => n + sceneSeconds(s, speed), 0)), MAX_DURATION_S);
+  // No cap: price must match what the renderer outputs (sum of scene durations; <= 8 scenes x 30 s).
+  return Math.ceil((script?.scenes ?? []).reduce((n, s) => n + sceneSeconds(s, speed), 0));
 }
 
 export function priceFor(durationS: number, pricePer30s: number): number {
@@ -352,7 +352,11 @@ export class StudioService {
       await this.db.update(videoProjects).set({ holdId: hold.holdId }).where(eq(videoProjects.id, id));
       await this.jobs.enqueue(RENDER_JOB, { projectId: id, mode: 'full', fresh: p.status === 'failed' }, { maxAttempts: 3 });
     } catch (e) {
-      await this.db.update(videoProjects).set({ status: p.status, updatedAt: new Date() }).where(eq(videoProjects.id, id));
+      // restore everything the claim wrote (a failed reserve must leave the project untouched)
+      await this.db
+        .update(videoProjects)
+        .set({ status: p.status, step: p.step, progress: p.progress, error: p.error, templateId: p.templateId, voiceId: p.voiceId, priceCredits: p.priceCredits, durationS: p.durationS, updatedAt: new Date() })
+        .where(eq(videoProjects.id, id));
       throw e;
     }
     return { id, status: 'queued', priceCredits: price };

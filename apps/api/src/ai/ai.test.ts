@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'vitest';
+import { afterAll, beforeEach, describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import type { Db } from '../db/client';
 import { aiCalls, users } from '../db/schema';
@@ -9,9 +9,9 @@ import { moderateTextByRules } from './mock/moderation-rules';
 import { wavDurationSeconds } from './mock/wav';
 import { AnthropicModeration, AnthropicTextAI, toOutputSchema } from './providers/anthropic';
 import { ElevenLabsTTS, FalVideoAI } from './providers/media-providers';
-import { GeminiImageAI, GeminiModeration, GeminiTextAI, GeminiTTS, geminiVoiceFor, pcmRate } from './providers/gemini';
+import { GeminiImageAI, GeminiModeration, GeminiTextAI, GeminiTTS, geminiPolicy, geminiVoiceFor, pcmRate } from './providers/gemini';
 import { createAiProviders } from './registry';
-import type { AiProviders } from './types';
+import { AiProviderError, type AiProviders } from './types';
 
 const noKeys = { ai: { geminiTextModel: 'gt', geminiImageModel: 'gi', geminiTtsModel: 'gs', falVideoModel: 'f' } };
 
@@ -172,6 +172,60 @@ describe('real adapters (request shape, no network)', () => {
     expect(seen.headers['x-goog-api-key']).toBe('SECRET');
     expect(seen.body.generationConfig.responseMimeType).toBe('application/json');
     expect(seen.body.systemInstruction.parts[0].text).toBe('s');
+  });
+
+  describe('Gemini resilience', () => {
+    const ok = () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'salom' }] } }] }));
+    const realSleep = geminiPolicy.sleep;
+    beforeEach(() => {
+      geminiPolicy.sleep = async () => undefined;
+    });
+    afterAll(() => {
+      geminiPolicy.sleep = realSleep;
+    });
+
+    test('503 then 200 on the same model is retried', async () => {
+      const urls: string[] = [];
+      let n = 0;
+      const fake = (async (url: string) => {
+        urls.push(url);
+        return n++ === 0 ? new Response('x', { status: 503 }) : ok();
+      }) as unknown as typeof fetch;
+      const r = await new GeminiTextAI('k', 'm1,m2', fake).complete({ task: 't', prompt: 'p' });
+      expect(r.text).toBe('salom');
+      expect(urls).toHaveLength(2);
+      expect(urls.every((u) => u.includes('/models/m1:'))).toBe(true);
+    });
+
+    test('network error / 429 are retried; persistent failure falls back to the next model', async () => {
+      const urls: string[] = [];
+      const fake = (async (url: string) => {
+        urls.push(url);
+        if (url.includes('/models/m1:')) return urls.length === 1 ? Promise.reject(new TypeError('fetch failed')) : new Response('x', { status: 429, headers: { 'retry-after': '1' } });
+        return ok();
+      }) as unknown as typeof fetch;
+      const r = await new GeminiTextAI('k', ['m1', 'm2'], fake).complete({ task: 't', prompt: 'p' });
+      expect(r.text).toBe('salom');
+      expect(urls.filter((u) => u.includes('/models/m1:'))).toHaveLength(3);
+      expect(urls[urls.length - 1]).toContain('/models/m2:');
+    });
+
+    test('all models failing -> AiProviderError; 400 is not retried', async () => {
+      let calls = 0;
+      const down = (async () => {
+        calls++;
+        return new Response('x', { status: 503 });
+      }) as unknown as typeof fetch;
+      await expect(new GeminiTextAI('k', 'a,b', down).complete({ task: 't', prompt: 'p' })).rejects.toBeInstanceOf(AiProviderError);
+      expect(calls).toBe(6);
+      calls = 0;
+      const bad = (async () => {
+        calls++;
+        return new Response('x', { status: 400 });
+      }) as unknown as typeof fetch;
+      await expect(new GeminiTextAI('k', 'a,b', bad).complete({ task: 't', prompt: 'p' })).rejects.toBeInstanceOf(AiProviderError);
+      expect(calls).toBe(1);
+    });
   });
 
   test('Gemini image parses inline data', async () => {

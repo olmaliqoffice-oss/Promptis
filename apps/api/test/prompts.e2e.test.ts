@@ -382,9 +382,15 @@ describe('ratings', () => {
 });
 
 describe('reports', () => {
+  /** established reporter: account >= 7 days old with prior activity (a comment) */
+  async function trustedUser(promptId: string) {
+    const u = await t.createUser({ createdAt: old() });
+    await t.db.insert(comments).values({ promptId, userId: u.userId, kind: 'comment', text: 'oldingi izoh', status: 'hidden' });
+    return u;
+  }
   test('3 distinct reporters hide a prompt; duplicates do not count', async () => {
     const p = await mkPrompt();
-    const users = await Promise.all([1, 2, 3].map(() => t.createUser()));
+    const users = await Promise.all([1, 2, 3].map(() => trustedUser(p.id)));
     const r1 = await t.http.post(`/prompts/${p.id}/report`).set(users[0]!.auth).send({ reason: 'spam' });
     expect(r1.body).toEqual({ reported: true, hidden: false });
     await t.http.post(`/prompts/${p.id}/report`).set(users[0]!.auth).send({ reason: 'spam' });
@@ -401,7 +407,7 @@ describe('reports', () => {
     const c = await t.http.post(`/prompts/${p.id}/comments`).set(u.auth).send({ text: 'Oddiy izoh matni shu yerda' });
     const id = c.body.comment.id;
     expect((await t.http.post(`/prompts/comments/${id}/report`).set(u.auth).send({ reason: 'spam' })).body.code).toBe('OWN_TARGET');
-    const reporters = await Promise.all([1, 2, 3].map(() => t.createUser()));
+    const reporters = await Promise.all([1, 2, 3].map(() => trustedUser(p.id)));
     const results = [];
     for (const r of reporters) results.push((await t.http.post(`/prompts/comments/${id}/report`).set(r.auth).send({ reason: 'offensive' })).body.hidden);
     expect(results).toEqual([false, false, true]);

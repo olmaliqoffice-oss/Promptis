@@ -42,7 +42,7 @@
 
 ### 2026-11-29 · Team API: QA tuzatishlari
 - **Nima:** Gemini gateway: 429/5xx/tarmoq xatosida 2 marta qayta urinish (backoff, Retry-After, jami <=25 s), keyin model zanjiriga o'tish (`GEMINI_TEXT_MODELS`/`GEMINI_IMAGE_MODELS`/`GEMINI_TTS_MODELS`), har chaqiruvga timeout. `AiProviderError` global 502 `AI_UNAVAILABLE` (uzbekcha xabar), `AiRefusalError` 422. QA-M2 (narx 120 s limitsiz), QA-M1 (402 da loyiha holati tiklanadi), QA-I1 (NUL baytlar -> 400, global guard), QA-S1 (o'chirilgan akkaunt JWT 401), QA-S2 (shikoyat: >=7 kunlik va faol akkauntlar sanaladi; yangilar bo'lsa prompt `REPORTS_REVIEW` belgisi bilan moderatsiyaga), QA-A1..A4 (leak guard normalizatsiya: NFKC, ko'rinmas belgilar, kirill/lotin homoglif, MIN shingles 8, foydalanuvchining oxirgi izohlari birlashtirib tekshiriladi).
-- **Fayllar:** `apps/api/src/ai/providers/gemini.ts`, `config.ts`, `common/errors.ts`, `common/nul.guard.ts`, `app.module.ts`, `auth/auth.guard.ts`, `auth/roles.ts`, `studio/studio.service.ts`, `prompts/similarity.ts`, `prompts/comments.service.ts`, testlar (`qa-*`, `ai.test.ts`), `.env.example`.
+- **Fayllar:** `apps/api/src/ai/providers/gemini.ts`, `config.ts`, `common/errors.ts`, `common/nullbyte.guard.ts`, `app.module.ts`, `auth/auth.guard.ts`, `auth/roles.ts`, `studio/studio.service.ts`, `prompts/similarity.ts`, `prompts/comments.service.ts`, testlar (`qa-*`, `ai.test.ts`), `.env.example`.
 - **Keyingi qadam:** haqiqiy Gemini bilan jonli tekshiruv (QA-L1), S-1..S-8 shubhalar.
 
 ### 2026-11-29 — AI agentlar ofisi: professional namunalar tadqiqoti va kontsept

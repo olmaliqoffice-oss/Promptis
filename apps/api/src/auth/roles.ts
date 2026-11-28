@@ -13,7 +13,7 @@ import { eq } from 'drizzle-orm';
 import { CONFIG, type Config } from '../config';
 import type { Db } from '../db/client';
 import { DB } from '../db/db.token';
-import { users, type UserRole } from '../db/schema';
+import { userSettings, users, type UserRole } from '../db/schema';
 import { bearerToken, type MaybeAuthedRequest } from './auth.guard';
 import { verifyToken } from './jwt';
 
@@ -44,8 +44,12 @@ export class RolesGuard implements CanActivate {
     } catch {
       throw new UnauthorizedException();
     }
-    const [row] = await this.db.select({ role: users.role }).from(users).where(eq(users.id, userId));
-    if (!row) throw new UnauthorizedException();
+    const [row] = await this.db
+      .select({ role: users.role, deletedAt: userSettings.deletedAt })
+      .from(users)
+      .leftJoin(userSettings, eq(userSettings.userId, users.id))
+      .where(eq(users.id, userId));
+    if (!row || row.deletedAt) throw new UnauthorizedException();
     req.userId = userId;
     req.userRole = row.role;
     const required =

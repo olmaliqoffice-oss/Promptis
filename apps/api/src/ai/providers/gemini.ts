@@ -42,19 +42,73 @@ interface GenerateResponse {
   modelVersion?: string;
 }
 
-/** Shared REST call. Key goes in the `x-goog-api-key` header (never the URL). Errors carry status only. */
-async function generate(fetchFn: FetchFn, apiKey: string, model: string, body: unknown): Promise<GenerateResponse> {
-  const res = await fetchFn(`${BASE}/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new AiProviderError('gemini', `HTTP ${res.status}`);
-  const json = (await res.json()) as GenerateResponse;
-  if (json.promptFeedback?.blockReason) throw new AiRefusalError(`gemini blocked: ${json.promptFeedback.blockReason}`);
-  const finish = json.candidates?.[0]?.finishReason;
-  if (finish === 'SAFETY' || finish === 'PROHIBITED_CONTENT' || finish === 'BLOCKLIST') throw new AiRefusalError(`gemini blocked: ${finish}`);
-  return json;
+/** Retry/fallback tuning (module-level so tests can zero the sleeps). */
+export const geminiPolicy = {
+  retries: 2,
+  baseDelayMs: 1000,
+  maxRetryAfterMs: 8000,
+  totalBudgetMs: 25000,
+  attemptTimeoutMs: 15000,
+  sleep: (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)),
+};
+
+/** `"a, b,c"` or string[] -> trimmed non-empty list (at least one entry). */
+export function modelList(m: string | readonly string[]): string[] {
+  const list = (typeof m === 'string' ? m.split(',') : [...m]).map((x) => x.trim()).filter(Boolean);
+  return list.length ? list : [];
+}
+
+function retryAfterMs(res: Response): number | null {
+  const h = res.headers?.get?.('retry-after');
+  if (!h) return null;
+  const n = Number(h);
+  return Number.isFinite(n) ? Math.max(0, n * 1000) : null;
+}
+
+/**
+ * Shared REST call. Key goes in the `x-goog-api-key` header (never the URL). Errors carry status only.
+ * Per model: retry 429/5xx/network/timeout (2 retries, backoff, Retry-After honoured); then fall back to
+ * the next model in the chain. Whole call is bounded by `totalBudgetMs`.
+ */
+async function generate(fetchFn: FetchFn, apiKey: string, models: string | readonly string[], body: unknown): Promise<GenerateResponse> {
+  const chain = modelList(models);
+  const started = Date.now();
+  const left = () => geminiPolicy.totalBudgetMs - (Date.now() - started);
+  let lastError = 'no model configured';
+  for (const model of chain) {
+    for (let attempt = 0; attempt <= geminiPolicy.retries; attempt++) {
+      if (left() <= 0) throw new AiProviderError('gemini', `timed out (${lastError})`);
+      let retryDelay: number | null = null;
+      try {
+        const res = await fetchFn(`${BASE}/${encodeURIComponent(model)}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(Math.max(1000, Math.min(geminiPolicy.attemptTimeoutMs, left()))),
+        });
+        if (res.ok) {
+          const json = (await res.json()) as GenerateResponse;
+          if (json.promptFeedback?.blockReason) throw new AiRefusalError(`gemini blocked: ${json.promptFeedback.blockReason}`);
+          const finish = json.candidates?.[0]?.finishReason;
+          if (finish === 'SAFETY' || finish === 'PROHIBITED_CONTENT' || finish === 'BLOCKLIST') throw new AiRefusalError(`gemini blocked: ${finish}`);
+          return json;
+        }
+        lastError = `HTTP ${res.status}`;
+        if (res.status === 404) break; // model unavailable -> next model
+        if (res.status !== 429 && res.status < 500) throw new AiProviderError('gemini', lastError);
+        retryDelay = retryAfterMs(res);
+      } catch (e) {
+        if (e instanceof AiProviderError || e instanceof AiRefusalError) throw e;
+        lastError = 'network error';
+      }
+      if (attempt < geminiPolicy.retries) {
+        const delay = Math.min(retryDelay ?? geminiPolicy.baseDelayMs * 2 ** attempt, geminiPolicy.maxRetryAfterMs);
+        if (delay >= left()) break;
+        await geminiPolicy.sleep(delay);
+      }
+    }
+  }
+  throw new AiProviderError('gemini', lastError);
 }
 
 const usageOf = (r: GenerateResponse): Usage => ({
@@ -72,9 +126,14 @@ export class GeminiTextAI implements TextAI {
   readonly provider = 'gemini';
   constructor(
     private readonly apiKey: string,
-    readonly model: string = GEMINI_DEFAULTS.text,
+    models: string | readonly string[] = GEMINI_DEFAULTS.text,
     private readonly fetchFn: FetchFn = fetch,
-  ) {}
+  ) {
+    this.chain = modelList(models);
+    this.model = this.chain[0] ?? GEMINI_DEFAULTS.text;
+  }
+  readonly model: string;
+  private readonly chain: string[];
 
   async complete(req: TextRequest): Promise<TextResult> {
     const r = await this.call(req);
@@ -94,7 +153,7 @@ export class GeminiTextAI implements TextAI {
       ...(req.history ?? []).map((t) => ({ role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.content }] })),
       { role: 'user', parts: [...extraParts, { text: req.prompt }] },
     ];
-    return generate(this.fetchFn, this.apiKey, this.model, {
+    return generate(this.fetchFn, this.apiKey, this.chain, {
       ...(req.system ? { systemInstruction: { parts: [{ text: req.system }] } } : {}),
       contents,
       generationConfig: {
@@ -122,13 +181,18 @@ export class GeminiImageAI implements ImageAI {
   readonly provider = 'gemini';
   constructor(
     private readonly apiKey: string,
-    private readonly model: string = GEMINI_DEFAULTS.image,
+    models: string | readonly string[] = GEMINI_DEFAULTS.image,
     private readonly fetchFn: FetchFn = fetch,
-  ) {}
+  ) {
+    this.chain = modelList(models);
+    this.model = this.chain[0] ?? GEMINI_DEFAULTS.image;
+  }
+  private readonly model: string;
+  private readonly chain: string[];
 
   async generate(req: ImageRequest): Promise<ImageResult> {
     const format = req.format ?? '9:16';
-    const r = await generate(this.fetchFn, this.apiKey, this.model, {
+    const r = await generate(this.fetchFn, this.apiKey, this.chain, {
       contents: [{ parts: [{ text: req.prompt }] }],
       generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: format } },
     });
@@ -170,14 +234,19 @@ export class GeminiTTS implements TTS {
   readonly provider = 'gemini';
   constructor(
     private readonly apiKey: string,
-    private readonly model: string = GEMINI_DEFAULTS.tts,
+    models: string | readonly string[] = GEMINI_DEFAULTS.tts,
     private readonly fetchFn: FetchFn = fetch,
-  ) {}
+  ) {
+    this.chain = modelList(models);
+    this.model = this.chain[0] ?? GEMINI_DEFAULTS.tts;
+  }
+  private readonly model: string;
+  private readonly chain: string[];
 
   async speak(req: TtsRequest): Promise<TtsResult> {
     const speed = req.speed ?? 1;
     const direction = speed >= 1.1 ? 'Say quickly and energetically: ' : speed <= 0.9 ? 'Say slowly and calmly: ' : '';
-    const r = await generate(this.fetchFn, this.apiKey, this.model, {
+    const r = await generate(this.fetchFn, this.apiKey, this.chain, {
       contents: [{ parts: [{ text: `${direction}${req.text}` }] }],
       generationConfig: {
         responseModalities: ['AUDIO'],

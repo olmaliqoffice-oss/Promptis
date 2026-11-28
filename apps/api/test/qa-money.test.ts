@@ -244,7 +244,7 @@ describe('studio money', () => {
     expect((await balance(u.userId)).available).toBe(0);
   });
 
-  test.fails('QA-M1: a 402 on generate leaves the project in draft at its old step (not step 6)', async () => {
+  test('QA-M1: a 402 on generate leaves the project in draft at its old step (not step 6)', async () => {
     const { tpl } = await catalog();
     const u = await t.createUser();
     const id = await scripted(u.auth, tpl.id);
@@ -283,7 +283,7 @@ describe('studio money', () => {
     expect(h).toMatchObject({ bonus: 40, cash: 10 });
   });
 
-  test.fails('QA-M2: 8 scenes x 30 s (240 s of video) must be priced for 240 s, not capped at 120 s', async () => {
+  test('QA-M2: 8 scenes x 30 s (240 s of video) must be priced for 240 s, not capped at 120 s', async () => {
     const { tpl } = await catalog();
     const u = await t.createUser();
     const c = await t.http.post('/studio/projects').set(u.auth).send({
