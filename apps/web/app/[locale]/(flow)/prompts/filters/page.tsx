@@ -1,6 +1,10 @@
-import { PlaceholderPage } from '../../../../../components/ui/PlaceholderPage';
+import { FiltersScreen } from '../../../../../components/prompts/FiltersScreen';
+import { PageShell } from '../../../../../components/prompts/PageShell';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="prompts.filters.title" backHref="/prompts" />;
+  return (
+    <PageShell titleKey="prompts.filters.title">
+      <FiltersScreen />
+    </PageShell>
+  );
 }

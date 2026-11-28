@@ -33,6 +33,12 @@
 
 ## Yozuvlar
 
+### 2026-11-28 · B jamoa (Promptlar) yakunlandi
+- **Nima:** API (ro'yxat, tafsilot, nusxa, saqlash, xarid, izohlar, reyting, shikoyat) allaqachon tayyor edi; 1 ta test xatosi tuzatildi (test ma'lumoti). Web: `/prompts` (tablar, qidiruv, sahifalash), `/prompts/filters`, `/prompts/[id]` (isbotlar, izohlar, natija qo'shish, baho, shikoyat), `/prompts/[id]/buy`. i18n `prompts` 4 tilda (85 kalit).
+- **Fayllar:** `apps/web/components/prompts/*`, `apps/web/app/[locale]/(tabs|flow)/prompts/**`, `packages/core/src/i18n/messages/prompts/*`, `apps/api/test/prompts.e2e.test.ts`.
+- **Skillar:** Superpowers brief, verification.
+- **Keyingi qadam:** brauzerda qo'lda tekshirish; web lint sozlanmagan (next lint interaktiv so'raydi).
+
 ### 2026-11-26 — Backend poydevori (to'liq qurilish, 1-to'lqin)
 - **Nima qilindi:** `apps/api` keyingi 6 ta domen agenti uchun tayyorlandi:
   - Barcha domenlar uchun ma'lumotlar bazasi sxemasi (`src/db/schema/` ichida domen bo'yicha fayllar, 30 ta jadval) va bitta yangi migratsiya `0001_full_build_schema`. Hamyon jadvallari o'zgarmadi, faqat CHECK cheklovlari va indekslar qo'shildi.

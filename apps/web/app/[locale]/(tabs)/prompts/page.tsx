@@ -1,6 +1,14 @@
-import { PlaceholderPage } from '../../../../components/ui/PlaceholderPage';
+import { Suspense } from 'react';
+import { AppHeader } from '../../../../components/ui/AppHeader';
+import { PromptsBrowser } from '../../../../components/prompts/PromptsBrowser';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="prompts.title" header="home" />;
+  return (
+    <>
+      <AppHeader variant="home" />
+      <Suspense>
+        <PromptsBrowser />
+      </Suspense>
+    </>
+  );
 }
