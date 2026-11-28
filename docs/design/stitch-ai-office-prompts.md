@@ -1,5 +1,7 @@
 # Google Stitch: AI ofis admin paneli — 10 ta uslub
 
+> ⚠️ Eskirgan (asoschi yoqtirmadi). Yangi versiya: `stitch-ai-office-prompts-v2.md`.
+
 > Har bir prompt to'liq va mustaqil. Stitch'da **yangi loyiha → Web (Desktop)** ni tanlang va bitta promptni to'liq nusxalab joylang. 10 ta uslub bir-birini takrorlamaydi; ichidagi tarkib (bo'limlar, agentlar, matnlar) hammasida bir xil — solishtirish oson bo'lsin.
 > Natija chiqqach, pastdagi **tuzatish promptlari** bilan aniqlashtiring. Yoqqan uslubni ayting — kodga o'sha bo'yicha o'tkazamiz.
 
