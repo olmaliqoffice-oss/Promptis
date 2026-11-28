@@ -1,0 +1,531 @@
+[
+ {
+  "file": "characters/animated_human.glb",
+  "kind": "character",
+  "source_url": "https://poly.pizza/m/c3Ibh9I3udk",
+  "license": "CC0 1.0 (Public Domain) - page shows Public Domain, CC0",
+  "author": "Quaternius",
+  "attribution_text": "\"Animated Human\" by Quaternius (quaternius.com), CC0 - attribution optional",
+  "size_kb": 682,
+  "clips": [
+   {
+    "name": "ArmatureAction.002",
+    "duration": 0.63
+   },
+   {
+    "name": "Death",
+    "duration": 3.5
+   },
+   {
+    "name": "Idle",
+    "duration": 10
+   },
+   {
+    "name": "Jump",
+    "duration": 1
+   },
+   {
+    "name": "Punch",
+    "duration": 1
+   },
+   {
+    "name": "Run",
+    "duration": 0.63
+   },
+   {
+    "name": "Walk",
+    "duration": 1
+   },
+   {
+    "name": "Working",
+    "duration": 6.42
+   }
+  ]
+ },
+ {
+  "file": "characters/man_casual.glb",
+  "kind": "character",
+  "source_url": "https://poly.pizza/m/fjHyMd5Wxw",
+  "license": "CC0 1.0 (Public Domain) - page shows Public Domain, CC0",
+  "author": "Quaternius",
+  "attribution_text": "\"Man\" by Quaternius (quaternius.com), CC0 - attribution optional",
+  "size_kb": 486,
+  "clips": [
+   {
+    "name": "Man_Clapping",
+    "duration": 1.67
+   },
+   {
+    "name": "Man_Death",
+    "duration": 2.08
+   },
+   {
+    "name": "Man_Idle",
+    "duration": 4.17
+   },
+   {
+    "name": "Man_Jump",
+    "duration": 1.04
+   },
+   {
+    "name": "Man_Punch",
+    "duration": 0.92
+   },
+   {
+    "name": "Man_Run",
+    "duration": 0.88
+   },
+   {
+    "name": "Man_RunningJump",
+    "duration": 1.25
+   },
+   {
+    "name": "Man_Sitting",
+    "duration": 8.33
+   },
+   {
+    "name": "Man_Standing",
+    "duration": 0.83
+   },
+   {
+    "name": "Man_SwordSlash",
+    "duration": 1.04
+   },
+   {
+    "name": "Man_Walk",
+    "duration": 1.04
+   }
+  ]
+ },
+ {
+  "file": "characters/woman_casual.glb",
+  "kind": "character",
+  "source_url": "https://poly.pizza/m/jpKRgGDxhk",
+  "license": "CC0 1.0 (Public Domain) - page shows Public Domain, CC0",
+  "author": "Quaternius",
+  "attribution_text": "\"Woman Casual\" by Quaternius (quaternius.com), CC0 - attribution optional",
+  "size_kb": 572,
+  "clips": [
+   {
+    "name": "Female_Clapping",
+    "duration": 1.67
+   },
+   {
+    "name": "Female_Death",
+    "duration": 2.08
+   },
+   {
+    "name": "Female_Idle",
+    "duration": 4.17
+   },
+   {
+    "name": "Female_Jump",
+    "duration": 1.04
+   },
+   {
+    "name": "Female_Punch",
+    "duration": 0.92
+   },
+   {
+    "name": "Female_Run",
+    "duration": 0.88
+   },
+   {
+    "name": "Female_RunningJump",
+    "duration": 1.25
+   },
+   {
+    "name": "Female_Sitting",
+    "duration": 8.33
+   },
+   {
+    "name": "Female_Standing",
+    "duration": 0.83
+   },
+   {
+    "name": "Female_SwordSlash",
+    "duration": 1.04
+   },
+   {
+    "name": "Female_Walk",
+    "duration": 1.04
+   }
+  ]
+ },
+ {
+  "file": "characters/business_man.glb",
+  "kind": "character",
+  "source_url": "https://poly.pizza/m/JFrLIKqvCH",
+  "license": "CC0 1.0 (Public Domain) - page shows Public Domain, CC0",
+  "author": "Quaternius",
+  "attribution_text": "\"Business Man\" by Quaternius (quaternius.com), CC0 - attribution optional",
+  "size_kb": 1493,
+  "clips": [
+   {
+    "name": "Death",
+    "duration": 1.04
+   },
+   {
+    "name": "Gun_Shoot",
+    "duration": 0.58
+   },
+   {
+    "name": "HitRecieve",
+    "duration": 0.54
+   },
+   {
+    "name": "HitRecieve_2",
+    "duration": 0.54
+   },
+   {
+    "name": "Idle",
+    "duration": 1.67
+   },
+   {
+    "name": "Idle_Gun",
+    "duration": 1.67
+   },
+   {
+    "name": "Idle_Gun_Pointing",
+    "duration": 1.67
+   },
+   {
+    "name": "Idle_Gun_Shoot",
+    "duration": 0.67
+   },
+   {
+    "name": "Idle_Neutral",
+    "duration": 1.67
+   },
+   {
+    "name": "Idle_Sword",
+    "duration": 1.67
+   },
+   {
+    "name": "Interact",
+    "duration": 1.25
+   },
+   {
+    "name": "Kick_Left",
+    "duration": 0.92
+   },
+   {
+    "name": "Kick_Right",
+    "duration": 0.92
+   },
+   {
+    "name": "Punch_Left",
+    "duration": 0.83
+   },
+   {
+    "name": "Punch_Right",
+    "duration": 0.83
+   },
+   {
+    "name": "Roll",
+    "duration": 1.33
+   },
+   {
+    "name": "Run",
+    "duration": 0.79
+   },
+   {
+    "name": "Run_Back",
+    "duration": 0.83
+   },
+   {
+    "name": "Run_Left",
+    "duration": 0.79
+   },
+   {
+    "name": "Run_Right",
+    "duration": 0.79
+   },
+   {
+    "name": "Run_Shoot",
+    "duration": 0.83
+   },
+   {
+    "name": "Sword_Slash",
+    "duration": 1
+   },
+   {
+    "name": "Walk",
+    "duration": 1.33
+   },
+   {
+    "name": "Wave",
+    "duration": 1.67
+   }
+  ]
+ },
+ {
+  "file": "characters/animated_woman.glb",
+  "kind": "character",
+  "source_url": "https://poly.pizza/m/qJ2gsTUBHL",
+  "license": "CC0 1.0 (Public Domain) - page shows Public Domain, CC0",
+  "author": "Quaternius",
+  "attribution_text": "\"Animated Woman\" by Quaternius (quaternius.com), CC0 - attribution optional",
+  "size_kb": 1495,
+  "clips": [
+   {
+    "name": "Death",
+    "duration": 1.33
+   },
+   {
+    "name": "Gun_Shoot",
+    "duration": 0.75
+   },
+   {
+    "name": "HitRecieve",
+    "duration": 0.71
+   },
+   {
+    "name": "HitRecieve_2",
+    "duration": 0.71
+   },
+   {
+    "name": "Idle",
+    "duration": 2.08
+   },
+   {
+    "name": "Idle_Gun",
+    "duration": 2.08
+   },
+   {
+    "name": "Idle_Gun_Pointing",
+    "duration": 2.08
+   },
+   {
+    "name": "Idle_Gun_Shoot",
+    "duration": 0.83
+   },
+   {
+    "name": "Idle_Neutral",
+    "duration": 2.08
+   },
+   {
+    "name": "Idle_Sword",
+    "duration": 2.08
+   },
+   {
+    "name": "Interact",
+    "duration": 1.58
+   },
+   {
+    "name": "Kick_Left",
+    "duration": 1.17
+   },
+   {
+    "name": "Kick_Right",
+    "duration": 1.17
+   },
+   {
+    "name": "Punch_Left",
+    "duration": 1.04
+   },
+   {
+    "name": "Punch_Right",
+    "duration": 1.04
+   },
+   {
+    "name": "Roll",
+    "duration": 1.67
+   },
+   {
+    "name": "Run",
+    "duration": 1
+   },
+   {
+    "name": "Run_Back",
+    "duration": 1.04
+   },
+   {
+    "name": "Run_Left",
+    "duration": 1
+   },
+   {
+    "name": "Run_Right",
+    "duration": 1
+   },
+   {
+    "name": "Run_Shoot",
+    "duration": 1.04
+   },
+   {
+    "name": "Sword_Slash",
+    "duration": 1.29
+   },
+   {
+    "name": "Walk",
+    "duration": 1.67
+   },
+   {
+    "name": "Wave",
+    "duration": 2.08
+   }
+  ]
+ },
+ {
+  "file": "props/calathea_orbifolia_01/calathea_orbifolia_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "license": "CC0 1.0",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "attribution_text": "Calathea Orbifolia 01 by Rob Tuytel, Rico Cilliers (Poly Haven), CC0 - attribution optional",
+  "size_kb": 1832
+ },
+ {
+  "file": "props/classic_laptop/classic_laptop.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/classic_laptop",
+  "license": "CC0 1.0",
+  "author": "Arrangemonk",
+  "attribution_text": "Classic Laptop by Arrangemonk (Poly Haven), CC0 - attribution optional",
+  "size_kb": 2133
+ },
+ {
+  "file": "props/CoffeeCart_01/CoffeeCart_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/CoffeeCart_01",
+  "license": "CC0 1.0",
+  "author": "Joe Seabuhr",
+  "attribution_text": "Coffee Cart 01 by Joe Seabuhr (Poly Haven), CC0 - attribution optional",
+  "size_kb": 1792
+ },
+ {
+  "file": "props/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/desk_lamp_arm_01",
+  "license": "CC0 1.0",
+  "author": "Yann Kervran, Kuutti Siitonen",
+  "attribution_text": "Desk Lamp Arm 01 by Yann Kervran, Kuutti Siitonen (Poly Haven), CC0 - attribution optional",
+  "size_kb": 2809
+ },
+ {
+  "file": "props/metal_office_desk/metal_office_desk.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/metal_office_desk",
+  "license": "CC0 1.0",
+  "author": "Ulan Cabanilla",
+  "attribution_text": "Metal Office Desk by Ulan Cabanilla (Poly Haven), CC0 - attribution optional",
+  "size_kb": 1569
+ },
+ {
+  "file": "props/modern_arm_chair_01/modern_arm_chair_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/modern_arm_chair_01",
+  "license": "CC0 1.0",
+  "author": "Vibrant Nordic",
+  "attribution_text": "Modern Arm Chair 01 by Vibrant Nordic (Poly Haven), CC0 - attribution optional",
+  "size_kb": 2635
+ },
+ {
+  "file": "props/modern_ceiling_lamp_01/modern_ceiling_lamp_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+  "license": "CC0 1.0",
+  "author": "James Ray Cock",
+  "attribution_text": "Modern Ceiling Lamp 01 by James Ray Cock (Poly Haven), CC0 - attribution optional",
+  "size_kb": 426
+ },
+ {
+  "file": "props/modern_coffee_table_01/modern_coffee_table_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/modern_coffee_table_01",
+  "license": "CC0 1.0",
+  "author": "Amin",
+  "attribution_text": "Modern Coffee Table 01 by Amin (Poly Haven), CC0 - attribution optional",
+  "size_kb": 1300
+ },
+ {
+  "file": "props/potted_plant_02/potted_plant_02.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/potted_plant_02",
+  "license": "CC0 1.0",
+  "author": "Rico Cilliers",
+  "attribution_text": "Potted Plant 02 by Rico Cilliers (Poly Haven), CC0 - attribution optional",
+  "size_kb": 2573
+ },
+ {
+  "file": "props/sofa_02/sofa_02.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/sofa_02",
+  "license": "CC0 1.0",
+  "author": "Kirill Sannikov",
+  "attribution_text": "Sofa 02 by Kirill Sannikov (Poly Haven), CC0 - attribution optional",
+  "size_kb": 417
+ },
+ {
+  "file": "props/standing_chalkboard_01/standing_chalkboard_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/standing_chalkboard_01",
+  "license": "CC0 1.0",
+  "author": "ParzivalCG",
+  "attribution_text": "Standing Chalkboard 01 by ParzivalCG (Poly Haven), CC0 - attribution optional",
+  "size_kb": 2556
+ },
+ {
+  "file": "props/stationery_supplies/stationery_supplies.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/stationery_supplies",
+  "license": "CC0 1.0",
+  "author": "Mateusz Sadek",
+  "attribution_text": "Stationery Supplies by Mateusz Sadek (Poly Haven), CC0 - attribution optional",
+  "size_kb": 1940
+ },
+ {
+  "file": "props/steel_frame_shelves_01/steel_frame_shelves_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/steel_frame_shelves_01",
+  "license": "CC0 1.0",
+  "author": "James Ray Cock",
+  "attribution_text": "Steel Frame Shelves 01 by James Ray Cock (Poly Haven), CC0 - attribution optional",
+  "size_kb": 1560
+ },
+ {
+  "file": "props/tea_set_01/tea_set_01.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/tea_set_01",
+  "license": "CC0 1.0",
+  "author": "James Ray Cock, Rico Cilliers, Jurita Burger",
+  "attribution_text": "Tea Set 01 by James Ray Cock, Rico Cilliers, Jurita Burger (Poly Haven), CC0 - attribution optional",
+  "size_kb": 2229
+ },
+ {
+  "file": "props/television_02/television_02.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/television_02",
+  "license": "CC0 1.0",
+  "author": "Benny Weimer",
+  "attribution_text": "Television 02 by Benny Weimer (Poly Haven), CC0 - attribution optional",
+  "size_kb": 1211
+ },
+ {
+  "file": "props/vintage_electric_kettle/vintage_electric_kettle.gltf",
+  "kind": "prop",
+  "source_url": "https://polyhaven.com/a/vintage_electric_kettle",
+  "license": "CC0 1.0",
+  "author": "SV Garip",
+  "attribution_text": "Vintage Electric Kettle by SV Garip (Poly Haven), CC0 - attribution optional",
+  "size_kb": 2331
+ },
+ {
+  "file": "hdri/modern_buildings_night_1k.hdr",
+  "kind": "hdri",
+  "source_url": "https://polyhaven.com/a/modern_buildings_night",
+  "license": "CC0 1.0",
+  "author": "Greg Zaal",
+  "attribution_text": "Modern Buildings Night by Greg Zaal (Poly Haven), CC0",
+  "size_kb": 1617
+ },
+ {
+  "file": "hdri/photo_studio_loft_hall_1k.hdr",
+  "kind": "hdri",
+  "source_url": "https://polyhaven.com/a/photo_studio_loft_hall",
+  "license": "CC0 1.0",
+  "author": "Sergej Majboroda",
+  "attribution_text": "Photo Studio Loft Hall by Sergej Majboroda (Poly Haven), CC0",
+  "size_kb": 1602
+ }
+]
