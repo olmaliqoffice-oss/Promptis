@@ -89,6 +89,13 @@ export interface ScriptScene {
   /** optional user image key/url for this scene */
   image_url?: string;
   duration_s?: number;
+  /** render cache (studio worker): generated picture/clip, voiceover audio and what it was made for */
+  gen_media_url?: string;
+  gen_media_type?: 'image' | 'video';
+  gen_media_sig?: string;
+  audio_url?: string;
+  audio_sig?: string;
+  audio_duration_s?: number;
 }
 export interface VideoScript {
   hooks: string[];
