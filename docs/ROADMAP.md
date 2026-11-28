@@ -1,6 +1,6 @@
 # G'oyadan muntazam daromadgacha — ketma-ketlik (yo'l xaritasi)
 
-> Sana: 2026-11-29 · Muallif: asoschi + AI koordinator · Holat: **ishchi hujjat** — har hafta dushanba kuni yangilanadi.
+> Sana: 2026-11-29 · Muallif: asoschi + AI koordinator · Holat: **ishchi hujjat** — 5 kunlik ishga tushirish rejasi (2026-11-29 → 12-03), har kuni yangilanadi.
 > 1-qism har qanday loyihangizga qo'llanadi. 2-qism — Promtis uchun aniq reja.
 
 ---
@@ -27,57 +27,71 @@ Asosiy qoida: **bir vaqtda faqat bitta bosqich.** Bosqich "darvoza" sharti bajar
 
 ---
 
-## 2-qism. Promtis: hozirgi holatdan muntazam daromadgacha
+## 2-qism. Promtis: 5 kunda ishga tushirish (2026-11-29 → 2026-12-03)
 
-**Hozir qayerdamiz:** 2-bosqich tugadi. Beta qurildi, bot ishlaydi, video render bo'ladi. Hozir **3-bosqichdamiz**: tekshirish va xatolarni tuzatish ketyapti.
+**Qaror (asoschi, 2026-11-29):** ishga tushirish 5 kunda. Buning uchun **ishga tushirish = Telegram bot orqali ochiq "soft launch", to'lov Telegram Stars bilan**. Uzoq kutiladigan narsalar (Click/Payme merchant, 100+ kontent, katta reklama) ishga tushirishdan keyin qo'shiladi.
 
-Belgilar: 🤖 = AI (men va agentlar) qiladi · 👤 = siz qilasiz · 🤝 = birga.
+Belgilar: 🤖 = AI (men va agentlar) · 👤 = siz · 🤝 = birga. **Har kun oxirida:** jurnalga yozish va push qilish, kechqurun siz 15 daqiqa telefonda tekshirasiz.
 
-### 1-hafta — Sifat (3-bosqich)
-- 🤖 To'liq "qiynoq" testlari: pul, xavfsizlik, algoritmlar, AI promptlar, har ekran. Natija `docs/qa/` da.
-- 🤖 P0 va P1 xatolarni tuzatish. So'rovlarga cheklov (rate limit) qo'yish: AI kvotasini bitta odam yeb qo'ymasin.
-- 🤖 Xatolarni kuzatish (Sentry) va analitika (odamlar qaysi qadamda ketyapti).
-- 👤 Ilovani telefonda 30 daqiqa ishlatib ko'rish va yoqmagan har narsani yozib yuborish.
+### 1-kun (29-noyabr, yakshanba) — Sifat
+- 🤖 QA "qiynoq" natijalari bo'yicha barcha **P0** va muhim **P1** xatolarni tuzatish.
+- 🤖 So'rovlarga cheklov (rate limit) qo'yish: AI kvotasi va kirishni himoyalash. Xatolarni kuzatish (Sentry) va asosiy analitika.
+- 👤 **Server va domen** sotib olish: Linux VPS 2 vCPU / 4 GB va domen (masalan `promtis.uz`). Kirish ma'lumotlarini menga bering.
+- 👤 Google AI Studio'da Gemini uchun billing yoqish (rasm kvotasi). Shunda sahna rasmlari haqiqiy bo'ladi.
+- 👤 Admin panel uchun 3 savolga javob (3-qism oxirida).
 - **Darvoza:** P0 xato yo'q, pul testlari yashil.
 
-### 2–3-hafta — Boshqaruv (4-bosqich)
-- 🤝 **Admin panel** (pastda batafsil): avval birga loyihalaymiz, keyin quramiz.
-- 👤 **Server va domen** olish (masalan, `promtis.uz`). Server: 2 vCPU / 4 GB, Postgres bilan.
-- 🤖 Serverga joylash, zaxira nusxa (backup), doimiy bot manzili.
-- 👤 **Huquqiy:** IT Park yoki MChJ holati. Click/Payme merchant arizasi (1–3 hafta ketadi, **hoziroq boshlang**). Fiskal chek talabini yurist bilan aniqlash.
-- 🤖 Foydalanish shartlari, maxfiylik siyosati va oferta loyihalari (yurist tekshiradi).
-- 🤖 Telegram Stars to'lovini jonli sinash (darhol mumkin, merchant kerak emas).
-- **Darvoza:** ilova serverda, admin paneldan boshqariladi, kamida bitta to'lov usuli jonli ishlaydi.
+### 2-kun (30-noyabr) — Admin panel MVP
+- 🤖 `/admin` ichida 5 ta P0 bo'lim:
+  - bosh panel: raqamlar, daromad, AI xarajati, marja;
+  - foydalanuvchilar: qidiruv, kredit qo'shish yoki ayirish, bloklash;
+  - to'lovlar va pul yechish;
+  - moderatsiya;
+  - katalog: promptlar, shablonlar, narxlar.
+- Har bir admin harakati audit jurnaliga yoziladi.
+- 🤖 Telegram Stars to'lovini jonli sinash (1 Stars bilan).
+- 👤 20–30 ta beta-tester ro'yxatini tuzish: Uzum va Instagram sotuvchilari, SMM'chilar, tanishlar.
+- **Darvoza:** siz admin paneldan foydalanuvchiga kredit bera olasiz, promptni tasdiqlay olasiz va bugungi daromadni ko'rasiz.
 
-### 2–4-hafta, parallel — Kontent (reklamasiz ham sotadigan narsa)
-- 🤝 100+ prompt, har biri haqiqiy isbot bilan. Uzum/Instagram sotuvchilari, kafe, go'zallik, to'y, bayramlar (Navro'z, Ramazon, Yangi yil).
-- 🤝 15–20 ta shablon-video uslubi, har biri sinab ko'rilgan. O'zbekcha ovozlarni ko'r A/B testdan o'tkazish.
-- 👤 Gemini'da rasm kvotasini yoqish (hozir 429): sahna rasmlari haqiqiy bo'lishi uchun.
+### 3-kun (1-dekabr) — Server, huquq va kontent
+- 🤖 Serverga joylash:
+  - Postgres va kunlik zaxira nusxa;
+  - HTTPS va domen;
+  - API, web va bot doimiy ishlaydi;
+  - bot tugmasi doimiy manzilga ulanadi.
+- `DEV_LOGIN` o'chiriladi.
+- 🤖 Foydalanish shartlari, maxfiylik siyosati va oferta loyihalari ilovaga qo'shiladi (keyin yuristga ko'rsatasiz).
+- 🤝 **Kontent:** 50 ta isbotli prompt va 10 ta sinalgan shablon. AI yaratadi, siz ko'rib tasdiqlaysiz.
+- **Darvoza:** ilova domenda ochiladi, kompyuteringiz o'chsa ham bot ishlaydi.
 
-### 5–6-hafta — Yopiq beta (5-bosqich)
-- 👤 30–100 kishi taklif qilinadi: Uzum va Instagram sotuvchilari, SMM mutaxassislari, bloggerlar. Manba: Telegram guruhlari, tanishlar.
-- 🤖 Har kuni xatolar va fikrlarni ko'rib tuzatish. Haftalik hisobot: nechta odam birinchi videosini oldi, qayerda to'xtadi.
-- 👤 Kamida 10 foydalanuvchi bilan 15 daqiqalik suhbat: nima yoqdi, nima uchun pul to'laydi yoki to'lamaydi.
-- **Darvoza:** ≥40% birinchi videoni oladi, ≥5 kishi o'z puliga kredit sotib oladi.
+### 4-kun (2-dekabr) — Yopiq beta (bir kunlik)
+- 👤 20–30 testerga botni yuborish: "bepul kredit, fikringizni yozing".
+- 🤖 Kun davomida xatolarni jonli tuzatish (admin paneldagi xatolar va analitika orqali).
+- 🤝 Narxlarni tasdiqlash: kredit paketlari Stars'da; tariflar keyinroq.
+- 🤝 Ishga tushirish e'loni matni va Promtis'ning o'zida yasalgan 3–5 ta reklama video.
+- **Darvoza:** ≥10 tester birinchi videosini oldi, kamida 1 haqiqiy Stars to'lov o'tdi, P0 xato yo'q.
 
-### 7-hafta — Ochiq ishga tushirish (6-bosqich)
-- 🤝 Narxlarni beta natijasiga ko'ra tasdiqlash. Tadqiqot taklifi: kichik paket ~10–20 ming so'm, oylik obuna 39–99 ming so'm.
-- 🤖 Har videoning tannarxi va daromadi admin panelda ko'rinadi. Marja 60% dan past bo'lsa ogohlantirish chiqadi.
-- **Darvoza:** marja ≥60%, xatolar <1%.
+### 5-kun (3-dekabr) — Ishga tushirish 🚀
+- 👤 E'lon: shaxsiy kanal va guruhlar, Instagram Reels, tanishlar.
+- 👤🤝 Birinchi reklama sinovi: 2–3 ta Telegram kanalida $50–100.
+- 🤖 Kun bo'yi kuzatuv: raqamlar, xatolar, AI xarajati; muammo bo'lsa darhol tuzatish.
+- **Darvoza:** ochiq ishga tushdi, birinchi to'lovchi mijozlar bor.
 
-### 8-haftadan — Reklama va o'sish (7–8-bosqich)
-- 🤝 Kanallarni kichik byudjet bilan sinash: har biriga $100–300, 2 hafta.
-  1. **Promtis'da yasalgan videolar** bilan Instagram Reels va TikTok. Mahsulotning o'zi reklama bo'ladi.
-  2. Telegram kanallarida reklama (biznes, SMM va sotuvchilar kanallari).
-  3. Bloggerlar bilan hamkorlik: bepul kredit evaziga sharh.
-  4. Referal: do'stini olib kelganga bonus (tizim tayyor).
-  5. Uzum sotuvchilari hamjamiyatlari bilan hamkorlik.
-- 🤖 Har kanal uchun alohida havola va kod, admin panelda "qaysi kanaldan nechta to'lovchi keldi" ko'rinadi.
-- Ishlagan kanalga byudjet oshiriladi, ishlamagani to'xtatiladi.
-- **Muntazam daromad:** obunalar (oylik kredit), mavsumiy to'plamlar, mualliflar bozori (prompt sotuvchilar o'zlari mijoz olib keladi).
+### Ishga tushirishdan keyin (2-hafta va undan keyin)
+- 👤 Click/Payme merchant arizasi (hoziroq yuboring; javobi 1–3 hafta). Tayyor bo'lganda vebda so'm bilan to'lov yoqiladi.
+- 🤖 Admin panelning P1 bo'limlari: xabarnoma, yordam, tizim, narxlar.
+- 🤝 Kontentni 100+ promptga yetkazish, mavsumiy to'plamlar (Yangi yil!).
+- 🤝 Reklama kanallarini sinash va ishlaganiga byudjetni oshirish. Kanallar: Reels, Telegram kanallar, bloggerlar, referal, Uzum hamjamiyatlari.
+- 🤖 Telegram'dan tashqari vebda kirish, tarjimalarni tekshirish, obunalar.
 
-### Raqamlar (har dushanba admin panelda)
-Yangi foydalanuvchilar · birinchi videoni olganlar % · to'lov qilganlar % · daromad · AI xarajati · marja · 4-hafta qaytish (retention) · eng ko'p ishlatilgan shablon va prompt.
+### Halol xavflar (5 kunlik rejada)
+- **Server va domen 1-kunda kelmasa,** 3-kun suriladi va ilova vaqtincha kompyuteringizdagi tunnel orqali ishlaydi.
+- **To'lov faqat Stars.** Ba'zi odamlarda Stars yo'q; ular uchun vaqtincha admin orqali qo'lda kredit beriladi.
+- **Admin panel 1 kunda faqat MVP bo'ladi:** P0 bo'limlar bor, qolganlari keyin.
+- **Huquqiy matnlar loyiha holida bo'ladi.** Yurist tekshiruvi ishga tushirishdan keyin.
+
+### Raqamlar (har kuni admin panelda)
+Yangi foydalanuvchilar · birinchi videoni olganlar % · to'lov qilganlar % · daromad · AI xarajati · marja · xatolar.
 
 ---
 

@@ -34,6 +34,19 @@
 
 ## Yozuvlar
 
+### 2026-11-29 — ROADMAP 5 kunlik ishga tushirishga o'zgartirildi
+- **Asoschi qarori:** ishga tushirish 5 kunda (29-noyabr → 3-dekabr). Ishga tushirish = Telegram bot orqali ochiq "soft launch", to'lov Telegram Stars.
+- **Reja:**
+  - 1-kun: sifat (QA tuzatishlari, rate limit, kuzatuv).
+  - 2-kun: admin panel MVP (5 ta P0 bo'lim).
+  - 3-kun: server, domen, huquqiy sahifalar, 50 prompt va 10 shablon.
+  - 4-kun: bir kunlik yopiq beta.
+  - 5-kun: ishga tushirish va birinchi reklama sinovi ($50–100).
+- **Keyinga surildi:** Click/Payme (merchant 1–3 hafta), 100+ kontent, admin P1 bo'limlari, katta reklama.
+- **Asoschidan 1-kunda kerak:** server + domen, Gemini billing, admin panel savollariga javob.
+- **O'zgargan fayllar:** `docs/ROADMAP.md`, `docs/WORKLOG.md`.
+- **Keyingi qadam:** QA natijalari → P0/P1 tuzatish (1-kun).
+
 ### 2026-11-29 — Daromadgacha ketma-ketlik (ROADMAP) va admin panel loyihasi
 - **Nima qilindi:** asoschi muammosi: loyihalarni sotuv darajasigacha olib chiqadigan ketma-ketlik yo'q. Shu uchun `docs/ROADMAP.md` yozildi. Ichida uch qism bor:
   1. Istalgan loyiha uchun 8 bosqich va darvozalar, "bir vaqtda bitta faol loyiha" qoidasi, haftalik ritm.
