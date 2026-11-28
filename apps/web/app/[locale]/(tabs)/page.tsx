@@ -1,6 +1,11 @@
-import { PlaceholderPage } from '../../../components/ui/PlaceholderPage';
+import { AppHeader } from '../../../components/ui/AppHeader';
+import { HomeScreen } from '../../../components/home/HomeScreen';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="home.title" header="home" />;
+  return (
+    <>
+      <AppHeader variant="home" />
+      <HomeScreen />
+    </>
+  );
 }

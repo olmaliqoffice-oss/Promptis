@@ -1,6 +1,11 @@
-import { PlaceholderPage } from '../../../../components/ui/PlaceholderPage';
+import { SearchScreen } from '../../../../components/home/SearchScreen';
+import { PageTitle } from '../../../../components/home/PageTitle';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="home.search.title" />;
+  return (
+    <>
+      <PageTitle titleKey="home.search.title" />
+      <SearchScreen />
+    </>
+  );
 }
