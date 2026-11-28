@@ -33,6 +33,13 @@
 
 ## Yozuvlar
 
+### 2026-11-28 · Jamoa E (Hamyon, to'lovlar, Telegram bot) yakunlandi
+- **Nima qilindi:** API: `/wallet` (balans+tarif), `/wallet/transactions` (kirim/chiqim filtri, band qilinganlar), `/wallet/packages|plans|checkout|payments/:id|promo|referral`; `/payments/:provider/webhook` (Click md5-imzo prepare/complete, Payme JSON-RPC); Stars (`pre_checkout_query`, `successful_payment`) idempotent; oylik obuna granti job; TelegramModule `app.module.ts` ga ulandi. Web: `/wallet`, `/wallet/credits`, `/wallet/plans`, `/profile/invite` (Stitch ekranlari, yuklanish/bo'sh/xato va mehmon holatlari).
+- **Fayllar:** `apps/api/src/{wallet,payments,telegram}/**`, `apps/api/test/wallet.e2e.test.ts` (17 test), `apps/web/components/wallet/**`, 4 ta sahifa, `.env.example` (izohli qatorlar).
+- **Skillar:** test-driven-development, verification-before-completion.
+- **Qarorlar:** pul kodi tranzaksiya ichida, to'lov qatori qulflanadi; Payme'da bajarilgan to'lovni bekor qilish rad etiladi (qaytarish qo'llab-quvvatlash orqali); Stars faqat Telegram ichida ko'rinadi.
+- **Keyingi qadam:** Click/Payme real merchant hisoblari kelgach sinov; Telegram dark rejimi.
+
 ### 2026-11-28 · C jamoa (Studio) yakunlandi
 - **Nima:** API `apps/api/src/studio`: katalog (shablon/ovoz/musiqa), loyiha CRUD, ssenariy (AI, kuniga 20 bepul) + sahnani qayta yozish, narx hisobi, generate (reserve -> `studio.render` job), arzon qayta render (20%), kuniga 1 bepul qayta yaratish; ishchi: rasm/video -> TTS -> Remotion MP4 -> settle -> Instagram paketi -> bildirishnoma, xatoda 3 urinish, so'ng release + `video_failed`. `packages/video` (Remotion, 4 uslub) commit qilindi. Web: `/create` (hub) va 10 ta wizard ekrani (idea, script, style, voice, voices, music, review, progress, result, failed). i18n `studio` 4 tilda.
 - **Fayllar:** `apps/api/src/studio/*`, `apps/api/test/studio.e2e.test.ts`, `packages/video/**`, `apps/web/components/studio/*`, `apps/web/app/[locale]/(flow)/create/**`, `(tabs)/create`, `packages/core/src/i18n/messages/studio/*`.
