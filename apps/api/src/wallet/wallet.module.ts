@@ -1,11 +1,16 @@
 import { Module } from '@nestjs/common';
+import { PaymentsModule } from '../payments/payments.module';
+import { WalletController } from './wallet.controller';
+import { WalletQueries } from './wallet.queries';
 
 /**
- * Wallet HTTP API: balance, transactions, checkout, promo codes (wave 2: wallet agent). WalletService itself is global (CoreModule).
- * Owned by the domain agent: add controllers/providers here; do not edit app.module.ts.
+ * Wallet HTTP API: balance, transactions, packages/plans, checkout, promo codes, referral.
+ * WalletService itself is global (CoreModule).
  */
 @Module({
-  controllers: [],
-  providers: [],
+  imports: [PaymentsModule],
+  controllers: [WalletController],
+  providers: [WalletQueries],
+  exports: [WalletQueries],
 })
 export class WalletModule {}

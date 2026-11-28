@@ -74,6 +74,19 @@ describe('WalletService', () => {
     await expect(w.settle(id)).rejects.toBeInstanceOf(HoldNotFoundError);
     await expect(w.release(id)).rejects.toBeInstanceOf(HoldNotFoundError);
   });
+  test('grant reports whether it wrote, stores refId, and joins a caller transaction', async () => {
+    expect(await w.grant(u, 10, 'cash', 'topup', 'payment:1', { refId: 'payment:1' })).toBe(true);
+    expect(await w.grant(u, 10, 'cash', 'topup', 'payment:1', { refId: 'payment:1' })).toBe(false);
+    const [e] = (await db.select().from(ledgerEntries)).filter((x) => x.idempotencyKey === 'payment:1');
+    expect(e!.refId).toBe('payment:1');
+    await expect(
+      db.transaction(async (tx) => {
+        await w.grant(u, 5, 'bonus', 'promo', 'promo:x', { tx });
+        throw new Error('rollback');
+      }),
+    ).rejects.toThrow('rollback');
+    expect(await w.getBalance(u)).toMatchObject({ cash: 10, bonus: 0 });
+  });
   test('reserve rejects negative and fractional amounts', async () => {
     await w.grant(u, 50, 'cash', 'buy', 'k');
     await expect(w.reserve(u, -5, 'service', 'n')).rejects.toThrow();

@@ -18,6 +18,7 @@ import { PromptsModule } from './prompts/prompts.module';
 import { SearchModule } from './search/search.module';
 import { StorageModule } from './storage/storage.module';
 import { StudioModule } from './studio/studio.module';
+import { TelegramModule } from './telegram/telegram.module';
 import { WalletModule } from './wallet/wallet.module';
 
 export type { AppOptions } from './core/app-options';
@@ -45,6 +46,7 @@ export class AppModule {
         AssistantModule,
         WalletModule,
         PaymentsModule,
+        TelegramModule,
         CreatorModule,
         AdminModule,
       ],

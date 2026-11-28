@@ -1,6 +1,5 @@
-import { PlaceholderPage } from '../../../../components/ui/PlaceholderPage';
+import { WalletScreen } from '../../../../components/wallet/WalletScreen';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="wallet.title" backHref="/profile" />;
+  return <WalletScreen />;
 }

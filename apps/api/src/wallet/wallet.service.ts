@@ -5,6 +5,16 @@ import { creditHolds, ledgerEntries, users } from '../db/schema';
 import { HoldNotFoundError, HoldStateError, InsufficientFundsError } from './wallet.errors';
 
 type Executor = Pick<Db, 'select'>;
+/** A transaction handle (`db.transaction(async (tx) => ...)`) or the db itself. */
+export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
+export type GrantExecutor = Pick<Db, 'insert'> | Pick<Tx, 'insert'>;
+
+export interface GrantOptions {
+  /** what the credit is about (`payment:<id>`, `sub:<id>`, `user:<id>`, `promo:<code>`); drives history titles */
+  refId?: string;
+  /** run inside the caller's transaction so the grant commits atomically with the caller's rows */
+  tx?: GrantExecutor;
+}
 
 export interface Balance {
   cash: number;
@@ -22,12 +32,26 @@ function assertPositiveInt(amount: number): void {
 export class WalletService {
   constructor(private readonly db: Db) {}
 
-  async grant(userId: string, amount: number, pot: Pot, reason: string, idempotencyKey: string): Promise<void> {
+  /**
+   * Credits `amount` to a pot. Idempotent by key: a replay is a no-op. Returns true when this call
+   * wrote the entry (false = the key already existed).
+   */
+  async grant(
+    userId: string,
+    amount: number,
+    pot: Pot,
+    reason: string,
+    idempotencyKey: string,
+    opts: GrantOptions = {},
+  ): Promise<boolean> {
     assertPositiveInt(amount);
-    await this.db
+    const ex = (opts.tx ?? this.db) as Pick<Db, 'insert'>;
+    const rows = await ex
       .insert(ledgerEntries)
-      .values({ userId, pot, amount, reason, idempotencyKey })
-      .onConflictDoNothing({ target: ledgerEntries.idempotencyKey });
+      .values({ userId, pot, amount, reason, refId: opts.refId ?? null, idempotencyKey })
+      .onConflictDoNothing({ target: ledgerEntries.idempotencyKey })
+      .returning({ id: ledgerEntries.id });
+    return rows.length > 0;
   }
 
   async getBalance(userId: string): Promise<Balance> {

@@ -1,6 +1,5 @@
-import { PlaceholderPage } from '../../../../../components/ui/PlaceholderPage';
+import { InviteScreen } from '../../../../../components/wallet/InviteScreen';
 
-// Skeleton — owned by the wave-2 agent for this route; replace the body when building the screen.
 export default function Page() {
-  return <PlaceholderPage titleKey="wallet.invite.title" backHref="/profile" />;
+  return <InviteScreen />;
 }
