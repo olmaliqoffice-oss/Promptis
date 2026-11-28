@@ -34,6 +34,22 @@
 
 ## Yozuvlar
 
+### 2026-11-29 — Realistik 3D animatsion AI ofis (3 yo'nalish) va GitHub Pages
+- **Nima qilindi:**
+  - Tadqiqotchi agent tekin CC0 resurslarni topdi: Quaternius suyakli odam modellari (Idle, Walk, Sitting, Working, Clapping), Poly Haven PBR mebellari va 2 ta HDRI.
+  - Quruvchi agent three.js'da ofisni qurdi: 6 bo'lim stollari, asoschi stoli, kofe burchagi, divan.
+  - Agentlar yo'lak grafi bo'ylab Dijkstra bilan yuradi. Kun tartibi: ish, kofe, suhbat, dam, tasdiqqa olib borish, xato tuzatish. Qo'l harakatlari protsedural IK bilan qilingan.
+  - Asoschi paneli: tasdiqlash/rad etish, stoldagi kartochkalar, jonli tasma. Agentni bosganda kamera unga uchib boradi.
+  - 3 ta ko'rinish: A kunduzgi fotoreal (ACES, soyalar), B tungi kinematografik (porlash, kamera harakati), C premium animatsion.
+- **Havola:** https://olmaliqoffice-oss.github.io/Promptis/design/ai-office-3d/ (GitHub Pages `/docs` dan yoqildi).
+- **Cheklovlar:**
+  - Quaternius modellari low-poly.
+  - Muhandis modeli kulrang manekenga o'xshaydi.
+  - C ko'rinishi A'dan yetarli farq qilmaydi.
+  - B'da pol yorug'.
+  - Telefonda yozuvlar ustma-ust tushadi.
+- **Keyingi qadam:** asoschi fikri. Keyin: realistikroq personajlar (masalan, ReadyPlayerMe muqobillari yoki o'z modellarimiz), C ni haqiqiy toon uslubiga o'tkazish, mobil versiyani yaxshilash.
+
 ### 2026-11-29 — QA tuzatishlari birlashtirildi va jonli tekshirildi
 - **Natija:** jami 528 test yashil (core 41, API 354, web 133), tsc toza.
 - **Tuzatilganlar:**
