@@ -17,6 +17,7 @@
 | To'liq tizim dizayni | ✅ Yozilgan, asoschi tasdig'ini kutmoqda (§14 da 7 ta ochiq savol bor) |
 | 1. Poydevor, slice 1 | ✅ Tayyor (12 commit) |
 | Web app dizayni (Stitch, 42 ekran) | ✅ Bosiladigan prototip: `apps/webapp` (`pnpm webapp` → http://localhost:3100) |
+| To'liq ilova (beta, lokal) | ✅ API + Web ishlaydi, Telegram bot @promtisbot ga ulangan (tunnel). 401 test. Ishga tushirish: `docs/DEPLOY.md` |
 | 1. Poydevor, keyingi slicelar | ⏳ Boshlanmagan |
 | 2. Promptlar · 3. Studiya + AI yordamchi · 4. Bozor · 5. Mobil · 6. Global | ⏳ |
 

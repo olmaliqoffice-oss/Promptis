@@ -69,7 +69,7 @@ export type ListQuery = z.infer<typeof listQuery>;
 export const purchaseBody = z.object({
   /** creator's referral code from `?ref=` — 95% share when it is the author's own link */
   ref: z.string().trim().max(40).optional(),
-});
+}).default({});
 
 export const COMMENT_CREATE_KINDS = ['comment', 'result', 'variant'] as const;
 
