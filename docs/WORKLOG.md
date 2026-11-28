@@ -123,6 +123,13 @@
 - **O'zgargan fayllar:** `docs/ROADMAP.md` (yangi), `docs/WORKLOG.md`.
 - **Skillar:** brainstorming (admin panel uchun savollar), launch/pricing bilimlari (reklama kanallari, narx zinapoyasi tadqiqotdan).
 - **Keyingi qadam:** QA natijalari bo'yicha tuzatishlar. Asoschi admin panel savollariga javob beradi, keyin admin panel rejasi va qurilishi boshlanadi. Asoschi Click/Payme merchant arizasini va server/domenni boshlaydi.
+### 2026-11-28 — Veb-sayt uchun Google Stitch promptlari
+- **Nima qilindi:** sayt (desktop 1440 px + telefon) uchun 15 ta ketma-ket prompt yozildi (W0–W14): uslub tizimi, bosh sahifa, promptlar katalogi, prompt sahifasi, video studiya, studiya ishchi oynasi, AI yordamchi, narxlar, mualliflar, kirish, yordam, biz haqimizda, huquqiy, 404/bo'sh holatlar, telefon versiyalari. Tekshiruv ro'yxati va tuzatish iboralari bor.
+- **Fayllar:** `docs/design/stitch-website-prompts.md` (yangi).
+- **Skillar:** design-taste-frontend tamoyillari (haqiqiy rasm, bitta asosiy tugma, AI izlarisiz).
+- **Qarorlar:** Mini App bilan bir xil "Craft & Commerce" brendi; narxlar bazadan (`seed-data.ts`); soxta statistika, sharh va kompaniya logolari taqiqlangan; muallif paneli "Namuna" deb belgilanadi.
+- **Keyingi qadam:** asoschi Stitch'da W0 dan boshlab yaratadi; keyin sayt sahifalari `apps/web` ga ko'chiriladi.
+
 ### 2026-11-28 — Yangi kompyuter (macOS): loyiha o'rnatildi va tekshirildi
 - **Nima qilindi:** repo `~/Promptis` ga klonlandi, `pnpm install` qilindi, barcha nizom va hujjatlar o'qildi. Testlar: API 246/246, core 41/41, video 6/6, web 114/114 (Node 20.19 da).
 - **Topilgan muammo:** bu Mac'da Node 26 o'rnatilgan. Node 26 da web testlarning 32 tasi (`localStorage` global) va `apps/webapp` testi (`node --test` yo'li) yiqiladi — kod xatosi emas, muhit. Yechim: Node 20.19 (`.nvmrc`) ishlatish, masalan `npx -y node@20.19.1 node_modules/vitest/vitest.mjs run`.
