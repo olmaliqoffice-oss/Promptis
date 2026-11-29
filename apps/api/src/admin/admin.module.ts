@@ -1,11 +1,18 @@
 import { Module } from '@nestjs/common';
+import { CreatorModule } from '../creator/creator.module';
+import { AdminActionsService } from './admin-actions.service';
+import { AdminMetricsService } from './admin-metrics.service';
+import { AdminQueriesService } from './admin-queries.service';
+import { AdminController } from './admin.controller';
 
 /**
- * Role-gated admin API (wave 3: admin agent). Use @UseGuards(RolesGuard) @Roles('admin').
- * Owned by the domain agent: add controllers/providers here; do not edit app.module.ts.
+ * Role-gated admin API (wave 3). `AdminActionsService` is exported: the AI office's approvals call
+ * `execute(action, targetId, payload, actor)` so dashboard and agents share rules + audit.
  */
 @Module({
-  controllers: [],
-  providers: [],
+  imports: [CreatorModule],
+  controllers: [AdminController],
+  providers: [AdminActionsService, AdminMetricsService, AdminQueriesService],
+  exports: [AdminActionsService],
 })
 export class AdminModule {}
