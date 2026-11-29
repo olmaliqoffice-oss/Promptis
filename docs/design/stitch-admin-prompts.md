@@ -94,3 +94,97 @@ STATES for every screen in this part: loading skeletons, empty states with one c
 - `Use only Uzbek text I provided; fix apostrophes (o', g').`
 - `Charts must have one y-axis; split into two aligned charts.`
 - `Show the violet "AI" chip on every item created or suggested by an agent.`
+
+---
+
+# Qolgan bo'limlar (3–8-qism) — 1 va 2-qismdan keyin, shu tartibda
+
+## 3-QISM — Kirish, xavfsizlik, sozlamalar, bildirishnomalar, Kotib hisoboti
+
+```
+Continue "Promtis Control" with the SAME design system and app shell. First UPDATE THE SIDEBAR on all screens to this final structure:
+"BOSHQARUV": Bosh panel, Tasdiqlar, Kotib hisobotlari (summarize), Foydalanuvchilar, Mualliflar (verified), To'lovlar, Moliya, Moderatsiya, Nizolar (gavel), Qo'llab-quvvatlash (support_agent).
+"MAHSULOT": Katalog, Narxlar va kreditlar (sell), Promo va referal (redeem), Kontent, Xabarnomalar, Tarjimalar (translate).
+"AI JAMOA": Agentlar, Takomillashtirish, Skill va manbalar, AI modellar (hub), Tizim promptlari (terminal), AI xarajati.
+"TIZIM": Audit jurnali, Tizim holati, Sozlamalar.
+
+SCREEN 16 — "Kirish" (login, no shell): centered 400px card on the stone canvas, logo, "Promtis Control", subtitle "Faqat asoschi uchun". Step 1: button "Telegram orqali kirish" (Telegram blue) — only the founder's Telegram account is allowed. Step 2 (same card, slides in): "Tasdiqlash kodi" 6 separate digit boxes for an authenticator app, "Qurilmani 30 kun eslab qolish" checkbox, primary "Kirish". Error state: "Kod noto'g'ri. 4 ta urinish qoldi." Locked state after 5 tries: "Kirish 15 daqiqaga bloklandi" + time. No sign-up link anywhere.
+
+SCREEN 17 — "Sozlamalar": left sub-nav: Profil, Xavfsizlik, Sessiyalar, Bildirishnomalar, Avtonomiya siyosati, Integratsiyalar, Zaxira nusxa. Show "Xavfsizlik": 2FA status card (Yoqilgan · Authenticator) with "Qayta sozlash", recovery codes "Ko'rsatish" (masked), allowed Telegram ID (masked), IP allowlist toggle. "Sessiyalar": table of devices (qurilma, brauzer, shahar, oxirgi faollik, "Joriy" badge) + "Boshqa barcha sessiyalardan chiqish". "Bildirishnomalar": matrix event × channel (Telegram / Panel / Email) with toggles: yangi to'lov, pul yechish so'rovi, 🔴 tasdiq kutmoqda, agent xatosi, byudjet 90%, kritik xato; quiet hours 23:00–08:00. "Avtonomiya siyosati": table of action types (kredit berish, pul yechish, nashr, bloklash, izoh yashirish, prompt o'zgarishi) × default level (Avtomatik / Tasdiq bilan / Taqiqlangan) + max amount limits. "Integratsiyalar": cards Telegram bot, Gemini, Anthropic, ElevenLabs, fal, Click, Payme — status and "Kalit o'rnatilgan ✓" (never show key values), "Tekshirish" button. "Zaxira nusxa": last backup time, size, "Hozir nusxa olish", restore with double confirm.
+
+SCREEN 18 — "Bildirishnomalar markazi" (dropdown from the bell, 420px, and a full page): tabs Hammasi / Tasdiqlar / Xatolar / Pul; items with icon, agent chip, one-line text, time, unread dot; actions inline ("Tasdiqlash" on approval items); "Hammasini o'qildi qilish".
+
+SCREEN 19 — "Kotib hisobotlari": left list of reports by date (Ertalabki xulosa 08:00, har 2 soatlik, Haftalik); right: report document view — title "30-noyabr ertalabki xulosa", 4 KPI chips, "Asosiy voqealar" bullets each linked to its source agent and record, "Muammolar" with severity badges, "Sizdan kutilmoqda" checklist linking to approvals, "Agentlar faoliyati" mini table, buttons "PDF yuklab olish", "Telegramga yuborish", "Kotibdan savol berish" (chat box under the report answering only from report data).
+```
+
+## 4-QISM — Mualliflar, nizolar, qo'llab-quvvatlash
+
+```
+Continue "Promtis Control" with the SAME design system and final sidebar.
+
+SCREEN 20 — "Mualliflar": tabs Arizalar (count) / Faol / Bloklangan. Applications table: ism, Telegram, mamlakat, portfoliodagi promptlar soni, AI tekshiruv bahosi bar, sana, actions "Tasdiqlash" / "Rad etish". Active creators table: ism, ishonch darajasi (Yangi / Ishonchli / Top, with badge), promptlar, sotuvlar, reyting ★, daromad (kutilmoqda / yechish mumkin / yechilgan as three mini-numbers), qaytarish foizi. Row → creator drawer: earnings chart by month, prompts list with status, payout history, notes, actions "Ishonch darajasini o'zgartirish", "Komissiyani o'zgartirish (80/95%)", "Bloklash".
+
+SCREEN 21 — "Nizolar" (buyer vs creator disputes): list with status chips (Yangi / Ko'rib chiqilmoqda / Hal qilindi), amount, prompt name, days open. Detail: two columns "Xaridor" and "Muallif" side by side — each with their message, uploaded evidence images (result screenshots), history; top: the prompt card and purchase record; middle: AI moderator's analysis card (violet AI chip) "Tavsiya: 50% qaytarish" with reasoning bullets and confidence; bottom decision bar: "To'liq qaytarish", "Qisman qaytarish" (amount field), "Rad etish", required comment, checkbox "Ikkala tomonga xabar yuborish". Confirm dialog shows exact ledger changes.
+
+SCREEN 22 — "Qo'llab-quvvatlash" (support inbox, three panes): left — ticket list with filters (Ochiq / Javob kutmoqda / Yopilgan), priority, channel icon (Telegram), user name, first line, SLA timer ("2 soat ichida javob"); middle — conversation thread with user messages and admin/agent replies, user context strip (balance, last payment, last video status); right — "Operator agent qoralamasi" card with AI-drafted reply in Uzbek, buttons "Yuborish", "Tahrirlash", "Boshqa variant", plus quick actions "Kredit qaytarish", "Videoni qayta ishga tushirish", "Bilim bazasiga qo'shish". Canned replies dropdown. Ticket status changer.
+```
+
+## 5-QISM — Narxlar, promo va referal, AI modellar, tizim promptlari
+
+```
+Continue "Promtis Control" with the SAME design system and final sidebar.
+
+SCREEN 23 — "Narxlar va kreditlar": sections as cards: "Harakatlar narxi" table (harakat: 30 soniyalik video, 60 soniyalik video, qayta render, AI yordamchi xabari, pullik prompt komissiyasi — narx kreditda, tannarx $, marja % with good/warning badge if margin < 60%), inline edit with "O'zgarishlarni ko'rib chiqish" diff modal; "Kredit paketlari" (100 / 300 / 1 000+150: kredit, bonus, narx so'm, narx Stars, badge, faol toggle); "Tariflar" (Bepul, Start 49 000, Pro 149 000, Jamoa 390 000: oylik kredit, limitlar, imkoniyatlar list editor); "Bepul limitlar" (kuniga AI xabar, kuniga bepul ssenariy, xush kelibsiz bonus 50). Every change shows "Kuchga kiradi: hozir / sana tanlash" and is written to the audit log.
+
+SCREEN 24 — "Promo va referal": promo codes table (kod in mono, bonus, ishlatilgan/limit progress, muddati, holat), "+ Promo yaratish" drawer (kod generator, bonus, limit, muddat, segment); referral settings card (taklif qilgan bonusi, taklif qilingan bonusi, shart: birinchi to'lovdan keyin), referral leaderboard top 10, campaign performance chart (one line per campaign, max 5, legend + direct labels).
+
+SCREEN 25 — "AI modellar": table of AI tasks (studio.script, studio.image, studio.tts, assistant.chat, prompts.review, agent.*) × columns: asosiy model, zaxira model, holat (Ishlayapti / Kvota tugagan / Xato with icon), o'rtacha kechikish, 1 chaqiruv narxi, bugungi chaqiruvlar, xato %. Row → drawer to change primary/fallback model (dropdown of providers: Gemini, Anthropic Claude, ElevenLabs, fal), temperature, max tokens, daily limit, "Sinov chaqiruvi" button with result preview. Provider cards on top: Gemini, Anthropic, ElevenLabs, fal — status, quota bar, monthly spend, "Kalit o'rnatilgan ✓" (never the key).
+
+SCREEN 26 — "Tizim promptlari" (prompts the product uses, not agents): list grouped Studiya (ssenariy, sahna qayta yozish, Instagram paketi), Yordamchi (30 kunlik reja, hooklar, post, karusel…), Moderatsiya, Prompt kuchaytirgich. Detail = same editor as agent prompts: mono editor, versions with diff, "Sinab ko'rish" panel with sample input → output, A/B test setup (variant B, traffic %, metric, current result with confidence), "Faollashtirish", "Orqaga qaytarish".
+```
+
+## 6-QISM — Kontent, xabarnomalar, tarjimalar
+
+```
+Continue "Promtis Control" with the SAME design system and final sidebar.
+
+SCREEN 27 — "Kontent" (what users see in the app): left — live phone preview (390px frame) of the Mini App home screen; right — ordered list of home blocks with drag handles: Qidiruv, Tezkor amallar, "Siz uchun", Ommabop promptlar, Mavsum to'plami, Banner; each block: visibility toggle, segment (Hamma / Yangi / To'lovchi), schedule, edit. Sub-tabs: Bannerlar (image, title, link, dates, CTR), To'plamlar (name, cover, prompts/templates inside, order), Trendlar. Changes are drafts until "Nashr qilish"; show "Qoralama · nashr qilinmagan 3 ta o'zgarish".
+
+SCREEN 28 — "Xabarnomalar" (broadcasts via the Telegram bot): campaigns list (nomi, segment, holat Qoralama / Rejalashtirilgan / Yuborilmoqda / Yuborildi, yuborildi, o'qildi %, bosildi %). Composer (3 steps): 1 Segment builder ("3 kundan beri kirmaganlar", "Balansi 0", "To'lov qilmagan", custom rules with AND/OR) with live audience count; 2 Message — text editor with Telegram formatting, button (text + link), image, live Telegram-style preview bubble, "Kontent muharriri qoralamasi" AI chip with alternatives; 3 Schedule — hozir / vaqt, Toshkent vaqti, rate limit note, test send to the founder. Results page: funnel sent → delivered → opened → clicked → paid, by hour chart.
+
+SCREEN 29 — "Tarjimalar": table of UI keys (kalit in mono, O'zbekcha lotin, Ўзбекча кирилл, Русский, English, holat per language: Tasdiqlangan / Mashina tarjimasi / Bo'sh), filters by domain (onboarding, studio, wallet…) and status, inline editing with character counter and context screenshot hover, "AI bilan tarjima qilish" for empty cells (AI chip, needs review), progress bars per language on top.
+```
+
+## 7-QISM — Tafsilot sahifalari (har bir yozuvning to'liq ko'rinishi)
+
+```
+Continue "Promtis Control" with the SAME design system and final sidebar. These are full-page detail views opened from tables (breadcrumbs back to the list).
+
+SCREEN 30 — "Foydalanuvchi profili" (full page): header with avatar, name, Telegram @username (masked phone), segment badges, joined date, channel; KPI strip (balans bonus / naqd, jami to'lov, videolar, promptlar, oxirgi faollik); tabs: Faoliyat (unified timeline: kirish, nusxa, xarid, video, to'lov, xabar — each with icon), Hamyon (ledger table: sana, turi, summa +/-, hamyon, sabab, ref — with running balance), To'lovlar, Videolar (thumbnail grid with status), Promptlar, Murojaatlar, AI belgilari (flags from Tekshiruvchi agent with evidence), Audit. Action bar: Kredit berish, Bloklash/Blokdan chiqarish, Xabar yuborish, Muallif qilish.
+
+SCREEN 31 — "Prompt (admin ko'rinishi)": left — prompt content in mono with variables, proofs gallery with source badges (✓ Promtis'da yaratilgan / 📤 Yuklangan), versions; right — status timeline (qoralama → tekshiruv → nashr), AI quality score breakdown (aniqlik, original, natija sifati), duplicate check result (o'xshashlik %), sales & copies chart, reviews list, reports; actions Nashr qilish / Tuzatishga qaytarish (reason) / Yashirish / Tanlangan qilish / Narxni o'zgartirish.
+
+SCREEN 32 — "Video loyiha tafsiloti": video player (9:16), script scenes list, chosen template/voice/music, price and hold status; "Render jarayoni" step trace with timings and status per step (rasmlar → ovoz → render → Instagram paketi), retries, error message in mono, provider used per step; actions "Qayta ishga tushirish", "Kreditni qaytarish", "Foydalanuvchiga xabar".
+
+SCREEN 33 — "To'lov tafsiloti" and "Pul yechish tafsiloti" (two frames): provider, external id (mono, copy), amount UZS/Stars, credits granted (cash/bonus), status timeline with webhook events, linked user, raw webhook JSON collapsible; refund flow with amount and reason. Payout: creator, amount, available vs requested, payout method (masked card), earnings it consumes (table), checks (✓ yetarli balans, ✓ ochiq so'rov yo'q, ⚠ yangi muallif), Tasdiqlash / Rad etish with reason.
+```
+
+## 8-QISM — Umumiy holatlar, dialoglar, klaviatura, prototip bog'lanishlari
+
+```
+Continue "Promtis Control" with the SAME design system. Create one reference board screen and link the prototype.
+
+SCREEN 34 — "Holatlar kutubxonasi" (one large board): 
+1. Loading: page skeleton, table skeleton, chart skeleton.
+2. Empty states (icon + title + one line + one action): "Tasdiqlar yo'q — hammasi joyida", "Hali to'lov yo'q", "Agent hali ishlamagan — Ishga tushirish", "Qidiruv bo'yicha hech narsa topilmadi".
+3. Errors: inline field error, page error banner "Ma'lumotni yuklab bo'lmadi · Qayta urinish", full-page 500 "Nimadir buzildi" with incident id, offline banner "Internet yo'q — o'zgarishlar saqlanmadi", 404.
+4. Confirm dialogs: 🔴 money (shows "Balans: 1 240 → 1 120 · Bonus hamyon", reason field required, type amount to confirm for > 1 000 kredit), 🔴 block user, prompt activation (diff summary), destructive delete (type the name).
+5. Toasts: success with "Bekor qilish", warning, error with "Batafsil", AI agent finished ("Moderator 3 ta izohni yashirdi · Ko'rish").
+6. Keyboard shortcuts sheet (?): ⌘K buyruq, G B bosh panel, G T tasdiqlar, G A agentlar, A tasdiqlash, R rad etish, J/K keyingi/oldingi, / qidiruv, Esc yopish.
+7. First-run tour: 4 coach marks (Kotib xulosasi, Tasdiqlar, Agentlar, ⌘K).
+8. Components sheet: buttons (primary/secondary/ghost/danger, sizes, loading), inputs, selects, toggles, chips, risk badges 🟢🟡🔴, status pills, AI chip, avatar with status ring, KPI tile, table row states, tabs, drawer, pagination.
+
+PROTOTYPE LINKS: connect every sidebar item to its screen; table rows → their detail screens (users → 30, prompts → 31, videos → 32, payments/payouts → 33, agents → 9, disputes → 21 detail, tickets → 22 thread); "+ Agent qo'shish" → 10; "Tasdiqlarga o'tish" and bell approval items → 2; "Takomillashtirish" tab on agent page → 11 filtered; "🏢 3D Ofisni ochish" → external link /admin/office; ⌘K anywhere → 15; login success → 1.
+```
+
+**Har qismdan keyin tekshiring:** sidebar hamma ekranda bir xil (3-qismdagi yakuniy tuzilma); kalit/karta/telefon hech qayerda to'liq ko'rinmaydi; 🔴 amallarda aniq "oldin → keyin" ko'rsatiladi; matn o'zbekcha.
