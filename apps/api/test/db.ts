@@ -6,6 +6,11 @@ let pgDb: Db | undefined;
 
 /** Every table, for per-test truncation on a shared real Postgres. Add new tables here. */
 export const ALL_TABLES = [
+  'secretary_briefs',
+  'approvals',
+  'agent_reports',
+  'agent_runs',
+  'agents',
   'ai_calls',
   'audit_log',
   'system_prompts',
