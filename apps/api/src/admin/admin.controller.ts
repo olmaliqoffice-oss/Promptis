@@ -5,6 +5,7 @@ import { CurrentUser, Roles, RolesGuard } from '../auth/roles';
 import { AppError } from '../common/errors';
 import { ZodPipe } from '../common/zod';
 import { AdminActionsService, type AdminAction } from './admin-actions.service';
+import { AdminInsightsService } from './admin-insights.service';
 import { AdminMetricsService } from './admin-metrics.service';
 import { AdminQueriesService, CATALOG_KINDS, type CatalogKind } from './admin-queries.service';
 
@@ -40,12 +41,18 @@ export class AdminController {
   constructor(
     @Inject(AdminActionsService) private readonly actions: AdminActionsService,
     @Inject(AdminMetricsService) private readonly metrics: AdminMetricsService,
+    @Inject(AdminInsightsService) private readonly insights: AdminInsightsService,
     @Inject(AdminQueriesService) private readonly queries: AdminQueriesService,
   ) {}
 
   @Get('metrics')
   getMetrics(@Query(new ZodPipe(metricsQuery)) q: z.infer<typeof metricsQuery>) {
     return this.metrics.metrics(q.range);
+  }
+
+  @Get('insights')
+  getInsights(@Query(new ZodPipe(metricsQuery)) q: z.infer<typeof metricsQuery>) {
+    return this.insights.insights(q.range);
   }
 
   @Get('users')

@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { CreatorModule } from '../creator/creator.module';
 import { AdminActionsService } from './admin-actions.service';
+import { AdminInsightsService } from './admin-insights.service';
 import { AdminMetricsService } from './admin-metrics.service';
 import { AdminQueriesService } from './admin-queries.service';
 import { AdminController } from './admin.controller';
@@ -12,7 +13,7 @@ import { AdminController } from './admin.controller';
 @Module({
   imports: [CreatorModule],
   controllers: [AdminController],
-  providers: [AdminActionsService, AdminMetricsService, AdminQueriesService],
+  providers: [AdminActionsService, AdminMetricsService, AdminInsightsService, AdminQueriesService],
   exports: [AdminActionsService],
 })
 export class AdminModule {}
