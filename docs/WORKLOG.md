@@ -34,6 +34,18 @@
 
 ## Yozuvlar
 
+### 2026-11-30 — 4-bosqich: admin panel = 3D ofis + Dashboard + 14 AI agent
+- **Nima qilindi:** asoschi bilan Q&A (admin faqat asoschi; 4 raqam: daromad, yangi foydalanuvchilar, videolar, AI xarajati+marja; ikki ko'rinish bir xil ma'lumot bilan; agentlar boshqaradi; server hozircha yo'q). Dizayn: `docs/superpowers/specs/2026-11-30-admin-office-agents-design.md`. 4 jamoa (bir vaqtda 2 ta Sonnet):
+  - A: admin API (`/admin/*`: metrics, users, kredit, blok, to'lovlar, pul yechish, moderatsiya, katalog, audit) + umumiy `AdminActionsService`.
+  - B: 14 AI agent (har biriga professional tizim prompti `apps/api/src/agents/prompts/*.md`), jadval bo'yicha ishga tushirish, kunlik byudjet, Kotib xulosasi, `approvals` (🔴 amallar asoschi tasdig'i bilan; 🟡 qaytariladigan amallar avtomatik).
+  - C: Dashboard `/admin` (9 bo'lim).
+  - D: 3D bino `/admin/office` haqiqiy API'ga ulandi (5 s so'rov; hisobot → agent kartani kotibga olib boradi; brief → Kotib boshliq xonasida; tasdiqlash tugmalari haqiqiy). `?demo=1` eski namunaviy rejim.
+- **Koordinator tuzatishi:** admin sovg'a krediti naqd cho'ntakka tushardi (bozorda sarflanib, muallif to'lovi orqali pulga aylanishi mumkin edi) → endi standart bonus, naqd faqat aniq qaytarishda.
+- **Testlar:** API 395/395, web 139/139 (Node 20), tsc toza.
+- **Cheklovlar:** mock AI agent hisobotlarini yaratmaydi — jonli ishlashi uchun `GEMINI_API_KEY` (billing) kerak; bloklash vaqtincha `user_settings.deleted_at` orqali; marja USD/UZS va Stars kursi taxminiy (`admin.constants.ts`); `public/office` 31 MB (3D resurslar); 4 agent (Operator, Qabulxona, Kontent muharriri, Marketolog) o'chiq; tasdiqlash tugmalari brauzerda uchidan-uchigacha bosilmagan (API testlari qoplaydi).
+- **Skillar:** brainstorming (Q&A), writing-plans, dispatching-parallel-agents, TDD, verification-before-completion.
+- **Keyingi qadam:** asoschi `/admin` va `/admin/office` ni ko'radi; Gemini billing → agentlar jonli; 3-kun: server va domen.
+
 ### 2026-11-29 — Kun yakuni: hammasi saqlandi, ertangi reja
 - **Nima qilindi:**
   - Barcha ishlar GitHub'ga push qilindi: ilova kodi, QA hisobotlari, 3D ofis, 3 qavatli bino, 10 dunyo prototipi, Stitch promptlari, ROADMAP.
