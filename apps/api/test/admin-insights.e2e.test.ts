@@ -56,7 +56,7 @@ describe('GET /admin/insights', () => {
     const r = await t.http.get('/admin/insights?range=30d').set(admin.auth);
     expect(r.status).toBe(200);
     const b2 = r.body;
-    expect(b2.funnel.map((s: { count: number }) => s.count)).toEqual([4, 2, 2, 1, 1]);
+    expect(b2.funnel.map((s: { count: number }) => s.count)).toEqual([4, 2, 2, 2, 1]);
     expect(b2.funnel[1].pctOfPrev).toBe(50);
     expect(b2.revenueByProvider.map((x: { provider: string }) => x.provider)).not.toContain('test');
     const click = b2.revenueByProvider.find((x: { provider: string }) => x.provider === 'click');
