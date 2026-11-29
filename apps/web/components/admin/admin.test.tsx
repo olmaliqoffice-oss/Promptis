@@ -30,10 +30,16 @@ beforeEach(() => {
 });
 
 describe('AdminGuard', () => {
-  it('shows "Ruxsat yo\'q" for non-admins', () => {
+  it('non-admins and Telegram users see the ordinary 404 (the panel is invisible)', () => {
     session = { ...baseSession(), user: { id: 'u', role: 'user', locale: 'uz-Latn' } };
+    const r = renderUi(<AdminGuard><p>secret</p></AdminGuard>);
+    expect(screen.getByText('Sahifa topilmadi')).toBeInTheDocument();
+    expect(screen.queryByText('secret')).toBeNull();
+    expect(screen.queryByText("Ruxsat yo'q")).toBeNull();
+    r.unmount();
+    session = { ...baseSession(), inTelegram: true };
     renderUi(<AdminGuard><p>secret</p></AdminGuard>);
-    expect(screen.getByText("Ruxsat yo'q")).toBeInTheDocument();
+    expect(screen.getByText('Sahifa topilmadi')).toBeInTheDocument();
     expect(screen.queryByText('secret')).toBeNull();
   });
   it('offers sign-in to guests and renders children for admins', () => {
@@ -97,10 +103,10 @@ describe('DashboardScreen', () => {
 });
 
 describe('AdminShell desktop gate', () => {
-  it('shows the desktop-only notice in Telegram and on narrow screens, not on desktop', () => {
+  it('404 in Telegram; desktop-only notice on narrow screens; content on desktop', () => {
     session = { ...baseSession(), inTelegram: true };
     const { unmount } = renderUi(<AdminShell><p>content</p></AdminShell>);
-    expect(screen.getByText('Admin panel faqat kompyuterda ishlaydi')).toBeInTheDocument();
+    expect(screen.getByText('Sahifa topilmadi')).toBeInTheDocument();
     expect(screen.queryByText('content')).toBeNull();
     unmount();
     session = baseSession();

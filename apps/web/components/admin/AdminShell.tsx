@@ -8,6 +8,10 @@ import { useLocale } from '../../lib/i18n';
 import { href, stripLocale } from '../../lib/routes';
 import { useSession } from '../../lib/session';
 import { S } from './strings';
+import NotFound from '../../app/[locale]/not-found';
+
+/** Dev-only sign-in button; in production a non-admin must not even learn the panel exists. */
+const DEV = process.env.NODE_ENV !== 'production';
 
 export const NAV = [
   { path: '/admin', label: S.nav.dashboard, icon: 'dashboard' },
@@ -21,10 +25,15 @@ export const NAV = [
   { path: '/admin/audit', label: S.nav.audit, icon: 'history' },
 ] as const;
 
-/** Session guard: guests get sign-in, non-admins "Ruxsat yo'q", admins get children. */
+/**
+ * Session guard. The admin panel is invisible to everyone except the founder: inside Telegram
+ * and for any non-admin it renders the ordinary 404 page (no "access denied" hint).
+ */
 export function AdminGuard({ children }: { children: ReactNode }) {
   const { status, user, loginDev, inTelegram } = useSession();
+  if (inTelegram) return <NotFound />;
   if (status === 'loading') return <div className="p-6"><Skeleton className="h-8 w-48" /></div>;
+  if (status !== 'authed' && !DEV) return <NotFound />;
   if (status !== 'authed')
     return (
       <EmptyState
@@ -34,7 +43,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
         action={inTelegram ? undefined : <Button size="md" onClick={() => void loginDev('Admin').catch(() => {})}>{S.signIn}</Button>}
       />
     );
-  if (user?.role !== 'admin') return <EmptyState icon="block" tint="coral" title={S.noAccess} description={S.noAccessText} />;
+  if (user?.role !== 'admin') return <NotFound />;
   return <>{children}</>;
 }
 
@@ -66,7 +75,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }, []);
   const active = (p: string) => (p === '/admin' ? pathname === '/admin' : pathname.startsWith(p));
   // the 3D office is its own full-screen page: the gate does not apply to it
-  if ((inTelegram || narrow) && !pathname.startsWith('/admin/office')) return <DesktopOnly />;
+  if (inTelegram) return <NotFound />;
+  if (narrow && !pathname.startsWith('/admin/office')) return <DesktopOnly />;
   // fixed: breaks out of the root layout's 30rem app column (foundation-owned)
   return (
     <div className="fixed inset-0 z-50 bg-paper text-ink flex">
