@@ -9,7 +9,7 @@ vi.mock('../../lib/session', async () => ({
   TOKEN_KEY: 'promtis.token',
 }));
 
-import { AdminGuard } from './AdminShell';
+import { AdminGuard, AdminShell } from './AdminShell';
 import { ApprovalsScreen } from './AgentScreens';
 import { DashboardScreen } from './DashboardScreen';
 import { CreditForm, validateCredit } from './UsersScreen';
@@ -47,20 +47,72 @@ describe('AdminGuard', () => {
   });
 });
 
+const insights = (over: Record<string, unknown> = {}) => ({
+  range: '7d', days: ['2026-11-29'],
+  kpi: { revenueUzs: 1500000, newUsers: 12, videosDone: 7, aiCostUsd: 1.5, marginPct: 62.5, prev: { revenueUzs: 1000000, newUsers: 12, videosDone: 0, aiCostUsd: 3 } },
+  series: [{ date: '2026-11-29', users: 12, videos: 7, revenueUzs: 1500000, aiCostUsd: 1.5 }],
+  funnel: [
+    { key: 'registered', count: 12, pctOfFirst: 100, pctOfPrev: null },
+    { key: 'onboarded', count: 6, pctOfFirst: 50, pctOfPrev: 50 },
+    { key: 'usedPrompt', count: 3, pctOfFirst: 25, pctOfPrev: 50 },
+    { key: 'video', count: 2, pctOfFirst: 16.7, pctOfPrev: 66.7 },
+    { key: 'paid', count: 1, pctOfFirst: 8.3, pctOfPrev: 50 },
+  ],
+  revenueByProvider: [{ provider: 'click', payments: 2, uzs: 1500000 }],
+  revenueByProduct: { items: [{ product: 'packages', payments: 2, uzs: 1500000 }], marketplace: { purchases: 0, credits: 0 } },
+  aiCost: { totalUsd: 1.5, calls: 10, errorRatePct: 10, byTask: [{ task: 'studio.script', calls: 10, errors: 1, costUsd: 1.5, errorRatePct: 10 }], byProvider: [] },
+  topPrompts: [], videos: { total: 0, byStatus: [], avgRenderSeconds: null }, agents: [],
+  activity: { days: 30, matrix: Array.from({ length: 7 }, () => Array(24).fill(0)), total: 0 },
+  ...over,
+});
+const mockApi = (ins: unknown) =>
+  vi.spyOn(global, 'fetch').mockImplementation(async (input) => {
+    const url = String(input);
+    if (url.includes('/admin/insights')) return json(ins);
+    if (url.includes('/admin/approvals')) return json({ items: [] });
+    return json({ agents: [], brief: { id: 'b', text: 'Kotib: hammasi joyida', createdAt: '2026-11-29T00:00:00Z' }, pendingApprovals: 3, secretaryTray: 0, kpi: {} });
+  });
+
 describe('DashboardScreen', () => {
-  it('renders KPI cards from the API', async () => {
-    vi.spyOn(global, 'fetch').mockImplementation(async (input) => {
-      const url = String(input);
-      if (url.includes('/admin/metrics'))
-        return json({ range: '7d', newUsers: 12, activeUsers: 30, videos: { done: 7, failed: 1 }, revenue: { uzs: 1500000, stars: 20, creditsSold: 900 }, aiCostUsd: 1.5, grossMarginPct: 62.5, series: [{ date: '2026-11-29', newUsers: 1, activeUsers: 1, videosDone: 1, videosFailed: 0, revenueUzs: 5, revenueStars: 0, aiCostUsd: 0 }] });
-      return json({ agents: [], brief: { id: 'b', text: 'Kotib: hammasi joyida', createdAt: '2026-11-29T00:00:00Z' }, pendingApprovals: 3, secretaryTray: 0, kpi: {} });
-    });
+  it('renders hero KPIs with deltas and the brief', async () => {
+    mockApi(insights());
     renderUi(<DashboardScreen />);
-    expect(await screen.findByText('1 500 000 so\'m')).toBeInTheDocument();
-    expect(screen.getByText('12')).toBeInTheDocument();
-    expect(screen.getByText('$1.50')).toBeInTheDocument();
-    expect(screen.getByText('Marja: 62.5%')).toBeInTheDocument();
+    expect((await screen.findAllByText("1 500 000 so'm")).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('$1.50').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('12').length).toBeGreaterThan(0);
+    expect(screen.getByLabelText(/oldingi davrga nisbatan \+50\.0 foiz/)).toBeInTheDocument(); // revenue +50%
+    expect(screen.getByLabelText(/oldingi davrga nisbatan −50\.0 foiz/)).toBeInTheDocument(); // AI cost halved
     expect(await screen.findByText('Kotib: hammasi joyida')).toBeInTheDocument();
+  });
+  it('shows honest empty states and a table toggle with exact numbers', async () => {
+    mockApi(insights());
+    renderUi(<DashboardScreen />);
+    await screen.findAllByText("1 500 000 so'm");
+    expect(screen.getByText(/Hali foydalanish yo'q|Hali nusxalash yoki sotuv yo'q/)).toBeInTheDocument();
+    const card = screen.getByRole('region', { name: 'Foydalanuvchi voronkasi' });
+    fireEvent.click(within(card).getByRole('button', { name: /Jadval/ }));
+    expect(within(card).getByText("Onboardingni tugatdi")).toBeInTheDocument();
+    expect(within(card).getAllByRole('row').length).toBe(6);
+  });
+});
+
+describe('AdminShell desktop gate', () => {
+  it('shows the desktop-only notice in Telegram and on narrow screens, not on desktop', () => {
+    session = { ...baseSession(), inTelegram: true };
+    const { unmount } = renderUi(<AdminShell><p>content</p></AdminShell>);
+    expect(screen.getByText('Admin panel faqat kompyuterda ishlaydi')).toBeInTheDocument();
+    expect(screen.queryByText('content')).toBeNull();
+    unmount();
+    session = baseSession();
+    const prev = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { value: 800, configurable: true });
+    const r2 = renderUi(<AdminShell><p>content</p></AdminShell>);
+    expect(screen.getByText(/1024 px/)).toBeInTheDocument();
+    r2.unmount();
+    Object.defineProperty(window, 'innerWidth', { value: 1440, configurable: true });
+    renderUi(<AdminShell><p>content</p></AdminShell>);
+    expect(screen.getByText('content')).toBeInTheDocument();
+    Object.defineProperty(window, 'innerWidth', { value: prev, configurable: true });
   });
 });
 

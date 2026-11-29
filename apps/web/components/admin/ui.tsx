@@ -5,17 +5,25 @@ import { Button, EmptyState, SkeletonList, TextField, cn } from '../ui';
 import type { UseApiResult } from '../../lib/useApi';
 import { S } from './strings';
 
-export const nf = (n: number) => new Intl.NumberFormat('uz-UZ').format(n).replace(/ /g, ' ');
+/** 1 240 000 (plain-space thousands, decimal comma); independent of the browser's uz ICU data */
+export const nf = (n: number) => {
+  const [i, f] = (Math.round(n * 100) / 100).toString().split('.');
+  return i!.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? `,${f}` : '');
+};
 export const usd = (n: number) => `$${n.toFixed(n < 1 ? 4 : 2)}`;
+/** uz number formats: 1 240 000 so'm, 12,5% */
+export const som = (n: number) => `${nf(Math.round(n))} so'm`;
+export const pct = (n: number | null | undefined) => (n == null ? '—' : `${n.toFixed(1).replace('.', ',')}%`);
+export const dur = (s: number | null) => (s == null ? '—' : s < 90 ? `${s} s` : `${Math.round(s / 60)} daq`);
 export const dt = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleString('uz-UZ', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Tashkent' }) : '—';
 
-export const TH = 'text-left font-small-bold text-small-bold text-muted px-3 py-2 border-b border-line whitespace-nowrap';
+export const TH = 'sticky top-0 z-10 bg-surface-container-lowest text-left font-small-bold text-small-bold text-muted px-3 py-2 border-b border-line whitespace-nowrap';
 export const TD = 'px-3 py-2 border-b border-line text-small align-middle';
 
 export function Table({ head, children }: { head: string[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto bg-surface-container-lowest border border-line rounded-card">
+    <div className="overflow-auto max-h-[70vh] bg-surface-container-lowest border border-line rounded-card">
       <table className="w-full border-collapse">
         <thead>
           <tr>{head.map((h) => <th key={h} className={TH}>{h}</th>)}</tr>
@@ -117,5 +125,17 @@ export function LineChart({ points, label, format = nf }: { points: { x: string;
         <span>{points[0]!.x.slice(5)}</span><span>{label} · max {format(max)}</span><span>{points[points.length - 1]!.x.slice(5)}</span>
       </figcaption>
     </figure>
+  );
+}
+
+/** Numeric cell with an inline bar scaled to `max` (thin, 4px-rounded ends). */
+export function BarCell({ value, max, text, color = '#2E8CFE' }: { value: number; max: number; text: string; color?: string }) {
+  return (
+    <div className="flex items-center gap-2 min-w-[150px]">
+      <span className="tabular-nums w-24 shrink-0">{text}</span>
+      <div className="h-2 flex-1 rounded-r-[4px] bg-line/50" aria-hidden>
+        <div className="h-2 rounded-r-[4px]" style={{ width: `${max > 0 ? Math.max((value / max) * 100, value > 0 ? 2 : 0) : 0}%`, background: color }} />
+      </div>
+    </div>
   );
 }

@@ -30,5 +30,10 @@ export const S = {
   failed: 'Xatolik',
   more: "Ko'proq",
   range: { today: 'Bugun', '7d': '7 kun', '30d': '30 kun' },
+  desktopOnly: 'Admin panel faqat kompyuterda ishlaydi',
+  desktopOnlyText: 'Kengligi 1024 px dan katta ekranda oching.',
+  empty0: "Hali ma'lumot yo'q — birinchi to'lovdan keyin shu yerda ko'rinadi",
+  table: 'Jadval',
+  chart: 'Grafik',
   kpi: { revenue: 'Daromad', users: 'Yangi foydalanuvchilar', videos: 'Videolar', ai: 'AI xarajati', margin: 'Marja' },
 } as const;

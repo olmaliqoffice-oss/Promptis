@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button, Chip } from '../ui';
 import { useAdminApi, useAdminCall, type PaymentRow, type PayoutRow } from '../../lib/adminApi';
 import { S } from './strings';
-import { Async, ConfirmDialog, PageTitle, Pill, TD, Table, dt, nf, statusTone } from './ui';
+import { Async, BarCell, ConfirmDialog, PageTitle, Pill, TD, Table, dt, nf, statusTone } from './ui';
 import { useDo } from './useDo';
 
 export function PaymentsScreen() {
@@ -15,16 +15,16 @@ export function PaymentsScreen() {
       <Async q={q} isEmpty={(d) => d.items.length === 0}>
         {(d) => (
           <Table head={['Sana', 'Provayder', 'Summa', 'Kredit', 'Holat', 'Foydalanuvchi']}>
-            {d.items.map((p) => (
+            {d.items.map((p) => ((max) => (
               <tr key={p.id}>
                 <td className={TD}>{dt(p.createdAt)}</td>
-                <td className={TD}>{p.provider}</td>
-                <td className={TD}>{nf(p.amount)} {p.currency}</td>
+                <td className={TD}>{{ stars: 'Telegram Stars', click: 'Click', payme: 'Payme', test: 'Test' }[p.provider] ?? p.provider}</td>
+                <td className={TD}><BarCell value={p.amount} max={max[p.currency] ?? 0} text={`${nf(p.amount)} ${p.currency === 'XTR' ? '⭐' : "so'm"}`} color={p.currency === 'XTR' ? '#E0A800' : '#2E8CFE'} /></td>
                 <td className={TD}>{nf(p.credits)}{p.bonusCredits ? ` +${nf(p.bonusCredits)}` : ''}</td>
                 <td className={TD}><Pill tone={statusTone(p.status)}>{p.status}</Pill></td>
                 <td className={TD}>{p.userId.slice(0, 8)}</td>
               </tr>
-            ))}
+            ))(d.items.reduce<Record<string, number>>((m, x) => ({ ...m, [x.currency]: Math.max(m[x.currency] ?? 0, x.amount) }), {})))}
           </Table>
         )}
       </Async>

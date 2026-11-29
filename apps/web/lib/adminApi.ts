@@ -61,6 +61,29 @@ export interface OfficeState {
   kpi: Record<string, number>;
 }
 
+export interface FunnelStep { key: 'registered' | 'onboarded' | 'usedPrompt' | 'video' | 'paid'; count: number; pctOfFirst: number | null; pctOfPrev: number | null }
+export interface AiBreakRow { calls: number; errors: number; costUsd: number; errorRatePct: number | null }
+export interface Insights {
+  range: Range;
+  days: string[];
+  kpi: {
+    revenueUzs: number; newUsers: number; videosDone: number; aiCostUsd: number; marginPct: number | null;
+    prev: { revenueUzs: number; newUsers: number; videosDone: number; aiCostUsd: number };
+  };
+  series: { date: string; users: number; videos: number; revenueUzs: number; aiCostUsd: number }[];
+  funnel: FunnelStep[];
+  revenueByProvider: { provider: string; payments: number; uzs: number }[];
+  revenueByProduct: { items: { product: string; payments: number; uzs: number }[]; marketplace: { purchases: number; credits: number } };
+  aiCost: {
+    totalUsd: number; calls: number; errorRatePct: number | null;
+    byTask: (AiBreakRow & { task: string })[]; byProvider: (AiBreakRow & { provider: string })[];
+  };
+  topPrompts: { id: string; title: string; copies: number; purchases: number }[];
+  videos: { total: number; byStatus: { status: string; count: number }[]; avgRenderSeconds: number | null };
+  agents: { key: string; name: string; floor: number; enabled: boolean; runs: number; failed: number; reports: number; proposals: number; costUsd: number; daily: number[] }[];
+  activity: { days: number; matrix: number[][]; total: number };
+}
+
 /** GET with the session token (waits for a session). */
 export function useAdminApi<T>(path: string | null): UseApiResult<T> {
   return useApi<T>(path, { auth: true });
