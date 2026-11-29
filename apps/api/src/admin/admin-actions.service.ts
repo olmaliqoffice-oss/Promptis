@@ -108,6 +108,10 @@ export class AdminActionsService {
     }
     const reason = str(p.reason);
     if (reason.length < 3) throw AppError.badRequest('REASON_REQUIRED', 'reason is required');
+    // Gifts/compensation go to the bonus pot by default: bonus credits are not spendable on the
+    // marketplace, so admin gifts can never become creator payouts. 'cash' only for refunds.
+    const pot = p.pot === undefined ? 'bonus' : p.pot;
+    if (pot !== 'bonus' && pot !== 'cash') throw AppError.badRequest('VALIDATION', "pot must be 'bonus' or 'cash'");
     const requestId = str(p.requestId) || randomUUID();
     const key = `admin:${requestId}`;
 
@@ -117,11 +121,11 @@ export class AdminActionsService {
       const [dup] = await tx.select({ id: ledgerEntries.id }).from(ledgerEntries).where(eq(ledgerEntries.idempotencyKey, key));
       if (dup) return { ok: true as const, result: `Allaqachon bajarilgan (${amount > 0 ? '+' : ''}${amount} kredit)` };
 
-      const before = await this.cashBalance(tx, userId);
+      const before = await this.potBalance(tx, userId, pot);
       if (before + amount < 0) throw AppError.conflict('INSUFFICIENT_FUNDS', 'Balance would go negative', { balance: before });
       await tx.insert(ledgerEntries).values({
         userId,
-        pot: 'cash',
+        pot,
         amount,
         reason: `admin_adjust:${reason}`.slice(0, 200),
         refId: `user:${userId}`,
@@ -129,20 +133,21 @@ export class AdminActionsService {
       });
       await this.audit(tx, actor, 'user.credit_adjust', 'user', userId, {
         amount,
+        pot,
         reason,
         requestId,
-        before: { cash: before },
-        after: { cash: before + amount },
+        before: { [pot]: before },
+        after: { [pot]: before + amount },
       });
       return { ok: true as const, result: `${amount > 0 ? '+' : ''}${amount} kredit (balans ${before} → ${before + amount})` };
     });
   }
 
-  private async cashBalance(tx: Tx, userId: string): Promise<number> {
+  private async potBalance(tx: Tx, userId: string, pot: 'bonus' | 'cash'): Promise<number> {
     const [r] = await tx
       .select({ s: sql<number>`coalesce(sum(${ledgerEntries.amount}), 0)::int` })
       .from(ledgerEntries)
-      .where(and(eq(ledgerEntries.userId, userId), eq(ledgerEntries.pot, 'cash')));
+      .where(and(eq(ledgerEntries.userId, userId), eq(ledgerEntries.pot, pot)));
     return r!.s;
   }
 

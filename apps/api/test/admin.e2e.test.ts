@@ -94,7 +94,19 @@ describe('users + credits + block', () => {
     const logs = await t.db.select().from(auditLog).where(eq(auditLog.action, 'user.credit_adjust'));
     expect(logs).toHaveLength(2);
     expect(logs[0]!.actorId).toBe(admin.userId);
-    expect(logs.find((l) => l.data.amount === 100)!.data).toMatchObject({ before: { cash: 0 }, after: { cash: 100 }, reason: 'kompensatsiya' });
+    expect(logs.find((l) => l.data.amount === 100)!.data).toMatchObject({ pot: 'bonus', before: { bonus: 0 }, after: { bonus: 100 }, reason: 'kompensatsiya' });
+  });
+
+  it('gifts go to the bonus pot by default (not spendable on the marketplace); cash only when explicit (refund)', async () => {
+    const u = await t.createUser();
+    const url = `/admin/users/${u.userId}/credits`;
+    await t.http.post(url).set(admin.auth).send({ amount: 40, reason: 'sovga' });
+    await t.http.post(url).set(admin.auth).send({ amount: 25, reason: 'texnik xato qaytarish', pot: 'cash' });
+    const rows = await t.db.select().from(ledgerEntries).where(eq(ledgerEntries.userId, u.userId));
+    expect(rows.filter((r) => r.pot === 'bonus').reduce((a, r) => a + r.amount, 0)).toBe(40);
+    expect(rows.filter((r) => r.pot === 'cash').reduce((a, r) => a + r.amount, 0)).toBe(25);
+    expect((await t.http.post(url).set(admin.auth).send({ amount: -30, reason: 'xato', pot: 'cash' })).status).toBe(409);
+    expect((await t.http.post(url).set(admin.auth).send({ amount: 5, reason: 'xato', pot: 'gold' })).status).toBe(400);
   });
 
   it('blocks and unblocks; blocked user gets 401; admins cannot be blocked', async () => {

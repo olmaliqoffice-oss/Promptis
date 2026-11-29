@@ -13,7 +13,7 @@ const metricsQuery = z.object({ range: z.enum(['today', '7d', '30d']).default('t
 const usersQuery = z.object({ q: z.string().max(100).optional(), limit: limitQ });
 const listQuery = z.object({ status: z.string().max(20).optional(), limit: limitQ });
 const auditQuery = z.object({ cursor: z.string().max(100).optional(), limit: limitQ });
-const creditBody = z.object({ amount: z.number().int().refine((n) => n !== 0), reason: z.string().trim().min(3).max(300), requestId: z.string().max(100).optional() });
+const creditBody = z.object({ amount: z.number().int().refine((n) => n !== 0), reason: z.string().trim().min(3).max(300), requestId: z.string().max(100).optional(), pot: z.enum(['bonus', 'cash']).optional() });
 const reasonBody = z.object({ reason: z.string().trim().min(3).max(300).optional() });
 const reasonReq = z.object({ reason: z.string().trim().min(3).max(300) });
 const modParam = z.object({ type: z.enum(['prompt', 'comment', 'report']), op: z.enum(['approve', 'reject', 'hide']) });
