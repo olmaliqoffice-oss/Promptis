@@ -58,7 +58,8 @@ describe('GET /admin/insights', () => {
     const b2 = r.body;
     expect(b2.funnel.map((s: { count: number }) => s.count)).toEqual([4, 2, 2, 2, 1]);
     expect(b2.funnel[1].pctOfPrev).toBe(50);
-    expect(b2.revenueByProvider.map((x: { provider: string }) => x.provider)).not.toContain('test');
+    expect(b2.revenueByProvider.map((x: { provider: string }) => x.provider)).toContain('test'); // channel breakdown shows test; KPI revenue excludes it
+    expect(b2.kpi.revenueUzs).toBe(50000 + Math.round(100 * 0.013 * 12700));
     const click = b2.revenueByProvider.find((x: { provider: string }) => x.provider === 'click');
     expect(click.uzs).toBe(50000);
     const stars = b2.revenueByProvider.find((x: { provider: string }) => x.provider === 'stars');
