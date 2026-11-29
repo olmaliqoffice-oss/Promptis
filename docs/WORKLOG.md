@@ -34,6 +34,12 @@
 
 ## Yozuvlar
 
+### 2026-11-30 — Dashboard v2, admin yashirildi, admin uchun Stitch promptlari
+- **Nima qilindi:** (1) Dashboard faqat kompyuter uchun, yangi `/admin/insights` API (voronka, daromad manbalari, AI xarajati tarkibi, top promptlar, faollik xaritasi, agentlar) va infografikali bosh panel (Team E). (2) Asoschi buyrug'i: admin panel foydalanuvchilarga umuman ko'rinmaydi — Telegram ichida va admin bo'lmaganlarga oddiy 404; kirish tugmasi faqat dev rejimida. (3) Asoschi dashboard dizaynini yoqtirmadi → Google Stitch uchun 2 qismli prompt: `docs/design/stitch-admin-prompts.md` (1-qism: dizayn tizimi + boshqaruv; 2-qism: AI jamoa — agent sahifasi 7 tab, agent qo'shish, system prompt versiyalari va diff, takomillashtirish markazi, skill va manbalar, AI xarajati, ⌘K buyruq).
+- **Testlar:** web 141 + admin 8, API to'liq to'plamda 4 ta prompt testi yuklama ostida vaqt tugashi bilan yiqildi, alohida 25/25 o'tdi.
+- **Qarorlar:** agentlarning o'z-o'zini yaxshilashi = versiyalangan taklif + A/B baho + avtonomiya darajasi (L1–L4) + avtomatik qaytarish; 🔴 o'zgarishlar asoschi tasdig'i bilan. `public/office` hali ochiq statik fayl (ma'lumot faqat admin token bilan) — serverga chiqishda yopiladi.
+- **Keyingi qadam:** asoschi Stitch natijasini yuboradi → admin panel shu dizayn bo'yicha qayta quriladi + agent boshqaruvi API (maqsad/KPI, prompt versiyalari, skill/manbalar, takomillashtirish takliflari).
+
 ### 2026-11-30 — 4-bosqich: admin panel = 3D ofis + Dashboard + 14 AI agent
 - **Nima qilindi:** asoschi bilan Q&A (admin faqat asoschi; 4 raqam: daromad, yangi foydalanuvchilar, videolar, AI xarajati+marja; ikki ko'rinish bir xil ma'lumot bilan; agentlar boshqaradi; server hozircha yo'q). Dizayn: `docs/superpowers/specs/2026-11-30-admin-office-agents-design.md`. 4 jamoa (bir vaqtda 2 ta Sonnet):
   - A: admin API (`/admin/*`: metrics, users, kredit, blok, to'lovlar, pul yechish, moderatsiya, katalog, audit) + umumiy `AdminActionsService`.
