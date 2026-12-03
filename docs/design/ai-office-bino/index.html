@@ -1787,6 +1787,7 @@ function frame() {
     var p = follow.root.position, nt = new T.Vector3(p.x, p.y + 1.0, p.z), dlt = nt.clone().sub(controls.target).multiplyScalar(0.1);
     controls.target.add(dlt); camera.position.add(dlt);
   }
+  if (window.__olmaliqTick && window.__olmaliqTick(dt, curLook, view, !!(fly || follow))) { idleT = 0; frame.base = null; } // Olmaliq binosi (olmaliq.js)
   idleT += dt / Math.max(SPEED, 0.0001);
   if (curLook === 'night' && view === 'bino' && !fly && !follow && idleT > 10) {
     var tt = (idleT - 10) * 0.06, tgt = controls.target;
@@ -1802,5 +1803,6 @@ window.__office = { agents: agents, setView: setView, applyLook: applyLook, THRE
 })();
 
 </script>
+<script src="olmaliq.js"></script>
 </body>
 </html>

@@ -34,6 +34,20 @@
 
 ## Yozuvlar
 
+### 2026-12-03 — 3D kampus: Promtis orqasida "Olmaliq" media markazi (4 qavat)
+- **Nima qilindi:** asoschi so'rovi bilan 3D ofis sahnasida Promtis binosi orqasidagi bo'sh maydonga yangi zamonaviy bino qurildi. Bu "Olmaliq" (Instagram va Telegram akkauntlari yuritiladigan virtual ofis), logotipi `brand/olmaliq-logo.png` da.
+  - **Bino:** 4 qavat, har qavat biroz buriladi ("aylanuvchi minora"). Oldi va yonlarida parametrik yog'och qanotchalar, qavat chetlarida yuguruvchi qizil LED chiziq, sharq tomonida tashqi panoramik lift.
+  - **Tom:** "oi" logotipi haykali (qizil nuqtadan radio to'lqinlar tarqaladi), "olmaliq" yozuvi, terassa (shezlonglar, soyabonlar, gulchambar chiroqlar).
+  - **Qavatlar:** 1-qavat qabulxona va kafe; 2-qavat foto/video studiya (siklorama, kamera, xromakey, podkast, "EFIRDA" belgisi); 3-qavat kontent va montaj (8 ish stoli, kontent rejasi ekrani, yig'ilish xonasi); 4-qavat SMM boshqaruv markazi (video devor, operatorlar, rahbar).
+  - **Bog':** Promtis'dan chiqadigan 2 ta yo'lak, favvorali maydon, asosiy xiyobon (ustun chiroqlar va gulchambar), 2 ta besedka (ichida fonar), dam olish maydonchasi, gulzorlar, o'rindiqlar, daraxtlar. Kirishda Instagram va Telegram media ustunlari (jonli animatsion ekranlar).
+  - **Animatsiya:** odamlar yo'laklarda yuradi, avtomatik eshik ochiladi, lift harakatlanadi, daraxtlar va soyabonlar shamolda tebranadi. Tunda chiroqlar Promtis'dan Olmaliq tomonga to'lqin bo'lib ketma-ket yonadi, gulchambar lampochkalari miltillaydi.
+  - **Boshqaruv:** sarlavhada yangi tugmalar bor: "Olmaliq", 1–4 qavat va "Kampus". Bino ustidagi "Olmaliq binosi →" yorlig'i ham Olmaliq ko'rinishini ochadi.
+- **Fayllar:** `docs/design/ai-office-bino/olmaliq.js` (kanonik nusxa) → `apps/web/public/office/olmaliq.js` (aynan nusxa). `index.html` (jonli va demo), `src/p3_main.js`, `src/template.html` fayllariga faqat 2 qator qo'shildi: skript ulanishi va kadr tsiklidagi bitta chaqiruv. `brand/olmaliq-logo.png`.
+- **Qarorlar:** Promtis kodi va agentlariga tegilmadi, yangi bino alohida modul. Ekranlardagi Instagram va Telegram ko'rinishlari bezak uchun: ularda haqiqiy raqamlar yo'q (admin paneldagi haqiqiy KPI bilan adashtirmaslik uchun). Keyinroq haqiqiy API'ga ulanishi mumkin.
+- **Tekshiruv:** ekransiz Chrome'da (DevTools protokoli orqali) demo va jonli rejimda tekshirildi, konsolda xato yo'q. Kun/tun, Olmaliq, 4 qavat va Kampus ko'rinishlarining skrinshotlari olindi. Jonli rejimda API ulanishi (10 agent) buzilmadi.
+- **Skillar:** systematic-debugging (manfiy seed xatosi), verification-before-completion (skrinshotlar bilan).
+- **Keyingi qadam:** asoschi ko'rib chiqadi. Keyin: Olmaliq uchun o'z AI agentlari (SMM rejachi, montajchi, kopirayter) va ekranlarni haqiqiy Instagram/Telegram statistikasiga ulash.
+
 ### 2026-11-30 — Dashboard v2, admin yashirildi, admin uchun Stitch promptlari
 - **Nima qilindi:** (1) Dashboard faqat kompyuter uchun, yangi `/admin/insights` API (voronka, daromad manbalari, AI xarajati tarkibi, top promptlar, faollik xaritasi, agentlar) va infografikali bosh panel (Team E). (2) Asoschi buyrug'i: admin panel foydalanuvchilarga umuman ko'rinmaydi — Telegram ichida va admin bo'lmaganlarga oddiy 404; kirish tugmasi faqat dev rejimida. (3) Asoschi dashboard dizaynini yoqtirmadi → Google Stitch uchun 2 qismli prompt: `docs/design/stitch-admin-prompts.md` (1-qism: dizayn tizimi + boshqaruv; 2-qism: AI jamoa — agent sahifasi 7 tab, agent qo'shish, system prompt versiyalari va diff, takomillashtirish markazi, skill va manbalar, AI xarajati, ⌘K buyruq).
 - **Testlar:** web 141 + admin 8, API to'liq to'plamda 4 ta prompt testi yuklama ostida vaqt tugashi bilan yiqildi, alohida 25/25 o'tdi.
